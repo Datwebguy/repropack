@@ -1,6 +1,6 @@
 import { Canvas, Column, Heading, Row, Span, Text } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
-import { COLORS, SEVERITY_COLOR, SEVERITY_LABEL } from "../brand.js";
+import { COLORS, SEVERITY_COLOR, SEVERITY_LABEL, brandTheme } from "../brand.js";
 import { canvasFields } from "./fields.js";
 import { SYNTHETIC_ACTIVITY, SYNTHETIC_EXAMPLE } from "./example.js";
 import { ActivityStrip, FONT_FACES, STATUS_LABEL, BASIS_LABEL, cap } from "./shared.js";
@@ -50,7 +50,8 @@ export default template({
         title={`${v.issueId} ${v.title}`}
         lang="en"
         fonts={FONT_FACES}
-        style={{ backgroundColor: "#ffffff", fontFamily: "Inter", color: COLORS.body, padding: [40, 56], gap: 16, justifyContent: "space-between" }}
+        theme={brandTheme}
+        style={{ backgroundColor: "#ffffff", fontFamily: "Inter", padding: [40, 56], gap: 16, justifyContent: "space-between" }}
       >
         <Row style={{ alignItems: "center", justifyContent: "space-between" }}>
           <Column style={{ flex: 1 }}>

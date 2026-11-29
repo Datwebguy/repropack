@@ -69,9 +69,17 @@ export default template({
         </Section>
         <Section style={{ padding: [16, 24, 8], gap: 12 }}>
           <Heading level={2}>Severity and activity</Heading>
-          <SeverityScale severity={v.severity} width={832} fontSize={15} />
-          <Text style={{ fontSize: 14, color: COLORS.muted }}>Each dot is one stored source event, placed on the time span between the first and last observation.</Text>
-          <ActivityStrip marks={v.activityMarks} from={v.activityFrom} to={v.activityTo} width={832} fontSize={15} labelWidth={170} />
+          <Column hidden={{ mobile: true }} style={{ gap: 12 }}>
+            <SeverityScale severity={v.severity} width={832} fontSize={15} />
+            <Text style={{ fontSize: 14, color: COLORS.muted }}>Each dot is one stored source event, placed on the time span between the first and last observation.</Text>
+            <ActivityStrip marks={v.activityMarks} from={v.activityFrom} to={v.activityTo} width={832} fontSize={15} labelWidth={170} />
+          </Column>
+          {/* Phones: the same Svg vectors at phone width (one breakpoint, as Hyper Elements pages have). */}
+          <Column hidden={{ desktop: true }} style={{ gap: 12 }}>
+            <SeverityScale severity={v.severity} width={327} fontSize={15} compact />
+            <Text style={{ fontSize: 14, color: COLORS.muted }}>Each dot is one stored source event on the observed time span.</Text>
+            <ActivityStrip marks={v.activityMarks} from={v.activityFrom} to={v.activityTo} width={327} fontSize={15} labelWidth={120} />
+          </Column>
         </Section>
         <Section style={{ padding: [8, 24, 32], gap: 22 }}>
           {v.sections.map((b, i) => (

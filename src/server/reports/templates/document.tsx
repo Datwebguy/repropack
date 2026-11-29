@@ -1,6 +1,6 @@
 import { Column, Document, Heading, PageFooter, PageHeader, PageNumber, Row, Span, Text } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
-import { COLORS } from "../brand.js";
+import { COLORS, brandTheme } from "../brand.js";
 import { documentFields } from "./fields.js";
 import { SYNTHETIC_ACTIVITY, SYNTHETIC_EXAMPLE, SYNTHETIC_SECTIONS } from "./example.js";
 import { APP_HOST, ActivityStrip, FONT_FACES, FactTable, SeverityScale, SeverityMark, STATUS_LABEL, BASIS_LABEL, cap, paginate, sectionAtoms } from "./shared.js";
@@ -35,7 +35,8 @@ export default template({
         title={`${v.issueId} ${v.title}`}
         lang="en"
         fonts={FONT_FACES}
-        style={{ backgroundColor: "#ffffff", fontFamily: "Inter", fontSize: 10.5, color: COLORS.body }}
+        theme={brandTheme}
+        style={{ backgroundColor: "#ffffff", fontFamily: "Inter", fontSize: 10.5 }}
       >
         <PageHeader>
           <Text style={{ fontSize: 8.5, color: COLORS.muted, padding: [0, 0, 6], border: { bottom: `1px solid ${COLORS.rule}` } }}>

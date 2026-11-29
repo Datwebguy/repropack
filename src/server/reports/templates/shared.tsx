@@ -130,7 +130,7 @@ export function sectionAtoms(block: Block, i: number, opts: { print?: boolean } 
           key: `${kid}-e${j}`,
           height: 22 + lh * (1 + lines(`${e.id} ${e.kind} ${e.source} ${e.capturedAt} ${e.redaction}`, perLine) + lines(e.location, perLine) + lines(e.detail, perLine)) + 6,
           node: (
-            <Column key={`${kid}-e${j}`} style={{ gap: 3, padding: [8, 10], backgroundColor: COLORS.panel, border: `1px solid ${COLORS.rule}`, borderRadius: 4 }}>
+            <Column key={`${kid}-e${j}`} style={{ apply: ["panel"], gap: 3, padding: [8, 10] }}>
               <Text style={{ fontSize: fs, fontWeight: 600, color: COLORS.ink }}>{e.label}</Text>
               <Text style={{ fontSize: fsSmall, color: COLORS.muted }}>
                 {e.id} · {e.kind} · source: {e.source} · captured {e.capturedAt} · redaction: {e.redaction}
@@ -258,7 +258,7 @@ export function ActivityStrip({ marks, from, to, width, fontSize = 12, labelWidt
   const count = (src: string) => marks.filter((m) => m.source === src).length;
   return (
     <Column style={{ gap: 4 }}>
-      <Row style={{ gap: 12, alignItems: "start" }}>
+      <Row stackOnMobile={false} style={{ gap: 12, alignItems: "start" }}>
         <Column style={{ width: labelWidth, gap: 0 }}>
           {LANES.map((l) => (
             <Text key={l} style={{ fontSize, lineHeight: `${laneH}px`, color: count(l) ? COLORS.ink : COLORS.muted }}>
@@ -279,9 +279,9 @@ export function ActivityStrip({ marks, from, to, width, fontSize = 12, labelWidt
           })}
         </Svg>
       </Row>
-      <Row style={{ gap: 12 }}>
+      <Row stackOnMobile={false} style={{ gap: 12 }}>
         <Column style={{ width: labelWidth }}><Text style={{ fontSize: fontSize - 1, color: COLORS.muted }}>Observed span</Text></Column>
-        <Row style={{ justifyContent: "space-between" }}>
+        <Row stackOnMobile={false} style={{ justifyContent: "space-between" }}>
           <Text style={{ fontSize: fontSize - 1, color: COLORS.muted, fontFamily: FONT_MONO }}>{from}</Text>
           <Text style={{ fontSize: fontSize - 1, color: COLORS.muted, fontFamily: FONT_MONO, textAlign: "right" }}>{to}</Text>
         </Row>
@@ -291,7 +291,7 @@ export function ActivityStrip({ marks, from, to, width, fontSize = 12, labelWidt
 }
 
 /** Five-step severity scale with the issue's level filled; label text accompanies the colour. */
-export function SeverityScale({ severity, width, height = 10, fontSize = 12 }: { severity: string; width: number; height?: number; fontSize?: number }) {
+export function SeverityScale({ severity, width, height = 10, fontSize = 12, compact = false }: { severity: string; width: number; height?: number; fontSize?: number; compact?: boolean }) {
   const order = ["info", "low", "medium", "high", "critical"];
   const idx = order.indexOf(severity);
   const gap = 4;
@@ -303,11 +303,17 @@ export function SeverityScale({ severity, width, height = 10, fontSize = 12 }: {
           <Rect key={s} x={i * (seg + gap)} y={0} width={seg} height={height} rx={2} style={{ fill: i <= idx ? SEVERITY_COLOR[severity] ?? COLORS.info : COLORS.rule, opacity: i === idx ? 1 : i < idx ? 0.45 : 1 }} />
         ))}
       </Svg>
-      <Row style={{ justifyContent: "space-between" }}>
+      {compact ? (
+        <Text style={{ fontSize, color: COLORS.ink }}>
+          <Span style={{ fontWeight: 700 }}>{SEVERITY_LABEL[severity]}</Span> <Span style={{ color: COLORS.muted }}>({idx + 1} of 5: Informational to Critical)</Span>
+        </Text>
+      ) : (
+      <Row stackOnMobile={false} style={{ justifyContent: "space-between" }}>
         {order.map((s) => (
           <Text key={s} style={{ fontSize: fontSize - 1, color: s === severity ? COLORS.ink : COLORS.muted, fontWeight: s === severity ? 700 : 400, textAlign: "center" }}>{SEVERITY_LABEL[s]}</Text>
         ))}
       </Row>
+      )}
     </Column>
   );
 }

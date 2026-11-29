@@ -24,8 +24,8 @@ export async function galleryPage({ entries, totals, demo, clientShots, builtAt 
           <Text style={{ textAlign: "right", fontSize: 14 }}><Link href={REPO} style={{ color: "#ffffff" }}>Source code on GitHub</Link></Text>
         </Row>
       </Section>
-      <Section style={{ padding: [40, 32, 16], gap: 14 }}>
-        <Heading level={1} style={{ fontSize: 34, lineHeight: 1.15 }}>From a real browser scan to an engineering report, in four formats</Heading>
+      <Section style={{ padding: [40, 32, 16], gap: 14, mobile: { padding: [24, 16, 12] } }}>
+        <Heading level={1} style={{ fontSize: 34, lineHeight: 1.15, mobile: { fontSize: 26 } }}>From a real browser scan to an engineering report, in four formats</Heading>
         <Text style={{ fontSize: 17, color: COLORS.body }}>
           ReproPack scans a site you are authorised to test, takes in frontend and backend telemetry, groups the evidence into explainable issues, and hands each issue over as an Email, a Page, a PDF and an image card. All four are Hyper Elements templates, each with its own root, rendered from one canonical record.
         </Text>
@@ -43,21 +43,31 @@ export async function galleryPage({ entries, totals, demo, clientShots, builtAt 
         </Row>
       </Section>
 
-      <Section style={{ padding: [16, 32], gap: 12 }}>
+      <Section style={{ padding: [16, 32], gap: 12, mobile: { padding: [12, 16] } }}>
         <Heading level={2} style={{ fontSize: 22 }}>Start here: one issue, four outputs</Heading>
         <Text style={{ fontSize: 15 }}>
           {featured.shortId}: {featured.title}. Sources: {featured.sources.map((s: string) => SRC[s] ?? s).join(", ")}; {featured.related} correlated finding(s).
         </Text>
         <Link href={g(featured.slug, "page.html")}>
-          <Image src={{ src: `${APP_URL}/${g(featured.slug, "card.png")}`, width: 2400, height: 1260 }} alt={`Canvas issue card for ${featured.shortId}: ${featured.title}`} style={{ width: 1036, borderRadius: 6 }} />
+          <Image src={{ src: `${APP_URL}/${g(featured.slug, "card.png")}`, width: 2400, height: 1260 }} alt={`Canvas issue card for ${featured.shortId}: ${featured.title}`} style={{ width: 1036, borderRadius: 6, mobile: { width: 327 } }} />
         </Link>
         <Text style={{ fontSize: 15 }}>
           <Link href={g(featured.slug, "page.html")}>Engineering report page</Link> · <Link href={g(featured.slug, "email.html")}>Incident email</Link> · <Link href={g(featured.slug, "email.txt")}>Email plain text</Link> · <Link href={g(featured.slug, "report.pdf")}>Printable PDF</Link> · <Link href={g(featured.slug, "card.png")}>Issue card PNG</Link> · <Link href={g(featured.slug, "record.json")}>The canonical record (JSON)</Link>
         </Text>
       </Section>
 
-      <Section style={{ padding: [16, 32], gap: 10 }}>
+      <Section style={{ padding: [16, 32], gap: 10, mobile: { padding: [12, 16] } }}>
         <Heading level={2} style={{ fontSize: 22 }}>Every issue from this build</Heading>
+        <Column hidden={{ desktop: true }} style={{ gap: 12 }}>
+          {entries.map((e) => (
+            <Column key={e.slug} style={{ gap: 2, padding: [0, 0, 10], border: { bottom: `1px solid ${COLORS.rule}` } }}>
+              <Text style={{ fontSize: 14 }}><Span style={{ color: "#ffffff", backgroundColor: SEVERITY_COLOR[e.severity], fontWeight: 700 }}> {SEVERITY_LABEL[e.severity]} </Span> <Span style={{ fontFamily: FONT_MONO, color: COLORS.muted }}>{e.shortId}</Span></Text>
+              <Text style={{ fontSize: 15 }}>{e.title}</Text>
+              <Text style={{ fontSize: 14 }}><Link href={g(e.slug, "page.html")}>Page {e.shortId}</Link> · <Link href={g(e.slug, "email.html")}>Email {e.shortId}</Link> · <Link href={g(e.slug, "report.pdf")}>PDF {e.shortId}</Link> · <Link href={g(e.slug, "card.png")}>Card {e.shortId}</Link></Text>
+            </Column>
+          ))}
+        </Column>
+        <Column hidden={{ mobile: true }}>
         <Table style={{ cellPadding: [7, 8, 7, 0], rowBorder: { width: 1, style: "solid", color: COLORS.rule }, width: "100%" }}>
           <TableRow header>
             <TableCell style={{ fontSize: 14, color: COLORS.muted, width: 100 }}>Severity</TableCell>
@@ -79,38 +89,38 @@ export async function galleryPage({ entries, totals, demo, clientShots, builtAt 
             </TableRow>
           ))}
         </Table>
+        </Column>
       </Section>
 
-      <Section style={{ padding: [16, 32], gap: 10 }}>
+      <Section style={{ padding: [16, 32], gap: 10, mobile: { padding: [12, 16] } }}>
         <Heading level={2} style={{ fontSize: 22 }}>Agent guardrails: repropack.TriageNote</Heading>
         <Text style={{ fontSize: 15 }}>
           A triage note can be written by an engineer or an AI agent. The issue facts are locked from the record; the analysis is a slot that takes only Heading, Text, List and Link, with no styling and no links outside ReproPack, and the note always says who wrote it. This build submitted these fills (a script, not an AI model):
         </Text>
-        <Table style={{ cellPadding: [6, 8, 6, 0], rowBorder: { width: 1, style: "solid", color: COLORS.rule }, width: "100%" }}>
-          <TableRow header>
-            <TableCell style={{ fontSize: 14, color: COLORS.muted }}>Fill</TableCell>
-            <TableCell style={{ fontSize: 14, color: COLORS.muted, width: 230 }}>Expected</TableCell>
-            <TableCell style={{ fontSize: 14, color: COLORS.muted, width: 80 }}>Result</TableCell>
-          </TableRow>
+        <Column style={{ gap: 0 }}>
           {demo.map((d, i) => (
-            <TableRow key={i}>
-              <TableCell style={{ fontSize: 14 }}>{d.name}</TableCell>
-              <TableCell style={{ fontSize: 14, fontFamily: FONT_MONO }}>{d.expect}</TableCell>
-              <TableCell style={{ fontSize: 14, fontWeight: 700, color: d.ok ? "#1a6b3a" : COLORS.critical }}>{d.ok ? "held" : "failed"}</TableCell>
-            </TableRow>
+            <Row key={i} stackOnMobile={false} style={{ gap: 10, padding: [7, 0], border: { bottom: `1px solid ${COLORS.rule}` }, alignItems: "start" }}>
+              <Column style={{ width: 56, flex: "none" }}>
+                <Text style={{ fontSize: 14, fontWeight: 700, color: d.ok ? "#1a6b3a" : COLORS.critical }}>{d.ok ? "held" : "failed"}</Text>
+              </Column>
+              <Column style={{ gap: 0 }}>
+                <Text style={{ fontSize: 14 }}>{d.name}</Text>
+                <Text style={{ fontSize: 14, fontFamily: FONT_MONO, color: COLORS.muted }}>{d.expect === "accepted" ? "accepted: 0 errors, 0 warnings" : `refused: ${d.expect}`}</Text>
+              </Column>
+            </Row>
           ))}
-        </Table>
+        </Column>
         <Text style={{ fontSize: 15 }}><Link href="gallery/agent-demo/accepted-triage-note.html">Open the accepted triage note</Link></Text>
       </Section>
 
       {clientShots.length ? (
-        <Section style={{ padding: [16, 32], gap: 10 }}>
+        <Section style={{ padding: [16, 32], gap: 10, mobile: { padding: [12, 16] } }}>
           <Heading level={2} style={{ fontSize: 22 }}>The incident email in email clients</Heading>
           <Text style={{ fontSize: 15 }}>Previews from Hyper Elements' email-client models (simulations, not sends to real inboxes).</Text>
           <Grid columns={2} style={{ gap: 12, rowGap: 12 }}>
             {clientShots.slice(0, 6).map((f) => (
               <Column key={f} style={{ gap: 4 }}>
-                <Image src={{ src: `${APP_URL}/gallery/email-clients/${f}`, width: 1280, height: 1100 }} alt={`The incident email as ${f.replace(".png", "")} draws it`} style={{ width: 510, borderRadius: 4 }} />
+                <Image src={{ src: `${APP_URL}/gallery/email-clients/${f}`, width: 1280, height: 1100 }} alt={`The incident email as ${f.replace(".png", "")} draws it`} style={{ width: 510, borderRadius: 4, mobile: { width: 327 } }} />
                 <Text style={{ fontSize: 14, color: COLORS.muted }}>{f.replace(".png", "")}</Text>
               </Column>
             ))}

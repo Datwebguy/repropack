@@ -47,7 +47,20 @@ export const brandTheme = defineTheme({
     },
     Button: { borderRadius: 4, fontWeight: 600 },
   },
+  styles: {
+    // Named styles shared by every root: the same look in the Email, Page, Document and Canvas.
+    panel: { backgroundColor: COLORS.panel, border: { width: 1, style: "solid", color: COLORS.rule }, borderRadius: 4 },
+    callout: { backgroundColor: COLORS.accentSoft, borderRadius: 4 },
+    label: { fontSize: 14, fontWeight: 600, color: COLORS.muted },
+  },
 });
+
+// Register the theme so every token and named style is type-checked in every template.
+declare module "@hyper-elements/react" {
+  interface Register {
+    theme: typeof brandTheme;
+  }
+}
 
 export const SEVERITY_LABEL: Record<string, string> = {
   critical: "Critical",
