@@ -71,8 +71,12 @@ export function sectionValues(vm: ReportViewModel) {
   ];
 }
 
+export function activityValues(vm: ReportViewModel) {
+  return { activityFrom: vm.activity.from, activityTo: vm.activity.to, activityMarks: vm.activity.marks.slice(0, 200).map((m) => ({ position: Math.min(1, Math.max(0, Number(m.position.toFixed(4)))), source: m.source })) };
+}
+
 export function pageValues(vm: ReportViewModel) {
-  return { ...identityValues(vm), sections: sectionValues(vm) };
+  return { ...identityValues(vm), ...activityValues(vm), sections: sectionValues(vm) };
 }
 export const documentValues = pageValues;
 
@@ -106,5 +110,6 @@ export function canvasValues(vm: ReportViewModel) {
     lastSeen: id.lastSeen,
     evidenceCount: vm.evidence.length,
     evidenceKinds: clamp(kinds || "none attached", 120),
+    ...activityValues(vm),
   };
 }

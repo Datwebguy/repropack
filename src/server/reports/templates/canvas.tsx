@@ -2,8 +2,8 @@ import { Canvas, Column, Heading, Row, Span, Text } from "@hyper-elements/react"
 import { template } from "@hyper-elements/react/template";
 import { COLORS, SEVERITY_COLOR, SEVERITY_LABEL } from "../brand.js";
 import { canvasFields } from "./fields.js";
-import { SYNTHETIC_EXAMPLE } from "./example.js";
-import { FONT_FACES, STATUS_LABEL, BASIS_LABEL, cap } from "./shared.js";
+import { SYNTHETIC_ACTIVITY, SYNTHETIC_EXAMPLE } from "./example.js";
+import { ActivityStrip, FONT_FACES, STATUS_LABEL, BASIS_LABEL, cap } from "./shared.js";
 
 /** Compact visual issue card for chat and issue trackers. Root: Canvas. Deliberately not the whole report. */
 export default template({
@@ -33,13 +33,14 @@ export default template({
     lastSeen: SYNTHETIC_EXAMPLE.lastSeen,
     evidenceCount: 1,
     evidenceKinds: "network",
+    ...SYNTHETIC_ACTIVITY,
   },
   render(v) {
     const sev = SEVERITY_COLOR[v.severity] ?? COLORS.info;
     const stat = (name: string, value: string) => (
       <Column style={{ gap: 4 }}>
-        <Text style={{ fontSize: 15, color: COLORS.muted, textTransform: "uppercase", letterSpacing: 1, fontWeight: 600 }}>{name}</Text>
-        <Text style={{ fontSize: 26, color: COLORS.ink, fontWeight: 600 }}>{value}</Text>
+        <Text style={{ fontSize: 13, color: COLORS.muted, textTransform: "uppercase", letterSpacing: 1, fontWeight: 600 }}>{name}</Text>
+        <Text style={{ fontSize: 22, color: COLORS.ink, fontWeight: 600 }}>{value}</Text>
       </Column>
     );
     return (
@@ -49,7 +50,7 @@ export default template({
         title={`${v.issueId} ${v.title}`}
         lang="en"
         fonts={FONT_FACES}
-        style={{ backgroundColor: "#ffffff", fontFamily: "Inter", color: COLORS.body, padding: [48, 56], gap: 22, justifyContent: "space-between" }}
+        style={{ backgroundColor: "#ffffff", fontFamily: "Inter", color: COLORS.body, padding: [40, 56], gap: 16, justifyContent: "space-between" }}
       >
         <Row style={{ alignItems: "center", justifyContent: "space-between" }}>
           <Column style={{ flex: 1 }}>
@@ -61,12 +62,12 @@ export default template({
             <Text style={{ fontSize: 22, fontWeight: 700, color: "#ffffff", textTransform: "uppercase", letterSpacing: 1, textAlign: "center" }}>{SEVERITY_LABEL[v.severity]}</Text>
           </Column>
         </Row>
-        <Column style={{ gap: 14 }}>
+        <Column style={{ gap: 10 }}>
           <Text style={{ fontSize: 24, color: COLORS.muted }}>
             {v.issueId} · {STATUS_LABEL[v.status]}
             {v.targetKind === "test-fixture" ? " · test-fixture project" : ""}
           </Text>
-          <Heading field="title" level={1} fit={{ sizes: [50, 44, 38, 34], maxLines: 3 }} style={{ lineHeight: 1.18, fontWeight: 700 }}>
+          <Heading field="title" level={1} fit={{ sizes: [44, 38, 33, 29, 26], maxLines: 3 }} style={{ lineHeight: 1.18, fontWeight: 700 }}>
             {v.title}
           </Heading>
           <Text style={{ fontFamily: "JetBrains Mono", color: COLORS.ink }} fit={{ sizes: [26, 22, 18], maxLines: 1 }}>
@@ -74,7 +75,8 @@ export default template({
             {v.routeCount > 1 ? `  +${v.routeCount - 1} more` : ""}
           </Text>
         </Column>
-        <Row style={{ gap: 48, padding: [18, 0, 0], border: { top: `2px solid ${COLORS.rule}` } }}>
+        <ActivityStrip marks={v.activityMarks} from={v.activityFrom} to={v.activityTo} width={1088} fontSize={12} labelWidth={150} />
+        <Row style={{ gap: 48, padding: [14, 0, 0], border: { top: `2px solid ${COLORS.rule}` } }}>
           {stat("Confidence", cap(v.confidence))}
           {stat("Basis", BASIS_LABEL[v.verification] ?? v.verification)}
           {stat("Source events", String(v.eventCount))}

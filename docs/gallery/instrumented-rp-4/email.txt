@@ -1,0 +1,42 @@
+ReproPack · incident update
+
+Test fixture project: not a production application.
+
+High RP-4 · Open
+
+GET /API/ORDERS RETURNED HTTP 503
+
+A fetch request GET http://127.0.0.1:4642/api/orders returned HTTP 503.
+
+Project
+
+Synthetic instrumented fixture (test)
+
+Affected route
+
+/
+
+Last seen (UTC)
+
+2026-11-29 14:18 UTC
+
+Confidence / basis
+
+High · Observed
+
+Users affected: Not measured. Sessions: Not measured (no frontend SDK events). Source events: 1.
+
+EVIDENCE
+
+- HTTP 503 for fetch request (ReproPack scanner (Playwright); method: playwright:page.on('response'), captured 2026-11-29 14:18 UTC)
+- Screenshot of the page when the scan observed this finding (ReproPack scanner (Playwright); method: playwright:page.screenshot, captured 2026-11-29 14:18 UTC)
+
+1 item(s) of information are missing; see the full report.
+
+SUGGESTED NEXT STEP
+
+Suggestion (not a confirmed cause): Check the API handler for this route and its server-side logs around the observation time (requires backend telemetry).
+
+Open issue RP-4 in ReproPack (https://datwebguy.github.io/repropack/gallery/instrumented-rp-4/page.html)
+
+RP-4-202611291419 · generated 2026-11-29 14:19 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

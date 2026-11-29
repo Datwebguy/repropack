@@ -8,6 +8,7 @@ Hyper Elements (`@hyper-elements/react` 0.5.2) is the report engine. ReproPack s
 | Engineering report page | `page.tsx` | `Page` | `repropack.ReportPage` 1.0.0 | `render()` |
 | Printable handoff | `document.tsx` | `Document` (A4 and Letter formats) | `repropack.ReportDocument` 1.0.0 | `renderPdf()` (`@react-pdf/renderer`) |
 | Issue card image | `canvas.tsx` | `Canvas` 1200x630 (PNG at 2x, or SVG) | `repropack.IssueCard` 1.0.0 | `renderImage()` (`satori` + `resvg`) |
+| Triage note (agent-safe) | `triage.tsx` | `Email` | `repropack.TriageNote` 1.0.0 | `render()`; analysis in a constrained `field.slot()` |
 
 ## Data flow
 
@@ -21,6 +22,9 @@ stored issue/event/evidence rows -> `buildReportViewModel()` (`reports/build.ts`
 - **Formats**: Document `a4` and `letter`; Canvas `card`.
 - **Fitted text**: the Canvas title and route use `fit={{ sizes, maxLines }}`; the measured rules are enforced by `layoutImage()` + `checkLayout()` before drawing.
 - **Examples**: every template declares a complete example (marked synthetic in `templates/example.ts`).
+- **Svg**: `ActivityStrip` (every source event on its time span, one lane per source) and `SeverityScale`, shared by Page, Document and Canvas (`shared.tsx`).
+- **Slots**: `repropack.TriageNote` opens `field.slot({ allow: [Column, Heading, Text, List, ListItem, Link, Span], styles: "none", count: { Heading: { max: 1 }, Link: { max: 3 } } })`; `src/server/reports/agentDemo.tsx` proves 9 fills (1 accepted, 8 refused with exact codes), and `tests/triage.test.ts` asserts them.
+- **Gallery**: `docs/index.html` is itself a Hyper Elements `<Page>` (`scripts/gallery-page.tsx`), built by `npm run gallery` from real runs.
 - **Themes**: one `defineTheme()` brand (`brand.ts`) shared by Email and Page.
 - **Email clients**: `validate(snapshot, { plugins: [await emailClients()] })` on every email render, and `hyper-elements preview` for the screenshots in `docs/screenshots/email-clients/`.
 - **Official skills and CLI**: `npx skills add hyper-elements/hyper-elements` (installs `hyper-elements`, `email-testing`, `brand-templates` into `.agents/skills/`); `hyper-elements check`, `outline`, `render` and `design new` were run.
@@ -38,8 +42,9 @@ stored issue/event/evidence rows -> `buildReportViewModel()` (`reports/build.ts`
 ## Verification (run 2026-11-29)
 
 ```bash
-npx hyper-elements check src/server/reports/templates/page.tsx src/server/reports/templates/email.tsx src/server/reports/templates/document.tsx --max-warnings 0
-# 3 designs: 0 errors, 0 warnings, 0 skipped
+npm run templates:check   # page, email, document, triage with --max-warnings 0
+# 4 designs: 0 errors, 0 warnings, 0 skipped
+npm run gallery           # 21 real issues x 4 formats: 0 errors, 0 warnings, 0 notes; 9/9 guardrails
 npx hyper-elements design new src/server/reports/templates/canvas.tsx -o out/designs/synthetic-card.values.json --values out/designs/card.json
 npx hyper-elements check out/designs/synthetic-card.values.json     # 1 design: 0 errors, 0 warnings
 npx hyper-elements render out/designs/synthetic-card.values.json --out out/rendered --scale 2

@@ -1,0 +1,43 @@
+ReproPack · incident update
+
+Test fixture project: not a production application.
+
+High RP-1 · Open
+
+BACKEND ERROR SPAN: GET /API/ORDERS
+
+An OpenTelemetry span "GET /api/orders" from service "orders-api (synthetic fixture)" ended with error status (HTTP 503): upstream database unavailable.
+
+Project
+
+Synthetic instrumented fixture (test)
+
+Affected route
+
+/api/orders
+
+Last seen (UTC)
+
+2026-11-29 14:18 UTC
+
+Confidence / basis
+
+High · Observed
+
+Users affected: Not measured. Sessions: Not measured (no frontend SDK events). Source events: 4.
+
+EVIDENCE
+
+- Error span "GET /api/orders" from orders-api (synthetic fixture) (OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces, captured 2026-11-29 14:18 UTC)
+- Error span "GET /api/orders" from orders-api (synthetic fixture) (OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces, captured 2026-11-29 14:18 UTC)
+- Error span "GET /api/orders" from orders-api (synthetic fixture) (OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces, captured 2026-11-29 14:18 UTC)
+
+3 item(s) of information are missing; see the full report.
+
+SUGGESTED NEXT STEP
+
+Suggestion (not a confirmed cause): Open the trace in your tracing backend using the recorded trace id.
+
+Open issue RP-1 in ReproPack (https://datwebguy.github.io/repropack/gallery/instrumented-rp-1/page.html)
+
+RP-1-202611291419 · generated 2026-11-29 14:19 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

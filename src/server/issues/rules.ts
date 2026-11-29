@@ -302,7 +302,7 @@ export function describeRule(ruleId: string, m: Meta, message: string): RuleDesc
       const s = Number(m.status);
       return {
         category: "network-failure",
-        title: `${m.method ?? "GET"} ${short(String(m.path ?? m.url), 70)} failed in a user's browser (${s ? `HTTP ${s}` : "network error"})`,
+        title: `${m.method ?? "GET"} ${short(String(m.path ?? m.url), 70)} failed in a browser session (SDK, ${s ? `HTTP ${s}` : "network error"})`,
         observed: `The frontend SDK recorded a failed request: ${m.method ?? "GET"} ${m.url} ${s ? `returned HTTP ${s}` : "failed with a network error"}.`,
         expected: "Application requests succeed.",
         baseSeverity: s >= 500 || !s ? "high" : "medium",

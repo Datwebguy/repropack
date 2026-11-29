@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "reportId": "RP-3-202611291419",
+  "generatedAt": "2026-11-29 14:19 UTC",
+  "generatedAtIso": "2026-11-29T14:19:07.148Z",
+  "appUrl": "https://datwebguy.github.io/repropack",
+  "issueUrl": "https://datwebguy.github.io/repropack/gallery/instrumented-rp-3/page.html",
+  "project": {
+    "id": "prj_6f1a3217f72e4e22",
+    "name": "Synthetic instrumented fixture",
+    "baseUrl": "http://127.0.0.1:4642",
+    "environment": "test",
+    "targetKind": "test-fixture"
+  },
+  "issue": {
+    "id": "iss_ed3cf52ebb4d4b9d",
+    "shortId": "RP-3",
+    "title": "Uncaught exception: TypeError: Cannot read properties of undefined (reading 'orders')",
+    "category": "frontend-runtime",
+    "severity": "high",
+    "status": "open",
+    "confidence": "high",
+    "verification": "observed",
+    "firstSeenAt": "2026-11-29 14:18 UTC",
+    "lastSeenAt": "2026-11-29 14:18 UTC",
+    "eventCount": 5,
+    "affectedUsers": "Not measured",
+    "affectedSessions": "4 anonymous SDK session(s)",
+    "groupingReason": "Grouped by an identical fingerprint (1685c15f): rule \"uncaught-exception\", signature derived from the normalised frontend-runtime details. 5 event(s) across 1 route(s) from frontend-sdk, scanner. Similar-looking text alone never groups events."
+  },
+  "summary": "An uncaught JavaScript exception was raised: TypeError: Cannot read properties of undefined (reading 'orders')",
+  "observed": "An uncaught JavaScript exception was raised: TypeError: Cannot read properties of undefined (reading 'orders')",
+  "expected": "Scripts run without uncaught exceptions.",
+  "affectedRoutes": [
+    "/"
+  ],
+  "severityFactors": [
+    "high: An uncaught exception can interrupt page scripts; the affected user journey is not established."
+  ],
+  "confidenceFactors": [
+    "Directly measured or reported by instrumentation; not a heuristic.",
+    "At least one evidence item is attached."
+  ],
+  "evidence": [
+    {
+      "id": "evd_e84a86ac3ce24973",
+      "label": "Error reported by the frontend SDK",
+      "kind": "sdk-event",
+      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
+      "capturedAt": "2026-11-29 14:18 UTC",
+      "location": "/",
+      "redaction": "query-scrubbed",
+      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4642/:7:45\",\"route\":\"/\",\"sessionId\":\"din0o4s69zomx1xcv9o\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+    },
+    {
+      "id": "evd_887ae5db5b4a41de",
+      "label": "Error reported by the frontend SDK",
+      "kind": "sdk-event",
+      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
+      "capturedAt": "2026-11-29 14:18 UTC",
+      "location": "/",
+      "redaction": "query-scrubbed",
+      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4642/:7:45\",\"route\":\"/\",\"sessionId\":\"vhk8epqbv5gmx1xcx9p\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+    },
+    {
+      "id": "evd_c48c07c2413e401b",
+      "label": "Error reported by the frontend SDK",
+      "kind": "sdk-event",
+      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
+      "capturedAt": "2026-11-29 14:18 UTC",
+      "location": "/",
+      "redaction": "query-scrubbed",
+      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4642/:7:45\",\"route\":\"/\",\"sessionId\":\"ce9y9961yrvmx1xcz8z\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+    },
+    {
+      "id": "evd_7df54ac731414dbd",
+      "label": "Error reported by the frontend SDK",
+      "kind": "sdk-event",
+      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
+      "capturedAt": "2026-11-29 14:18 UTC",
+      "location": "/",
+      "redaction": "query-scrubbed",
+      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4642/:7:45\",\"route\":\"/\",\"sessionId\":\"guhlv9oq3xvmx1xd1c1\",\"userAgent\":\"ReproPackScanner/0.1 (+authorised diagnostic scan; non-destructive; GET/HEAD only)\"}"
+    },
+    {
+      "id": "evd_1243e78a22054a5e",
+      "label": "Uncaught exception (pageerror)",
+      "kind": "console",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.on('pageerror')",
+      "capturedAt": "2026-11-29 14:18 UTC",
+      "location": "http://127.0.0.1:4642/",
+      "redaction": "redacted",
+      "detail": "Cannot read properties of undefined (reading 'orders')"
+    },
+    {
+      "id": "evd_470fe54fb19d4b27",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 14:18 UTC",
+      "location": "http://127.0.0.1:4642/",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 49291e4ce6cd7f85…)."
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-11-29 14:18 UTC",
+      "label": "uncaught-exception on /",
+      "source": "Frontend SDK (user browser)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:18 UTC",
+      "label": "uncaught-exception on /",
+      "source": "Frontend SDK (user browser)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:18 UTC",
+      "label": "uncaught-exception on /",
+      "source": "Frontend SDK (user browser)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:18 UTC",
+      "label": "uncaught-exception on /",
+      "source": "Frontend SDK (user browser)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:18 UTC",
+      "label": "uncaught-exception on /",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    }
+  ],
+  "activity": {
+    "from": "2026-11-29 14:18 UTC",
+    "to": "2026-11-29 14:18 UTC",
+    "marks": [
+      {
+        "position": 0,
+        "source": "frontend-sdk"
+      },
+      {
+        "position": 0.31131395628152775,
+        "source": "frontend-sdk"
+      },
+      {
+        "position": 0.6195051645447994,
+        "source": "frontend-sdk"
+      },
+      {
+        "position": 0.9440307470574105,
+        "source": "frontend-sdk"
+      },
+      {
+        "position": 1,
+        "source": "scanner"
+      }
+    ],
+    "bySource": [
+      {
+        "source": "scanner",
+        "count": 1
+      },
+      {
+        "source": "frontend-sdk",
+        "count": 4
+      }
+    ]
+  },
+  "reproduction": {
+    "state": "not-captured",
+    "note": "No reproduction steps were captured. Reproduction needs the user actions that preceded the event, which are not collected.",
+    "steps": []
+  },
+  "missingInformation": [
+    "Affected user count is not measured: the SDK reports anonymous sessions, not users.",
+    "User actions leading to this event are not collected, so reproduction steps are unknown."
+  ],
+  "suggestions": [
+    "Suggestion (not a confirmed cause): Locate the throwing script from the recorded stack top (if collected) and reproduce locally.",
+    "Suggestion (not a confirmed cause): Add source maps for production bundles if the stack is minified."
+  ],
+  "related": [],
+  "sources": [
+    "Scan scn_7996e3ef33c443d2 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:18 UTC",
+    "Telemetry source: Frontend SDK (user browser)"
+  ],
+  "limitations": [
+    "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",
+    "Pages behind authentication were not scanned; no credentials, cookies or form values are collected.",
+    "External (cross-origin) links were not checked: scope is the approved origin only.",
+    "State-changing requests (POST/PUT/PATCH/DELETE) initiated by pages are blocked and not recorded as failures.",
+    "Performance values are single-run lab measurements from headless Chromium without throttling.",
+    "Automated accessibility checks (axe-core) cover only a subset of WCAG; passing them is not a conformance claim."
+  ]
+}

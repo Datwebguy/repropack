@@ -14,7 +14,7 @@ import { audit, mergeIssues, splitIssue, recomputeIssue } from "./issues/engine.
 import { rowToEvent, rowToEvidence, rowToIssue } from "./issues/store.js";
 import { ingestFrontend, ingestOtlpLogs, ingestOtlpTraces, sdkPayload } from "./telemetry/ingest.js";
 import { buildReportViewModel, saveReport } from "./reports/build.js";
-import { renderCanvasReport, renderDocumentReport, renderEmailReport, renderPageReport, ReportError } from "./reports/render.js";
+import { renderCanvasReport, renderDocumentHtml, renderDocumentReport, renderEmailReport, renderPageReport, ReportError } from "./reports/render.js";
 import type { ReportViewModel } from "./reports/viewModel.js";
 import { SEVERITIES, STATUSES } from "../shared/types.js";
 
@@ -381,6 +381,11 @@ export function createApp(opts: AppOptions) {
           const o = await renderEmailReport(r.vm);
           c.header("Content-Type", "text/plain; charset=utf-8");
           return c.body(o.text);
+        }
+        case "document.html": {
+          c.header("Content-Security-Policy", reportCsp);
+          c.header("Content-Type", "text/html; charset=utf-8");
+          return c.body(await renderDocumentHtml(r.vm, c.req.query("size") === "letter" ? "letter" : "a4"));
         }
         case "document.pdf": {
           const fmt = c.req.query("size") === "letter" ? "letter" : "a4";

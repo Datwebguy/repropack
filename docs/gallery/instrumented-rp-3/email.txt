@@ -1,0 +1,43 @@
+ReproPack · incident update
+
+Test fixture project: not a production application.
+
+High RP-3 · Open
+
+UNCAUGHT EXCEPTION: TYPEERROR: CANNOT READ PROPERTIES OF UNDEFINED (READING 'ORDERS')
+
+An uncaught JavaScript exception was raised: TypeError: Cannot read properties of undefined (reading 'orders')
+
+Project
+
+Synthetic instrumented fixture (test)
+
+Affected route
+
+/
+
+Last seen (UTC)
+
+2026-11-29 14:18 UTC
+
+Confidence / basis
+
+High · Observed
+
+Users affected: Not measured. Sessions: 4 anonymous SDK session(s). Source events: 5.
+
+EVIDENCE
+
+- Error reported by the frontend SDK (Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser, captured 2026-11-29 14:18 UTC)
+- Error reported by the frontend SDK (Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser, captured 2026-11-29 14:18 UTC)
+- Error reported by the frontend SDK (Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser, captured 2026-11-29 14:18 UTC)
+
+2 item(s) of information are missing; see the full report.
+
+SUGGESTED NEXT STEP
+
+Suggestion (not a confirmed cause): Locate the throwing script from the recorded stack top (if collected) and reproduce locally.
+
+Open issue RP-3 in ReproPack (https://datwebguy.github.io/repropack/gallery/instrumented-rp-3/page.html)
+
+RP-3-202611291419 · generated 2026-11-29 14:19 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

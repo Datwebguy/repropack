@@ -1,0 +1,41 @@
+ReproPack · incident update
+
+Test fixture project: not a production application.
+
+High RP-17 · Open
+
+BROKEN LINK: HTTP://127.0.0.1:44813/SERVER-ERROR (HTTP 500)
+
+http://127.0.0.1:44813/server-error returned HTTP 500. Linked from 1 page(s).
+
+Project
+
+Synthetic fixture site (defective by design) (test)
+
+Affected route
+
+/server-error
+
+Last seen (UTC)
+
+2026-11-29 14:18 UTC
+
+Confidence / basis
+
+High · Observed
+
+Users affected: Not measured. Sessions: Not measured (no frontend SDK events). Source events: 1.
+
+EVIDENCE
+
+- Linked page response (followed by the scanner) (ReproPack scanner (Playwright); method: playwright:page.goto response, captured 2026-11-29 14:18 UTC)
+
+3 item(s) of information are missing; see the full report.
+
+SUGGESTED NEXT STEP
+
+Suggestion (not a confirmed cause): Fix or remove the link, or restore the destination.
+
+Open issue RP-17 in ReproPack (https://datwebguy.github.io/repropack/gallery/fixture-rp-17/page.html)
+
+RP-17-202611291418 · generated 2026-11-29 14:18 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

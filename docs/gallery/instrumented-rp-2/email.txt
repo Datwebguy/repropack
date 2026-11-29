@@ -1,0 +1,43 @@
+ReproPack · incident update
+
+Test fixture project: not a production application.
+
+High RP-2 · Open
+
+GET /API/ORDERS FAILED IN A BROWSER SESSION (SDK, HTTP 503)
+
+The frontend SDK recorded a failed request: GET /api/orders returned HTTP 503.
+
+Project
+
+Synthetic instrumented fixture (test)
+
+Affected route
+
+/
+
+Last seen (UTC)
+
+2026-11-29 14:18 UTC
+
+Confidence / basis
+
+High · Observed
+
+Users affected: Not measured. Sessions: 4 anonymous SDK session(s). Source events: 4.
+
+EVIDENCE
+
+- Failed request reported by the frontend SDK (Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser, captured 2026-11-29 14:18 UTC)
+- Failed request reported by the frontend SDK (Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser, captured 2026-11-29 14:18 UTC)
+- Failed request reported by the frontend SDK (Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser, captured 2026-11-29 14:18 UTC)
+
+3 item(s) of information are missing; see the full report.
+
+SUGGESTED NEXT STEP
+
+Suggestion (not a confirmed cause): Compare with backend telemetry for the same path and time window if connected.
+
+Open issue RP-2 in ReproPack (https://datwebguy.github.io/repropack/gallery/instrumented-rp-2/page.html)
+
+RP-2-202611291419 · generated 2026-11-29 14:19 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

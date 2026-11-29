@@ -50,7 +50,7 @@ export function IssuePage() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="grid min-w-0 content-start gap-4">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4">
           <Card>
             <CardHeader><CardTitle className="flex items-center gap-2">What happened <BasisBadge b="observed" /></CardTitle></CardHeader>
             <CardContent>
@@ -76,7 +76,7 @@ export function IssuePage() {
           <Events issue={i} events={events} reload={reload} />
         </div>
 
-        <aside className="grid content-start gap-4">
+        <aside className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4">
           <Card>
             <CardContent className="grid gap-3 text-[13px]">
               <Prop label="Status"><Select label="Status" value={i.status} onValueChange={(v) => patch({ status: v })} options={STATUSES.map((s) => ({ value: s, label: <StatusLabel s={s} /> }))} className="w-full" /></Prop>

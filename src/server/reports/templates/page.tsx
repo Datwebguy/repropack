@@ -3,8 +3,8 @@ import { template } from "@hyper-elements/react/template";
 import { lint } from "@hyper-elements/lint";
 import { COLORS, FONT_MONO, brandTheme } from "../brand.js";
 import { pageFields } from "./fields.js";
-import { SYNTHETIC_EXAMPLE, SYNTHETIC_SECTIONS } from "./example.js";
-import { APP_HOST, FactTable, SeverityMark, STATUS_LABEL, BASIS_LABEL, cap, label, sectionAtoms } from "./shared.js";
+import { SYNTHETIC_ACTIVITY, SYNTHETIC_EXAMPLE, SYNTHETIC_SECTIONS } from "./example.js";
+import { APP_HOST, ActivityStrip, FactTable, SeverityMark, SeverityScale, STATUS_LABEL, BASIS_LABEL, cap, label, sectionAtoms } from "./shared.js";
 
 /** Responsive engineering report page. Root: Page. */
 export default template({
@@ -20,7 +20,7 @@ export default template({
     links: { domains: [APP_HOST] },
     root: { lang: true, title: true },
   },
-  example: { ...SYNTHETIC_EXAMPLE, sections: SYNTHETIC_SECTIONS },
+  example: { ...SYNTHETIC_EXAMPLE, ...SYNTHETIC_ACTIVITY, sections: SYNTHETIC_SECTIONS },
   render(v) {
     return (
       <Page
@@ -66,6 +66,12 @@ export default template({
               ["Report generated (UTC)", v.generatedAt],
             ]}
           />
+        </Section>
+        <Section style={{ padding: [16, 24, 8], gap: 12 }}>
+          <Heading level={2}>Severity and activity</Heading>
+          <SeverityScale severity={v.severity} width={832} fontSize={15} />
+          <Text style={{ fontSize: 14, color: COLORS.muted }}>Each dot is one stored source event, placed on the time span between the first and last observation.</Text>
+          <ActivityStrip marks={v.activityMarks} from={v.activityFrom} to={v.activityTo} width={832} fontSize={15} labelWidth={170} />
         </Section>
         <Section style={{ padding: [8, 24, 32], gap: 22 }}>
           {v.sections.map((b, i) => (

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "reportId": "RP-6-202611291418",
+  "generatedAt": "2026-11-29 14:18 UTC",
+  "generatedAtIso": "2026-11-29T14:18:51.793Z",
+  "appUrl": "https://datwebguy.github.io/repropack",
+  "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-6/page.html",
+  "project": {
+    "id": "prj_50201e4b8d4c4421",
+    "name": "Synthetic fixture site (defective by design)",
+    "baseUrl": "http://127.0.0.1:44813",
+    "environment": "test",
+    "targetKind": "test-fixture"
+  },
+  "issue": {
+    "id": "iss_7a92810cdca24b3d",
+    "shortId": "RP-6",
+    "title": "GET /api/fail returned HTTP 503",
+    "category": "network-failure",
+    "severity": "high",
+    "status": "open",
+    "confidence": "high",
+    "verification": "observed",
+    "firstSeenAt": "2026-11-29 14:18 UTC",
+    "lastSeenAt": "2026-11-29 14:18 UTC",
+    "eventCount": 1,
+    "affectedUsers": "Not measured",
+    "affectedSessions": "Not measured (no frontend SDK events)",
+    "groupingReason": "Grouped by an identical fingerprint (3c3828c4): rule \"http-error\", signature derived from the normalised network-failure details. 1 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
+  },
+  "summary": "A fetch request GET http://127.0.0.1:44813/api/fail returned HTTP 503.",
+  "observed": "A fetch request GET http://127.0.0.1:44813/api/fail returned HTTP 503.",
+  "expected": "Application requests succeed.",
+  "affectedRoutes": [
+    "/"
+  ],
+  "severityFactors": [
+    "high: Server error (5xx) response to a page-initiated request."
+  ],
+  "confidenceFactors": [
+    "Directly measured or reported by instrumentation; not a heuristic.",
+    "At least one evidence item is attached."
+  ],
+  "evidence": [
+    {
+      "id": "evd_b17c120f57ab46a0",
+      "label": "HTTP 503 for fetch request",
+      "kind": "http-response",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.on('response')",
+      "capturedAt": "2026-11-29 14:18 UTC",
+      "location": "http://127.0.0.1:44813/api/fail",
+      "redaction": "none-needed",
+      "detail": "GET http://127.0.0.1:44813/api/fail HTTP 503 (fetch)"
+    },
+    {
+      "id": "evd_522f13bd14624e01",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 14:18 UTC",
+      "location": "http://127.0.0.1:44813/api/fail",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-11-29 14:18 UTC",
+      "label": "http-error on /",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    }
+  ],
+  "activity": {
+    "from": "2026-11-29 14:18 UTC",
+    "to": "2026-11-29 14:18 UTC",
+    "marks": [
+      {
+        "position": 0.5,
+        "source": "scanner"
+      }
+    ],
+    "bySource": [
+      {
+        "source": "scanner",
+        "count": 1
+      }
+    ]
+  },
+  "reproduction": {
+    "state": "captured",
+    "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
+    "steps": [
+      "Open http://127.0.0.1:44813/api/fail in a desktop browser (the scanner used headless Chromium).",
+      "Wait for the page's load event to complete.",
+      "Open the browser developer tools Network tab and look for the failing request listed in the evidence."
+    ]
+  },
+  "missingInformation": [
+    "Backend telemetry (OpenTelemetry traces/logs) is not connected, so server-side behaviour is unknown.",
+    "Affected user count is not measured: no frontend SDK events back this issue."
+  ],
+  "suggestions": [
+    "Suggestion (not a confirmed cause): Check the API handler for this route and its server-side logs around the observation time (requires backend telemetry).",
+    "Suggestion (not a confirmed cause): Check whether the request depends on authentication or parameters the scanner did not have."
+  ],
+  "related": [],
+  "sources": [
+    "Scan scn_838a52fddccf4489 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:18 UTC"
+  ],
+  "limitations": [
+    "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",
+    "Pages behind authentication were not scanned; no credentials, cookies or form values are collected.",
+    "External (cross-origin) links were not checked: scope is the approved origin only.",
+    "State-changing requests (POST/PUT/PATCH/DELETE) initiated by pages are blocked and not recorded as failures.",
+    "Performance values are single-run lab measurements from headless Chromium without throttling.",
+    "Automated accessibility checks (axe-core) cover only a subset of WCAG; passing them is not a conformance claim.",
+    "1 state-changing request(s) initiated by page scripts were blocked."
+  ]
+}

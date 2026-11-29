@@ -9,7 +9,7 @@ import { ErrorBox, LoadingRows, SeverityBadge } from "../components/domain.js";
 const FORMATS = [
   { key: "page", label: "Page", icon: <Globe />, root: "Page", file: "page.html", tpl: "repropack.ReportPage", note: "Responsive web report." },
   { key: "email", label: "Email", icon: <Mail />, root: "Email", file: "email.html", tpl: "repropack.IncidentEmail", note: "Operational incident update. Rendered and previewed; ReproPack never sends it." },
-  { key: "document", label: "Document", icon: <FileText />, root: "Document", file: "document.pdf", tpl: "repropack.ReportDocument", note: "Printable handoff, A4 or Letter." },
+  { key: "document", label: "Document", icon: <FileText />, root: "Document", file: "document.html", tpl: "repropack.ReportDocument", note: "Printable handoff, A4 or Letter. Preview shows the PDF\u2019s pages as print HTML." },
   { key: "canvas", label: "Canvas", icon: <Image />, root: "Canvas", file: "card.png", tpl: "repropack.IssueCard", note: "Issue card, 1200×630 at 2×." },
 ] as const;
 
@@ -48,15 +48,22 @@ export function ReportPage() {
         })}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px] [&>*]:min-w-0">
         <Card className="overflow-hidden">
           <CardHeader><CardTitle className="flex items-center gap-2 [&_svg]:size-4">{f.icon}{f.label} preview</CardTitle><span className="text-xs text-muted-foreground">{f.note}</span></CardHeader>
           <div className="bg-muted/50 p-3">
-            {tab === "canvas" ? <img src={`${base}/card.png`} alt={`Issue card for ${vm.issue.shortId}: ${vm.issue.title}`} className="w-full rounded border bg-white shadow-sm" /> : <iframe title={`${f.label} preview`} src={`${base}/${f.file}`} sandbox="" className="h-[780px] w-full rounded border bg-white shadow-sm" />}
+            {tab === "canvas" ? (
+              <img src={`${base}/card.png`} alt={`Issue card for ${vm.issue.shortId}: ${vm.issue.title}`} className="w-full rounded border bg-white shadow-sm" />
+            ) : tab === "document" ? (
+              // Hyper Elements' print HTML of the same Document: identical pages to the PDF, previewable in a sandbox.
+              <iframe key="doc" title="Document preview (print HTML of the PDF's pages)" src={`${base}/document.html`} sandbox="" className="h-[780px] w-full rounded border bg-neutral-200 shadow-sm" />
+            ) : (
+              <iframe key={tab} title={`${f.label} preview`} src={`${base}/${f.file}`} sandbox="" className="h-[780px] w-full rounded border bg-white shadow-sm" />
+            )}
           </div>
         </Card>
-        <div className="grid content-start gap-4">
-          <Card>
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4">
+          <Card className="min-w-0 overflow-hidden">
             <CardHeader><CardTitle>Download</CardTitle></CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               <a className={buttonVariants({ variant: "outline", size: "sm" })} href={`${base}/page.html`} target="_blank" rel="noreferrer"><ExternalLink />Open page</a>
@@ -76,8 +83,8 @@ export function ReportPage() {
           </Card>
           <Card>
             <CardHeader><CardTitle>Record facts</CardTitle></CardHeader>
-            <CardContent className="grid gap-1.5 text-[12.5px]">
-              {[["Project", vm.project.name], ["Route", vm.affectedRoutes[0] ?? "–"], ["Events", vm.issue.eventCount], ["Evidence", vm.evidence.length], ["Confidence", vm.issue.confidence], ["Users affected", vm.issue.affectedUsers]].map(([k, v]) => <div key={k as string} className="flex justify-between gap-3"><span className="text-muted-foreground">{k}</span><span className="truncate text-right">{v}</span></div>)}
+            <CardContent className="grid grid-cols-[minmax(0,1fr)] gap-1.5 text-[12.5px]">
+              {[["Project", vm.project.name], ["Route", vm.affectedRoutes[0] ?? "–"], ["Events", vm.issue.eventCount], ["Evidence", vm.evidence.length], ["Confidence", vm.issue.confidence], ["Users affected", vm.issue.affectedUsers]].map(([k, v]) => <div key={k as string} className="flex justify-between gap-3"><span className="text-muted-foreground">{k}</span><span className="min-w-0 truncate text-right">{v}</span></div>)}
             </CardContent>
           </Card>
         </div>

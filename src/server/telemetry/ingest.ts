@@ -50,6 +50,10 @@ export function ingestFrontend(db: DB, project: { id: string; environment: strin
     } else {
       const isRej = e.type === "unhandledrejection";
       const name = (e.name ?? "Error").slice(0, 60);
+      // Browsers prefix window.onerror messages ("Uncaught TypeError: ..."); strip that so the same error
+      // fingerprints identically whether the scanner or the SDK observed it.
+      const esc = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      msg.text = msg.text.replace(/^Uncaught\s+(\(in promise\)\s+)?/i, "").replace(new RegExp(`^${esc}:\\s*`), "");
       ev = {
         ...common,
         category: "frontend-runtime",

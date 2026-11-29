@@ -95,6 +95,16 @@ export function buildReportViewModel(db: DB, issueId: string, now = new Date()):
     basis: "observed" as const,
   }));
 
+  const times = events.map((e) => Date.parse(e.timestamp));
+  const t0 = Math.min(...times);
+  const t1 = Math.max(...times);
+  const activity = {
+    from: fmt(new Date(t0).toISOString()),
+    to: fmt(new Date(t1).toISOString()),
+    marks: events.slice(0, 200).map((e) => ({ position: t1 === t0 ? 0.5 : (Date.parse(e.timestamp) - t0) / (t1 - t0), source: e.source })),
+    bySource: (["scanner", "frontend-sdk", "otlp-trace", "otlp-log"] as const).map((source) => ({ source, count: events.filter((e) => e.source === source).length })).filter((x) => x.count > 0),
+  };
+
   const reproduction =
     issue.reproductionSteps.length > 0
       ? { state: "captured" as const, note: "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.", steps: issue.reproductionSteps }
@@ -132,6 +142,7 @@ export function buildReportViewModel(db: DB, issueId: string, now = new Date()):
     confidenceFactors: issue.confidenceFactors,
     evidence: evidence.map(describeEvidence),
     timeline,
+    activity,
     reproduction,
     missingInformation: issue.missingInformation,
     suggestions: issue.suggestions,

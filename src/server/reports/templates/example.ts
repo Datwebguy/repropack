@@ -29,6 +29,15 @@ export const SYNTHETIC_EXAMPLE = {
   summary: "This is a synthetic example record used to define the template. It is not a finding.",
 };
 
+export const SYNTHETIC_ACTIVITY = {
+  activityFrom: "2026-01-01 00:00 UTC",
+  activityTo: "2026-01-01 00:05 UTC",
+  activityMarks: [
+    { position: 0, source: "scanner" as const },
+    { position: 1, source: "scanner" as const },
+  ],
+};
+
 export const SYNTHETIC_EVIDENCE = {
   id: "EV-EXAMPLE-1",
   label: "Synthetic: image request failed",

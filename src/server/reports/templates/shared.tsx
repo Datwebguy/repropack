@@ -1,6 +1,10 @@
 import type { ReactElement } from "react";
-import { Column, Divider, Heading, Row, Span, Table, TableCell, TableRow, Text } from "@hyper-elements/react";
+import { Circle, Column, Divider, Heading, Line, Rect, Row, Span, Svg, Table, TableCell, TableRow, Text } from "@hyper-elements/react";
 import { COLORS, FONT_MONO, SEVERITY_COLOR, SEVERITY_LABEL } from "../brand.js";
+
+export const SOURCE_COLOR: Record<string, string> = { scanner: COLORS.accent, "frontend-sdk": "#7c3aed", "otlp-trace": "#c2410c", "otlp-log": "#8a5a00" };
+export const SOURCE_NAME: Record<string, string> = { scanner: "Scanner", "frontend-sdk": "Frontend SDK", "otlp-trace": "OTel traces", "otlp-log": "OTel logs" };
+const LANES = ["scanner", "frontend-sdk", "otlp-trace", "otlp-log"];
 
 export const APP_URL = process.env.REPROPACK_PUBLIC_URL ?? "http://repropack.localhost:5173";
 export const APP_HOST = new URL(APP_URL).hostname;
@@ -238,4 +242,72 @@ export function paginate(atoms: Atom[], firstPageUsed: number, capacity: number)
 
 export function Rule() {
   return <Divider style={{ borderTop: `1px solid ${COLORS.rule}` }} />;
+}
+
+/**
+ * Activity strip: every source event of the issue placed on its observed time span, one lane per
+ * source. Drawn with Svg shapes, so the Page, the PDF and the image show the same vectors.
+ * Lanes with no events stay empty: an unconnected source is shown as having nothing, not hidden.
+ */
+export function ActivityStrip({ marks, from, to, width, fontSize = 12, labelWidth = 110 }: { marks: { position: number; source: string }[]; from: string; to: string; width: number; fontSize?: number; labelWidth?: number }) {
+  const laneH = Math.round(fontSize * 1.9);
+  const h = laneH * LANES.length;
+  const svgW = width - labelWidth - 12;
+  const pad = 8;
+  const x = (p: number) => pad + p * (svgW - pad * 2);
+  const count = (src: string) => marks.filter((m) => m.source === src).length;
+  return (
+    <Column style={{ gap: 4 }}>
+      <Row style={{ gap: 12, alignItems: "start" }}>
+        <Column style={{ width: labelWidth, gap: 0 }}>
+          {LANES.map((l) => (
+            <Text key={l} style={{ fontSize, lineHeight: `${laneH}px`, color: count(l) ? COLORS.ink : COLORS.muted }}>
+              {`${SOURCE_NAME[l]} · ${count(l)}`}
+            </Text>
+          ))}
+        </Column>
+        <Svg width={svgW} height={h} title={`${marks.length} source events between ${from} and ${to}`} style={{ flex: "none" }}>
+          {LANES.map((l, i) => (
+            <Rect key={`lane-${l}`} x={0} y={i * laneH + 2} width={svgW} height={laneH - 4} rx={3} style={{ fill: i % 2 ? "#ffffff" : COLORS.panel }} />
+          ))}
+          {LANES.map((l, i) => (
+            <Line key={`axis-${l}`} x1={pad} y1={i * laneH + laneH / 2} x2={svgW - pad} y2={i * laneH + laneH / 2} style={{ stroke: COLORS.rule, strokeWidth: 1 }} />
+          ))}
+          {marks.map((m, j) => {
+            const lane = Math.max(0, LANES.indexOf(m.source));
+            return <Circle key={j} cx={x(m.position)} cy={lane * laneH + laneH / 2} r={Math.max(3, laneH * 0.22)} style={{ fill: SOURCE_COLOR[m.source] ?? COLORS.muted, opacity: 0.85 }} />;
+          })}
+        </Svg>
+      </Row>
+      <Row style={{ gap: 12 }}>
+        <Column style={{ width: labelWidth }}><Text style={{ fontSize: fontSize - 1, color: COLORS.muted }}>Observed span</Text></Column>
+        <Row style={{ justifyContent: "space-between" }}>
+          <Text style={{ fontSize: fontSize - 1, color: COLORS.muted, fontFamily: FONT_MONO }}>{from}</Text>
+          <Text style={{ fontSize: fontSize - 1, color: COLORS.muted, fontFamily: FONT_MONO, textAlign: "right" }}>{to}</Text>
+        </Row>
+      </Row>
+    </Column>
+  );
+}
+
+/** Five-step severity scale with the issue's level filled; label text accompanies the colour. */
+export function SeverityScale({ severity, width, height = 10, fontSize = 12 }: { severity: string; width: number; height?: number; fontSize?: number }) {
+  const order = ["info", "low", "medium", "high", "critical"];
+  const idx = order.indexOf(severity);
+  const gap = 4;
+  const seg = (width - gap * 4) / 5;
+  return (
+    <Column style={{ gap: 4 }}>
+      <Svg width={width} height={height} title={`Severity ${severity}, ${idx + 1} of 5`}>
+        {order.map((s, i) => (
+          <Rect key={s} x={i * (seg + gap)} y={0} width={seg} height={height} rx={2} style={{ fill: i <= idx ? SEVERITY_COLOR[severity] ?? COLORS.info : COLORS.rule, opacity: i === idx ? 1 : i < idx ? 0.45 : 1 }} />
+        ))}
+      </Svg>
+      <Row style={{ justifyContent: "space-between" }}>
+        {order.map((s) => (
+          <Text key={s} style={{ fontSize: fontSize - 1, color: s === severity ? COLORS.ink : COLORS.muted, fontWeight: s === severity ? 700 : 400, textAlign: "center" }}>{SEVERITY_LABEL[s]}</Text>
+        ))}
+      </Row>
+    </Column>
+  );
 }

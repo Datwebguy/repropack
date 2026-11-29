@@ -55,6 +55,12 @@ export function syntheticViewModel(over: Partial<{ evidenceCount: number; titleL
     confidenceFactors: ["Synthetic factor: single measurement."],
     evidence,
     timeline: evidence.slice(0, 6).map((e, i) => ({ at: `2026-01-01 10:0${i} UTC`, label: `Synthetic event ${i + 1}`, source: "synthetic fixture", basis: "observed" as const })),
+    activity: {
+      from: "2026-01-01 09:00 UTC",
+      to: "2026-01-01 10:00 UTC",
+      marks: evidence.map((_, i) => ({ position: evidenceCount > 1 ? i / (evidenceCount - 1) : 0.5, source: (i % 4 === 3 ? "otlp-trace" : i % 3 === 2 ? "frontend-sdk" : "scanner") as "scanner" | "frontend-sdk" | "otlp-trace" })),
+      bySource: [],
+    },
     reproduction:
       over.reproduction === false
         ? { state: "not-captured", note: "No reproduction steps were captured.", steps: [] }

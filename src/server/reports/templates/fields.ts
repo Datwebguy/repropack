@@ -1,5 +1,6 @@
 import { prop } from "@hyper-elements/react";
 import { SEVERITIES, STATUSES, CONFIDENCES, BASES } from "../../../shared/types.js";
+import { ACTIVITY_SOURCES } from "../viewModel.js";
 
 /**
  * Field definitions shared by the four report templates. Every template takes
@@ -52,6 +53,16 @@ const evidenceItem = prop.object(
 
 const listOfText = (label: string, max = 60) => prop.list(prop.text({ label, required: true, maxLength: MAX.line }), { label, required: true, min: 0, max });
 
+/** The issue's source events on its observed time span; drawn as an Svg strip (Page, Document, Canvas). */
+export const activityFields = {
+  activityFrom: text("Activity span start (UTC)", 40),
+  activityTo: text("Activity span end (UTC)", 40),
+  activityMarks: prop.list(
+    prop.object({ position: prop.number({ label: "Position on the span (0..1)", required: true, min: 0, max: 1 }), source: prop.choice(ACTIVITY_SOURCES, { label: "Source", required: true }) }, { label: "Event mark", required: true }),
+    { label: "Event marks", required: true, min: 0, max: 200 },
+  ),
+};
+
 /** Report sections, as approved block types. The template decides how each looks. */
 export const sectionBlocks = prop.blocks(
   {
@@ -101,8 +112,8 @@ export const emailFields = {
   gapCount: prop.number({ label: "Missing-information items", required: true, min: 0, integer: true }),
 };
 
-export const pageFields = { ...identityFields, sections: sectionBlocks };
-export const documentFields = { ...identityFields, sections: sectionBlocks };
+export const pageFields = { ...identityFields, ...activityFields, sections: sectionBlocks };
+export const documentFields = { ...identityFields, ...activityFields, sections: sectionBlocks };
 
 /** The Canvas card takes a deliberately small subset. */
 export const canvasFields = {
@@ -123,4 +134,5 @@ export const canvasFields = {
   lastSeen: identityFields.lastSeen,
   evidenceCount: prop.number({ label: "Evidence items", required: true, min: 0, integer: true }),
   evidenceKinds: prop.text({ label: "Evidence kinds", required: true, maxLength: 120 }),
+  ...activityFields,
 };

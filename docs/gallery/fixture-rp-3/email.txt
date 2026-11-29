@@ -1,0 +1,42 @@
+ReproPack · incident update
+
+Test fixture project: not a production application.
+
+Low RP-3 · Open
+
+FAILED IMAGE REQUEST: /IMG/MISSING.PNG (HTTP 404)
+
+A image request to http://127.0.0.1:44813/img/missing.png returned HTTP 404.
+
+Project
+
+Synthetic fixture site (defective by design) (test)
+
+Affected route
+
+/
+
+Last seen (UTC)
+
+2026-11-29 14:18 UTC
+
+Confidence / basis
+
+High · Observed
+
+Users affected: Not measured. Sessions: Not measured (no frontend SDK events). Source events: 1.
+
+EVIDENCE
+
+- HTTP 404 for image request (ReproPack scanner (Playwright); method: playwright:page.on('response'), captured 2026-11-29 14:18 UTC)
+- Screenshot of the page when the scan observed this finding (ReproPack scanner (Playwright); method: playwright:page.screenshot, captured 2026-11-29 14:18 UTC)
+
+2 item(s) of information are missing; see the full report.
+
+SUGGESTED NEXT STEP
+
+Suggestion (not a confirmed cause): Check that the asset path exists in the deployed build and that the filename hash matches.
+
+Open issue RP-3 in ReproPack (https://datwebguy.github.io/repropack/gallery/fixture-rp-3/page.html)
+
+RP-3-202611291419 · generated 2026-11-29 14:19 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

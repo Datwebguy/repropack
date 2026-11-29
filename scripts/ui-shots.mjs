@@ -12,7 +12,7 @@ await page.goto(base);
 await page.fill("input[type=password]", process.env.REPROPACK_ADMIN_PASSWORD);
 await page.click("button[type=submit]");
 await page.waitForSelector("h1:has-text('Projects')");
-const settle = () => page.waitForLoadState("networkidle").then(() => page.waitForTimeout(400));
+const settle = () => page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => undefined).then(() => page.waitForTimeout(500));
 const shot = async (name, full = false) => { await settle(); await page.screenshot({ path: `${out}/${name}.png`, fullPage: full }); };
 const projects = await get("/api/projects");
 const fx = projects.find((p) => p.name.startsWith("Synthetic fixture site"));

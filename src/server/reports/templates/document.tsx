@@ -2,14 +2,14 @@ import { Column, Document, Heading, PageFooter, PageHeader, PageNumber, Row, Spa
 import { template } from "@hyper-elements/react/template";
 import { COLORS } from "../brand.js";
 import { documentFields } from "./fields.js";
-import { SYNTHETIC_EXAMPLE, SYNTHETIC_SECTIONS } from "./example.js";
-import { APP_HOST, FONT_FACES, FactTable, SeverityMark, STATUS_LABEL, BASIS_LABEL, cap, paginate, sectionAtoms } from "./shared.js";
+import { SYNTHETIC_ACTIVITY, SYNTHETIC_EXAMPLE, SYNTHETIC_SECTIONS } from "./example.js";
+import { APP_HOST, ActivityStrip, FONT_FACES, FactTable, SeverityScale, SeverityMark, STATUS_LABEL, BASIS_LABEL, cap, paginate, sectionAtoms } from "./shared.js";
 
 // Hyper Elements does not flow content across pages ("Nothing flows from one page to the
 // next"), so this template paginates itself from estimated atom heights and places every
 // page explicitly. `document/overflow` then verifies each page against its room.
 const PAGE_CAPACITY = { a4: 900, letter: 870 } as const;
-const FIRST_PAGE_USED = 470; // title block + record table
+const FIRST_PAGE_USED = 640; // title block + record table
 
 /** Printable A4 / Letter engineering handoff. Root: Document. */
 export default template({
@@ -24,7 +24,7 @@ export default template({
     require: { core: ["layout/overflow", "document/overflow"] },
     links: { domains: [APP_HOST] },
   },
-  example: { ...SYNTHETIC_EXAMPLE, sections: SYNTHETIC_SECTIONS },
+  example: { ...SYNTHETIC_EXAMPLE, ...SYNTHETIC_ACTIVITY, sections: SYNTHETIC_SECTIONS },
   render(v, { format }) {
     const atoms = v.sections.flatMap((b, i) => sectionAtoms(b as any, i, { print: true }));
     const pages = paginate(atoms, FIRST_PAGE_USED, PAGE_CAPACITY[format === "letter" ? "letter" : "a4"]);
@@ -77,6 +77,11 @@ export default template({
                       ["Affected sessions", v.affectedSessions],
                     ]}
                   />
+                </Column>
+                <Column style={{ gap: 6 }}>
+                  <Heading level={2} style={{ fontSize: 13.5 }}>Severity and activity</Heading>
+                  <SeverityScale severity={v.severity} width={690} height={8} fontSize={9} />
+                  <ActivityStrip marks={v.activityMarks} from={v.activityFrom} to={v.activityTo} width={690} fontSize={9} labelWidth={100} />
                 </Column>
               </>
             ) : null}

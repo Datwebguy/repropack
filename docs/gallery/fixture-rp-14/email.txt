@@ -1,0 +1,42 @@
+ReproPack · incident update
+
+Test fixture project: not a production application.
+
+Low RP-14 · Open
+
+PAGE HAS NO <TITLE>
+
+The document has no non-empty <title> element.
+
+Project
+
+Synthetic fixture site (defective by design) (test)
+
+Affected route
+
+/pricing
+
+Last seen (UTC)
+
+2026-11-29 14:18 UTC
+
+Confidence / basis
+
+High · Observed
+
+Users affected: Not measured. Sessions: Not measured (no frontend SDK events). Source events: 1.
+
+EVIDENCE
+
+- Document <title> is empty (ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read), captured 2026-11-29 14:18 UTC)
+- Screenshot of the page when the scan observed this finding (ReproPack scanner (Playwright); method: playwright:page.screenshot, captured 2026-11-29 14:18 UTC)
+
+2 item(s) of information are missing; see the full report.
+
+SUGGESTED NEXT STEP
+
+Suggestion (not a confirmed cause): Set a unique, descriptive <title> for the route.
+
+Open issue RP-14 in ReproPack (https://datwebguy.github.io/repropack/gallery/fixture-rp-14/page.html)
+
+RP-14-202611291419 · generated 2026-11-29 14:19 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

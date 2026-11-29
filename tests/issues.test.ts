@@ -154,3 +154,16 @@ describe("severity and confidence", () => {
     expect(i.confidence).toBe("low");
   });
 });
+
+describe("cross-source grouping", () => {
+  it("groups the scanner's and the SDK's report of the same exception into one issue", async () => {
+    const { db, project } = await setup();
+    const fp = fingerprint("frontend-runtime", "uncaught-exception", `TypeError|${normaliseMessage("Cannot read properties of undefined (reading 'orders')")}`);
+    insertEvent(db, { projectId: project.id, scanId: null, source: "scanner", category: "frontend-runtime", ruleId: "uncaught-exception", timestamp: new Date().toISOString(), environment: "p", route: "/", url: null, fingerprint: fp, message: "TypeError: Cannot read properties of undefined (reading 'orders')", detection: "measured", traceId: null, sessionId: null, metadata: { name: "TypeError", message: "Cannot read properties of undefined (reading 'orders')", source: "scanner" } });
+    processEvents(db, project.id);
+    ingestFrontend(db, project, sdkPayload.parse({ events: [{ type: "error", name: "TypeError", message: "Uncaught TypeError: Cannot read properties of undefined (reading 'orders')", route: "/", sessionId: "s1" }] }));
+    const all = issues(db);
+    expect(all).toHaveLength(1);
+    expect(all[0].eventCount).toBe(2);
+  });
+});

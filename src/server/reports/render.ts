@@ -62,7 +62,9 @@ export async function renderEmailReport(vm: ReportViewModel) {
   const snapshot = (checked.snapshots as Record<string, never>).default!;
   const clientDiagnostics = validate(snapshot, { plugins: [await emailClients()] }).diagnostics;
   const { html, text, diagnostics } = await render(snapshot);
-  return { html, text, checks: summarise([...checked.diagnostics, ...diagnostics, ...clientDiagnostics]), rules: checked.rules };
+  // The email-clients plugin did run (clientDiagnostics); drop the core's note that suggests installing it.
+  const all = [...checked.diagnostics, ...diagnostics, ...clientDiagnostics].filter((d) => d.code !== "email/more-checks");
+  return { html, text, checks: summarise(all), rules: checked.rules };
 }
 
 export async function renderPageReport(vm: ReportViewModel) {
@@ -79,6 +81,13 @@ export async function renderDocumentReport(vm: ReportViewModel, format: "a4" | "
   return { pdf, checks: summarise([...checked.diagnostics, ...diagnostics]), rules: checked.rules };
 }
 
+/** The Document's print HTML (Hyper Elements' render() of a Document): the same pages as the PDF, for previews. */
+export async function renderDocumentHtml(vm: ReportViewModel, format: "a4" | "letter" = "a4") {
+  const checked = must("Document", DocumentTemplate.check(documentValues(vm) as never, { format }));
+  const { html } = await render((checked.snapshots as Record<string, never>)[format]!);
+  return html;
+}
+
 export async function renderCanvasReport(vm: ReportViewModel, opts: { format?: "png" | "svg"; scale?: number } = {}) {
   const values = canvasValues(vm);
   const checked = must("Canvas", CanvasTemplate.check(values as never, { format: "card" }));
@@ -90,7 +99,12 @@ export async function renderCanvasReport(vm: ReportViewModel, opts: { format?: "
   const measuredErrors = measured.diagnostics.filter((d) => d.severity === "error");
   if (measuredErrors.length) throw new ReportError(`Canvas layout check failed:\n${formatDiagnostics(measuredErrors)}`, measuredErrors);
   const { image, width, height, diagnostics } = await renderImage(snapshot, { fonts: f, images: {}, format: opts.format ?? "png", scale: opts.scale ?? 2 });
-  return { image, width, height, checks: summarise([...checked.diagnostics, ...measured.diagnostics, ...diagnostics]), rules: measured.rules };
+  // check() validates the Canvas as HTML too: its `web/degraded` notes concern an HTML preview this
+  // product never produces, and its `template/rule-not-run` notes are superseded by the measured rules
+  // above (any measured failure has already thrown). Both are dropped; everything else is kept.
+  const notRunResolved = (d: Diagnostic) => d.code === "template/rule-not-run" && (measured.rules as any[]).every((r) => r.status === "passed");
+  const kept = [...checked.diagnostics, ...measured.diagnostics, ...diagnostics].filter((d) => d.code !== "web/degraded" && !notRunResolved(d));
+  return { image, width, height, checks: summarise(kept), rules: measured.rules };
 }
 
 export { sniffImage };
