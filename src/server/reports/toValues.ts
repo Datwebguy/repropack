@@ -2,6 +2,32 @@ import type { ReportViewModel } from "./viewModel.js";
 import { MAX } from "./templates/fields.js";
 
 const clamp = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1)}…`);
+/**
+ * The PDF and the image card embed Inter and JetBrains Mono (Latin subsets): any other character would be drawn as
+ * an empty box or a wrong glyph, silently in the PDF. For those two outputs only, text is made drawable: each run of
+ * characters the fonts lack becomes a visible "…", and a token too long to wrap is shortened in the middle with "…".
+ * The full text stays unchanged in the canonical record, the page and the email.
+ */
+const DRAWABLE = /[\u0020-\u007E\u00A0-\u00FF\u0131\u0152\u0153\u02BB\u02BC\u02C6\u02DA\u02DC\u2000-\u206F\u2074\u20AC\u2122\u2191\u2193\u2212\u2215]/u;
+export function drawable(input: string, maxToken = 48): string {
+  let out = "";
+  let gap = false;
+  for (const ch of input) {
+    if (DRAWABLE.test(ch)) { out += ch; gap = false; }
+    else if (/\s/u.test(ch)) { out += " "; gap = false; }
+    else if (!gap) { out += "…"; gap = true; }
+  }
+  if (/^https?:\/\//i.test(out)) return out;
+  return out.replace(new RegExp(`\\S{${maxToken + 1},}`, "gu"), (t) => `${t.slice(0, maxToken - 16)}…${t.slice(-14)}`);
+}
+/** Applies drawable() to every string of a values object, except links and identifiers. */
+function drawableDeep<T>(v: T, maxToken?: number, key = ""): T {
+  if (typeof v === "string") return (/(url|href|id)$/i.test(key) ? v : drawable(v, maxToken)) as T;
+  if (Array.isArray(v)) return v.map((x) => drawableDeep(x, maxToken, key)) as T;
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, drawableDeep(x, maxToken, k)])) as T;
+  return v;
+}
+
 const nz = (s: string | null | undefined, fallback: string) => (s && s.trim() ? s : fallback);
 
 function evidenceValues(vm: ReportViewModel) {
@@ -78,7 +104,7 @@ export function activityValues(vm: ReportViewModel) {
 export function pageValues(vm: ReportViewModel) {
   return { ...identityValues(vm), ...activityValues(vm), sections: sectionValues(vm) };
 }
-export const documentValues = pageValues;
+export const documentValues = (vm: ReportViewModel) => drawableDeep(pageValues(vm), 60);
 
 export function emailValues(vm: ReportViewModel) {
   return {
@@ -90,6 +116,9 @@ export function emailValues(vm: ReportViewModel) {
 }
 
 export function canvasValues(vm: ReportViewModel) {
+  return drawableDeep(canvasValuesRaw(vm), 30);
+}
+function canvasValuesRaw(vm: ReportViewModel) {
   const id = identityValues(vm);
   const kinds = [...new Set(vm.evidence.map((e) => e.kind))].join(", ");
   return {

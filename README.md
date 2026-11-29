@@ -289,7 +289,7 @@ tests/            automated tests
 docs/             gallery, screenshots and design notes
 ```
 
-Design notes: [technical decisions](docs/TECHNICAL_DECISIONS.md) · [data provenance](docs/DATA_PROVENANCE.md) · [integrations](docs/INTEGRATION_REGISTER.md) · [open-source research](docs/OPEN_SOURCE_RESEARCH.md) · [product research](docs/PRODUCT_RESEARCH.md)
+Design notes: [technical decisions](docs/TECHNICAL_DECISIONS.md) · [data provenance](docs/DATA_PROVENANCE.md) · [integrations](docs/INTEGRATION_REGISTER.md) · [open-source research](docs/OPEN_SOURCE_RESEARCH.md)
 
 ---
 

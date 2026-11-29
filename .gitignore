@@ -11,3 +11,4 @@ data/
 coverage/
 .claude/
 .agents/
+scripts/.tmp/

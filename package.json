@@ -13,13 +13,15 @@
     "start": "NODE_ENV=production tsx src/server/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "templates:check": "hyper-elements check src/server/reports/templates/page.tsx src/server/reports/templates/email.tsx src/server/reports/templates/document.tsx src/server/reports/templates/triage.tsx --max-warnings 0 src/server/reports/templates/resolution.tsx",
+    "templates:check": "hyper-elements check --max-warnings 0 src/server/reports/templates/page.tsx src/server/reports/templates/email.tsx src/server/reports/templates/document.tsx src/server/reports/templates/canvas.tsx src/server/reports/templates/triage.tsx src/server/reports/templates/resolution.tsx",
     "fixture-site": "tsx fixtures/testSite.ts",
     "gallery": "REPROPACK_PUBLIC_URL=https://datwebguy.github.io/repropack tsx scripts/build-gallery.ts",
     "check": "npm run typecheck && npm run templates:check && npm run gallery",
     "agent-demo": "tsx scripts/agent-demo.ts",
     "demo:server": "REPROPACK_ADMIN_PASSWORD=demo REPROPACK_ALLOW_PRIVATE_TARGETS=1 REPROPACK_PUBLIC_URL=http://repropack.localhost:8787 tsx src/server/index.ts",
-    "demo:seed": "REPROPACK_ADMIN_PASSWORD=demo tsx scripts/demo-fixture.ts"
+    "demo:seed": "REPROPACK_ADMIN_PASSWORD=demo tsx scripts/demo-fixture.ts",
+    "screenshots": "node scripts/ui-shots.mjs",
+    "demo:gif": "node scripts/demo-gif.mjs"
   },
   "repository": {
     "type": "git",

@@ -37,6 +37,14 @@ export function createApp(opts: AppOptions) {
   const { db, dataDir, guard } = opts;
   const secret = opts.sessionSecret ?? randomBytes(32).toString("hex");
   const app = new Hono();
+  // Last line of defence: bad client input is a 400, never a 500 with a stack trace.
+  app.onError((e, c) => {
+    if (e instanceof SyntaxError) return c.json({ error: "Malformed JSON body." }, 400);
+    if (e instanceof z.ZodError) return c.json({ error: "Invalid input.", issues: e.issues.map((i) => `${i.path.join(".")}: ${i.message}`) }, 400);
+    if (e instanceof ValidationError) return c.json({ error: e.message }, 400);
+    console.error(e);
+    return c.json({ error: "Internal error." }, 500);
+  });
   const running = new Map<string, AbortController>();
   const buckets = new Map<string, { n: number; reset: number }>();
   const limit = (key: string, max: number, windowMs: number) => {
@@ -157,6 +165,8 @@ export function createApp(opts: AppOptions) {
 
   const ACTOR = "admin";
   const err = (c: Context, e: unknown) => {
+    if (e instanceof SyntaxError) return c.json({ error: "Malformed JSON body." }, 400);
+    if (e instanceof z.ZodError) return c.json({ error: "Invalid input.", issues: e.issues.map((i) => `${i.path.join(".")}: ${i.message}`) }, 400);
     if (e instanceof ValidationError) return c.json({ error: e.message }, 400);
     if (e instanceof ReportError) return c.json({ error: e.message }, 422);
     console.error(e);
@@ -339,6 +349,7 @@ export function createApp(opts: AppOptions) {
 
   // --------------------------------------------------------------- reports
   app.post("/api/issues/:id/reports", async (c) => {
+    if (!db.prepare("SELECT 1 FROM issues WHERE id = ?").get(c.req.param("id"))) return c.json({ error: "Not found." }, 404);
     try {
       const vm = buildReportViewModel(db, c.req.param("id"));
       // Render all four formats now so a template failure is reported immediately, not at download time.

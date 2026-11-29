@@ -37,6 +37,16 @@ describe("API", () => {
     expect(r.headers.get("set-cookie")).toMatch(/HttpOnly/i);
     expect((await call("GET", "/api/auth/me")).status).toBe(200);
   });
+  it("answers malformed JSON with 400, never 500", async () => {
+    const raw = (path: string, body: string, extra: Record<string, string> = {}) => app.request(path, { method: "POST", headers: { "content-type": "application/json", cookie, ...extra }, body });
+    expect((await raw("/api/projects", "{not json")).status).toBe(400);
+    expect((await raw("/api/auth/login", "{not json")).status).toBe(401); // read as a wrong password
+    for (const [method, path] of [["PATCH", "/api/projects/nope"], ["PATCH", "/api/issues/nope"], ["POST", "/api/issues/nope/merge"], ["POST", "/api/issues/nope/split"], ["POST", "/api/issues/nope/notes"], ["POST", "/api/projects/nope/scans"], ["POST", "/api/issues/nope/reports"]]) {
+      const r = await app.request(path!, { method, headers: { "content-type": "application/json", cookie }, body: "{not json" });
+      expect(r.status, `${method} ${path}`).toBeLessThan(500);
+    }
+    expect((await raw("/api/projects", JSON.stringify({ name: 5 }))).status).toBe(400);
+  });
   it("refuses cross-origin state-changing requests", async () => {
     const r = await call("POST", "/api/projects", { name: "x" }, { origin: "https://evil.example" });
     expect(r.status).toBe(403);

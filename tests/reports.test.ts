@@ -83,6 +83,23 @@ describe("rendering from the canonical view model (synthetic stress inputs)", ()
     expect(status["image/fit"]).toBe("passed");
     expect(status["image/overflow"]).toBe("passed");
   });
+  it.each([
+    ["non-Latin title", "Uncaught TypeError: 无法读取未定义的属性 'map' — ошибка загрузки"],
+    ["emoji", "Console error: payment failed 💥 retry"],
+    ["right-to-left", "خطأ في تحميل الصفحة"],
+    ["unbreakable token", "Request failed: /api/" + "a".repeat(140)],
+  ])("PDF and card draw only glyphs their fonts have: %s", async (_n, title) => {
+    const vm = syntheticViewModel();
+    (vm as any).issue.title = title;
+    const [doc, card, page] = await Promise.all([renderDocumentReport(vm), renderCanvasReport(vm), renderPageReport(vm)]);
+    expect(doc.checks.errors).toBe(0);
+    expect(card.checks.errors).toBe(0);
+    const v = canvasValues(vm).title;
+    expect(v).toMatch(/^[\u0020-\u00FF\u2000-\u206F]+$/u);
+    expect(v.split(" ").every((w) => w.length <= 31)).toBe(true);
+    // The page keeps the full original text: only the embedded-font outputs are adapted.
+    expect(page.html).toContain(title.slice(0, 16).replace(/'/g, "&#x27;").slice(0, 10));
+  });
   it("represents unknown values explicitly and never invents them", async () => {
     const vm = syntheticViewModel({ evidenceCount: 0, reproduction: false, related: 0 });
     const page = await renderPageReport(vm);

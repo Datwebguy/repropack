@@ -40,7 +40,7 @@ Status labels: **Adopted** (in the product), **Reserved** (considered, deferred)
 ## Reference only (studied for workflow, not adopted)
 
 - **SigNoz**: described by a third-party comparison as MIT outside its `ee/` and `cmd/enterprise/` directories, with a separate enterprise licence. Studied as the closest "OpenTelemetry-native" product shape; not adopted because ReproPack is not a telemetry store.
-- **Jam, Marker.io, Usersnap, Userback**: see `PRODUCT_RESEARCH.md`.
+- **Jam, Marker.io, Usersnap, Userback**: studied as references for capture-and-report workflows; ReproPack is not a bug-capture widget, so none was adopted.
 
 ## Not evaluated in this session
 

@@ -19,6 +19,25 @@ export class BlockedTargetError extends Error {
   }
 }
 
+/**
+ * Never reachable, in any mode (including the development private-target mode):
+ * unspecified, link-local (cloud metadata lives at 169.254.169.254 / fd00:ec2::254), multicast and reserved.
+ */
+export function isNeverAllowedAddress(ip: string): boolean {
+  const v = isIP(ip);
+  if (v === 4) {
+    const [a, b] = ip.split(".").map(Number) as [number, number];
+    return a === 0 || (a === 169 && b === 254) || (a === 100 && b === 100) || a >= 224;
+  }
+  if (v === 6) {
+    const x = ip.toLowerCase();
+    if (x === "::") return true;
+    if (x.startsWith("::ffff:")) { const t = x.slice(7); return isIP(t) === 4 ? isNeverAllowedAddress(t) : true; }
+    return x.startsWith("fe8") || x.startsWith("fe9") || x.startsWith("fea") || x.startsWith("feb") || x.startsWith("ff") || x === "fd00:ec2::254";
+  }
+  return true;
+}
+
 /** True for loopback, private, link-local, CGNAT, multicast, reserved and cloud-metadata addresses. */
 export function isPrivateAddress(ip: string): boolean {
   const v = isIP(ip);
@@ -79,6 +98,7 @@ export async function validateTarget(input: string, opts: GuardOptions = {}): Pr
   const port = url.port ? Number(url.port) : url.protocol === "https:" ? 443 : 80;
   if (!opts.allowPrivate && !ALLOWED_PORTS.has(port)) throw new BlockedTargetError("port", `Port ${port} is not on the allowlist (${[...ALLOWED_PORTS].join(", ")}).`);
   const host = url.hostname.replace(/^\[|\]$/g, "");
+  if (/^(metadata\.google\.internal|metadata|instance-data)$/i.test(host)) throw new BlockedTargetError("host", `Host ${host} is a cloud metadata name.`);
   if (!opts.allowPrivate && BLOCKED_HOSTNAMES.some((r) => r.test(host))) throw new BlockedTargetError("host", `Host ${host} is an internal name.`);
   // Reject numeric forms browsers accept ("2130706433", "0x7f.1") by requiring the WHATWG-normalised hostname to be an IP or a dotted name.
   let addresses: string[];
@@ -90,6 +110,9 @@ export async function validateTarget(input: string, opts: GuardOptions = {}): Pr
       throw new BlockedTargetError("resolve", `Could not resolve ${host}.`);
     }
     if (addresses.length === 0) throw new BlockedTargetError("resolve", `No addresses for ${host}.`);
+  }
+  for (const a of addresses) {
+    if (isNeverAllowedAddress(a)) throw new BlockedTargetError("private-address", `${host} resolves to ${a}, a link-local, metadata, multicast or unspecified address. These are refused in every mode.`);
   }
   if (!opts.allowPrivate) {
     for (const a of addresses) {
