@@ -1,0 +1,618 @@
+{
+  "version": 1,
+  "id": "repropack.IssueCard",
+  "templateVersion": "1.0.0",
+  "label": "ReproPack issue card (image)",
+  "root": "Canvas",
+  "guidance": "A glanceable card: title, severity, route, status, evidence counts. Never squeeze the whole report into it.",
+  "formats": {
+    "card": {
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "fields": [
+    {
+      "path": "reportId",
+      "kind": "text",
+      "label": "Report id",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^RP-[A-Z0-9-]+$",
+        "minLength": 1
+      }
+    },
+    {
+      "path": "generatedAt",
+      "kind": "text",
+      "label": "Report generated (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "projectName",
+      "kind": "text",
+      "label": "Project",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "environment",
+      "kind": "text",
+      "label": "Environment",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "targetKind",
+      "kind": "choice",
+      "label": "Target kind",
+      "required": true,
+      "schema": {
+        "enum": [
+          "real",
+          "test-fixture"
+        ]
+      }
+    },
+    {
+      "path": "issueId",
+      "kind": "text",
+      "label": "Issue id",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "title",
+      "kind": "text",
+      "label": "Issue title",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      },
+      "fit": {
+        "card": {
+          "maxLines": 3,
+          "sizes": [
+            44,
+            38,
+            33,
+            29,
+            26
+          ]
+        }
+      }
+    },
+    {
+      "path": "severity",
+      "kind": "choice",
+      "label": "Severity",
+      "required": true,
+      "schema": {
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "info"
+        ]
+      }
+    },
+    {
+      "path": "status",
+      "kind": "choice",
+      "label": "Status",
+      "required": true,
+      "schema": {
+        "enum": [
+          "open",
+          "investigating",
+          "resolved",
+          "ignored"
+        ]
+      }
+    },
+    {
+      "path": "confidence",
+      "kind": "choice",
+      "label": "Confidence",
+      "required": true,
+      "schema": {
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      }
+    },
+    {
+      "path": "verification",
+      "kind": "choice",
+      "label": "Verification state",
+      "required": true,
+      "schema": {
+        "enum": [
+          "observed",
+          "correlated",
+          "inferred",
+          "suggested",
+          "unknown",
+          "unavailable",
+          "unverified"
+        ]
+      }
+    },
+    {
+      "path": "primaryRoute",
+      "kind": "text",
+      "label": "Primary affected route",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "routeCount",
+      "kind": "number",
+      "label": "Affected routes",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    {
+      "path": "eventCount",
+      "kind": "number",
+      "label": "Source events",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    {
+      "path": "lastSeen",
+      "kind": "text",
+      "label": "Last seen (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "evidenceCount",
+      "kind": "number",
+      "label": "Evidence items",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    {
+      "path": "evidenceKinds",
+      "kind": "text",
+      "label": "Evidence kinds",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "activityFrom",
+      "kind": "text",
+      "label": "Activity span start (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "activityTo",
+      "kind": "text",
+      "label": "Activity span end (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "activityMarks",
+      "kind": "list",
+      "label": "Event marks",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "position",
+            "source"
+          ],
+          "properties": {
+            "position": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "source": {
+              "enum": [
+                "scanner",
+                "frontend-sdk",
+                "otlp-trace",
+                "otlp-log"
+              ]
+            }
+          }
+        },
+        "minItems": 0,
+        "maxItems": 200
+      }
+    },
+    {
+      "path": "activityMarks[]",
+      "kind": "object",
+      "label": "Event mark",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "position",
+          "source"
+        ],
+        "properties": {
+          "position": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "source": {
+            "enum": [
+              "scanner",
+              "frontend-sdk",
+              "otlp-trace",
+              "otlp-log"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "path": "activityMarks[].position",
+      "kind": "number",
+      "label": "Position on the span (0..1)",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    {
+      "path": "activityMarks[].source",
+      "kind": "choice",
+      "label": "Source",
+      "required": true,
+      "schema": {
+        "enum": [
+          "scanner",
+          "frontend-sdk",
+          "otlp-trace",
+          "otlp-log"
+        ]
+      }
+    }
+  ],
+  "rules": {
+    "lint": [],
+    "core": [
+      {
+        "code": "image/overflow",
+        "stage": "measured"
+      },
+      {
+        "code": "image/glyph",
+        "stage": "measured"
+      },
+      {
+        "code": "image/fit",
+        "stage": "measured"
+      },
+      {
+        "code": "layout/overflow",
+        "stage": "read"
+      }
+    ]
+  },
+  "theme": {
+    "tokens": [
+      {
+        "path": "colors.background",
+        "group": "colors",
+        "value": "#ffffff"
+      },
+      {
+        "path": "colors.foreground",
+        "group": "colors",
+        "value": "#2b323d"
+      },
+      {
+        "path": "colors.primary",
+        "group": "colors",
+        "value": "#1f4fd8"
+      },
+      {
+        "path": "colors.primaryForeground",
+        "group": "colors",
+        "value": "#ffffff"
+      },
+      {
+        "path": "colors.border",
+        "group": "colors",
+        "value": "#d9dde4"
+      },
+      {
+        "path": "colors.muted",
+        "group": "colors",
+        "value": "#586172"
+      },
+      {
+        "path": "fontSizes.body",
+        "group": "fontSizes",
+        "value": 15
+      },
+      {
+        "path": "lineHeights.body",
+        "group": "lineHeights",
+        "value": 1.55
+      },
+      {
+        "path": "fonts.body",
+        "group": "fonts",
+        "value": "Inter, Arial, sans-serif"
+      },
+      {
+        "path": "fonts.heading",
+        "group": "fonts",
+        "value": "Inter, Arial, sans-serif"
+      }
+    ],
+    "roles": [
+      "colors.background",
+      "colors.foreground",
+      "fonts.body",
+      "fontSizes.body",
+      "lineHeights.body",
+      "fonts.heading",
+      "colors.primary",
+      "colors.primaryForeground",
+      "colors.border"
+    ],
+    "styles": [
+      "panel",
+      "callout",
+      "label"
+    ],
+    "elements": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": []
+      }
+    ],
+    "components": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": []
+      }
+    ]
+  },
+  "valuesSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "reportId",
+      "generatedAt",
+      "projectName",
+      "environment",
+      "targetKind",
+      "issueId",
+      "title",
+      "severity",
+      "status",
+      "confidence",
+      "verification",
+      "primaryRoute",
+      "routeCount",
+      "eventCount",
+      "lastSeen",
+      "evidenceCount",
+      "evidenceKinds",
+      "activityFrom",
+      "activityTo",
+      "activityMarks"
+    ],
+    "properties": {
+      "reportId": {
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^RP-[A-Z0-9-]+$",
+        "minLength": 1
+      },
+      "generatedAt": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "projectName": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      },
+      "environment": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      },
+      "targetKind": {
+        "enum": [
+          "real",
+          "test-fixture"
+        ]
+      },
+      "issueId": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      },
+      "severity": {
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "info"
+        ]
+      },
+      "status": {
+        "enum": [
+          "open",
+          "investigating",
+          "resolved",
+          "ignored"
+        ]
+      },
+      "confidence": {
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      },
+      "verification": {
+        "enum": [
+          "observed",
+          "correlated",
+          "inferred",
+          "suggested",
+          "unknown",
+          "unavailable",
+          "unverified"
+        ]
+      },
+      "primaryRoute": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      },
+      "routeCount": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "eventCount": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "lastSeen": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "evidenceCount": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "evidenceKinds": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      },
+      "activityFrom": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "activityTo": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "activityMarks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "position",
+            "source"
+          ],
+          "properties": {
+            "position": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "source": {
+              "enum": [
+                "scanner",
+                "frontend-sdk",
+                "otlp-trace",
+                "otlp-log"
+              ]
+            }
+          }
+        },
+        "minItems": 0,
+        "maxItems": 200
+      }
+    }
+  },
+  "fixed": "Everything not listed: the layout, typography, colors, the fixed text and images, and the arrangement per format."
+}

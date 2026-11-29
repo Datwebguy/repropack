@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-15-202611291418",
-  "generatedAt": "2026-11-29 14:18 UTC",
-  "generatedAtIso": "2026-11-29T14:18:55.871Z",
+  "reportId": "RP-15-202611291453",
+  "generatedAt": "2026-11-29 14:53 UTC",
+  "generatedAtIso": "2026-11-29T14:53:02.272Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-15/page.html",
   "project": {
-    "id": "prj_50201e4b8d4c4421",
+    "id": "prj_f71549d27df248c6",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:44813",
+    "baseUrl": "http://127.0.0.1:36797",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_ebb2a09f8e8d4282",
+    "id": "iss_f2bff94c82f24f05",
     "shortId": "RP-15",
     "title": "Accessibility: Documents must have <title> element to aid in navigation",
     "category": "accessibility",
@@ -21,12 +21,12 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:18 UTC",
-    "lastSeenAt": "2026-11-29 14:18 UTC",
-    "eventCount": 1,
+    "firstSeenAt": "2026-11-29 14:52 UTC",
+    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "eventCount": 2,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
-    "groupingReason": "Grouped by an identical fingerprint (02e994a4): rule \"axe\", signature derived from the normalised accessibility details. 1 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
+    "groupingReason": "Grouped by an identical fingerprint (02e994a4): rule \"axe\", signature derived from the normalised accessibility details. 2 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
   },
   "summary": "axe-core reported \"document-title\" (serious) on 1 element(s): Ensure each HTML document contains a non-empty <title> element",
   "observed": "axe-core reported \"document-title\" (serious) on 1 element(s): Ensure each HTML document contains a non-empty <title> element",
@@ -44,47 +44,77 @@
   ],
   "evidence": [
     {
-      "id": "evd_4ecf4d1a1a6f44b1",
+      "id": "evd_f2b3c4e565cc40db",
       "label": "axe-core rule document-title",
       "kind": "accessibility",
       "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/pricing",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
       "redaction": "query-scrubbed",
       "detail": "axe rule document-title (serious) on 1 element(s): html"
     },
     {
-      "id": "evd_698b0cef033442b5",
+      "id": "evd_ca731f14e27f4ebc",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/pricing",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 d31b06050349a2fa…)."
+    },
+    {
+      "id": "evd_4df9f32999db4262",
+      "label": "axe-core rule document-title",
+      "kind": "accessibility",
+      "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
+      "redaction": "query-scrubbed",
+      "detail": "axe rule document-title (serious) on 1 element(s): html"
+    },
+    {
+      "id": "evd_4048d5d0b0574b08",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 d31b06050349a2fa…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
+      "label": "axe on /pricing",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:52 UTC",
       "label": "axe on /pricing",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:18 UTC",
-    "to": "2026-11-29 14:18 UTC",
+    "from": "2026-11-29 14:52 UTC",
+    "to": "2026-11-29 14:52 UTC",
     "marks": [
       {
-        "position": 0.5,
+        "position": 0,
+        "source": "scanner"
+      },
+      {
+        "position": 1,
         "source": "scanner"
       }
     ],
     "bySource": [
       {
         "source": "scanner",
-        "count": 1
+        "count": 2
       }
     ]
   },
@@ -92,7 +122,7 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:44813/pricing in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:36797/pricing in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
       "Run the axe rule \"document-title\" (for example with the axe DevTools extension) on the page."
     ]
@@ -107,7 +137,8 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_838a52fddccf4489 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:18 UTC"
+    "Scan scn_0fdd6628d73346e0 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC",
+    "Scan scn_0303adaa72ca4630 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

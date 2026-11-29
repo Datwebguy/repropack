@@ -1,0 +1,38 @@
+Email 600px: background #f4f6f9
+  Section 600px
+    Text 552px "ReproPack · incident update"
+  Section 600px: background #ffffff
+    Text 552px "Test fixture project: not a production application."
+    Text 552px "Medium RP-9 · Open"
+    Heading h1 552px "Accessibility: All page content should be contained by landmarks"
+    Text 552px "axe-core reported "region" (moderate) on 4 element(s): Ensure all page content …"
+  Section 600px: background #ffffff
+    Row 552px: 2 side by side, stacked on phones
+      Column 268px
+        Text 268px "Project"
+        Text 268px "Synthetic fixture site (defective by design) (test)"
+      Column 268px
+        Text 268px "Affected route"
+        Text 268px "/"
+        Text 268px "and 2 more"
+    Row 552px: 2 side by side, stacked on phones
+      Column 268px
+        Text 268px "Last seen (UTC)"
+        Text 268px "2026-11-29 14:52 UTC"
+      Column 268px
+        Text 268px "Confidence / basis"
+        Text 268px "High · Observed"
+    Text 552px "Users affected: Not measured. Sessions: Not measured (no frontend SDK events). …"
+  Section 600px: background #ffffff
+    Heading h2 552px "Evidence"
+    List 552px
+      ListItem 528px "axe-core rule region (ReproPack scanner (Playwright); method: axe-core 4.14.1 r…"
+      ListItem 528px "Screenshot of the page when the scan observed this finding (ReproPack scanner (…"
+      ListItem 528px "axe-core rule region (ReproPack scanner (Playwright); method: axe-core 4.14.1 r…"
+    Text 552px "2 item(s) of information are missing; see the full report."
+  Section 600px: background #ffffff
+    Heading h2 552px "Suggested next step"
+    Text 552px "Suggestion (not a confirmed cause): Read the rule guidance: https://dequeuniver…"
+    Button: background #1f4fd8 "Open issue RP-9 in ReproPack" → https://datwebguy.github.io/repropack/gallery/fixture-rp-9/page.html
+  Section 600px
+    Text 552px "RP-9-202611291453 · generated 2026-11-29 14:53 UTC. Sent as an operational upda…"

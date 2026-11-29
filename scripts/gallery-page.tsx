@@ -7,7 +7,7 @@ import { APP_URL } from "../src/server/reports/templates/shared.js";
 const REPO = "https://github.com/Datwebguy/repropack";
 const SRC: Record<string, string> = { scanner: "scanner", "frontend-sdk": "SDK", "otlp-trace": "OTel trace", "otlp-log": "OTel log" };
 
-export async function galleryPage({ entries, totals, demo, clientShots, builtAt }: { entries: any[]; totals: any; demo: any[]; clientShots: string[]; builtAt: string }) {
+export async function galleryPage({ entries, totals, demo, clientShots, builtAt, verified, qa, loop }: { entries: any[]; totals: any; demo: any[]; clientShots: string[]; builtAt: string; verified: { ok: number; total: number }; qa: { previews: number; flagged: number; bytes: number }; loop: { refused: string; rescanId: string } }) {
   const featured = entries.find((e) => e.sources.length > 1) ?? entries.find((e) => e.related > 0) ?? entries[0];
   const g = (slug: string, f: string) => `gallery/${slug}/${f}`;
   const stat = (n: string | number, l: string) => (
@@ -40,6 +40,7 @@ export async function galleryPage({ entries, totals, demo, clientShots, builtAt 
           {stat(totals.issues * 4, "rendered outputs")}
           {stat(`${totals.errors} / ${totals.warnings}`, "Hyper Elements errors / warnings")}
           {stat(`${demo.filter((d) => d.ok).length}/${demo.length}`, "note guardrails behaved as expected")}
+          {stat(`${verified.ok}/${verified.total}`, "facts re-read independently")}
         </Row>
       </Section>
 
@@ -92,10 +93,20 @@ export async function galleryPage({ entries, totals, demo, clientShots, builtAt 
         </Column>
       </Section>
 
+
       <Section style={{ padding: [16, 32], gap: 10, mobile: { padding: [12, 16] } }}>
-        <Heading level={2} style={{ fontSize: 22 }}>Agent guardrails: repropack.TriageNote</Heading>
+        <Heading level={2} style={{ fontSize: 22 }}>The handoff loop, verified by a re-scan</Heading>
         <Text style={{ fontSize: 15 }}>
-          A triage note can be written by an engineer or an AI agent. The issue facts are locked from the record; the analysis is a slot that takes only Heading, Text, List and Link, with no styling and no links outside ReproPack, and the note always says who wrote it. This build submitted these fills (a script, not an AI model):
+          This build wrote a triage note for the uncaught exception, then tried to resolve it citing the scan that found it. ReproPack refused: "{loop.refused}". The build then changed the test site so the exception no longer happens, ran a real re-scan ({loop.rescanId}), and only then accepted the resolution note.
+        </Text>
+        <Text style={{ fontSize: 15 }}>
+          <Link href="gallery/notes/triage-note.html">Open the triage note</Link> · <Link href="gallery/notes/resolution-note.html">Open the resolution note</Link>
+        </Text>
+      </Section>
+      <Section style={{ padding: [16, 32], gap: 10, mobile: { padding: [12, 16] } }}>
+        <Heading level={2} style={{ fontSize: 22 }}>Note guardrails: TriageNote and ResolutionNote</Heading>
+        <Text style={{ fontSize: 15 }}>
+          Notes can be written by an engineer or an AI agent. The issue facts are locked from the record; the analysis is a slot that takes only Heading, Text, List and Link, with no styling and no links outside ReproPack; a resolution must cite a scan; and every note says who wrote it. This build submitted these fills (a script, not an AI model):
         </Text>
         <Column style={{ gap: 0 }}>
           {demo.map((d, i) => (
@@ -116,9 +127,9 @@ export async function galleryPage({ entries, totals, demo, clientShots, builtAt 
       {clientShots.length ? (
         <Section style={{ padding: [16, 32], gap: 10, mobile: { padding: [12, 16] } }}>
           <Heading level={2} style={{ fontSize: 22 }}>The incident email in email clients</Heading>
-          <Text style={{ fontSize: 15 }}>Previews from Hyper Elements' email-client models (simulations, not sends to real inboxes).</Text>
+          <Text style={{ fontSize: 15 }}>{qa.previews} previews, light and dark, from Hyper Elements' email-client models (simulations, not sends to real inboxes); {qa.flagged} flagged. The email is {Math.round(qa.bytes / 1024)} KB, under Gmail's 102 KB clipping limit. <Link href="gallery/email-clients/REPORT.md">Per-client report</Link>.</Text>
           <Grid columns={2} style={{ gap: 12, rowGap: 12 }}>
-            {clientShots.slice(0, 6).map((f) => (
+            {clientShots.filter((f) => /^(outlook|gmail|apple-mail|apple-mail\.dark|gmail-app|yahoo)\.png$/.test(f)).slice(0, 6).map((f) => (
               <Column key={f} style={{ gap: 4 }}>
                 <Image src={{ src: `${APP_URL}/gallery/email-clients/${f}`, width: 1280, height: 1100 }} alt={`The incident email as ${f.replace(".png", "")} draws it`} style={{ width: 510, borderRadius: 4, mobile: { width: 327 } }} />
                 <Text style={{ fontSize: 14, color: COLORS.muted }}>{f.replace(".png", "")}</Text>
@@ -128,6 +139,14 @@ export async function galleryPage({ entries, totals, demo, clientShots, builtAt 
         </Section>
       ) : null}
 
+
+      <Section style={{ padding: [16, 32], gap: 10, mobile: { padding: [12, 16] } }}>
+        <Heading level={2} style={{ fontSize: 22 }}>For agents and reviewers</Heading>
+        <Text style={{ fontSize: 15 }}>
+          Each template describes what it accepts (fields, limits, rules) as JSON, and each report has a text outline of its layout, so an agent can fill and review without a browser:{" "}
+          <Link href="gallery/templates/repropack.TriageNote.describe.json">TriageNote</Link> · <Link href="gallery/templates/repropack.ResolutionNote.describe.json">ResolutionNote</Link> · <Link href="gallery/templates/repropack.ReportPage.describe.json">ReportPage</Link> · <Link href={g(featured.slug, "email.outline.txt")}>email outline</Link> · <Link href={g(featured.slug, "page.outline.txt")}>page outline</Link>.
+        </Text>
+      </Section>
       <Section style={{ backgroundColor: COLORS.panel, padding: [20, 32] }}>
         <Text style={{ fontSize: 14, color: COLORS.muted }}>
           Built {builtAt.slice(0, 16).replace("T", " ")} UTC by <Span style={{ fontFamily: FONT_MONO }}>npm run gallery</Span>. Full check results: <Link href="gallery/CHECK.md">CHECK.md</Link>. <Link href={REPO}>Repository and setup instructions</Link>.

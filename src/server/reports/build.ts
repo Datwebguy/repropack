@@ -11,7 +11,7 @@ const fmt = (iso: string) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
 
 const SOURCE_LABEL: Record<string, string> = {
   scanner: "ReproPack scanner (Playwright)",
-  "frontend-sdk": "Frontend SDK (user browser)",
+  "frontend-sdk": "Frontend SDK (browser session)",
   "otlp-trace": "OpenTelemetry trace",
   "otlp-log": "OpenTelemetry log",
 };

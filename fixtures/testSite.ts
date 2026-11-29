@@ -18,8 +18,10 @@ export const FIXTURE_ROUTES = {
   serverError: "/server-error",
 } as const;
 
-export function startTestSite(port = 0): Promise<{ url: string; port: number; close: () => Promise<void>; hits: { method: string; path: string }[] }> {
+export function startTestSite(port = 0): Promise<{ url: string; port: number; close: () => Promise<void>; hits: { method: string; path: string }[]; deployFix: () => void }> {
   const hits: { method: string; path: string }[] = [];
+  // deployFix() simulates shipping a fix for the uncaught exception on "/", so a re-scan can verify it.
+  const state = { fixed: false };
   const server = http.createServer((req, res) => {
     const path = new URL(req.url ?? "/", "http://x").pathname;
     hits.push({ method: req.method ?? "GET", path });
@@ -46,7 +48,7 @@ export function startTestSite(port = 0): Promise<{ url: string; port: number; cl
                console.error("Synthetic console error: widget 4821 failed to initialise");
                fetch("/api/fail").catch(function(){});
                fetch("/api/mutate", { method: "POST", body: "x" }).catch(function(){});
-               setTimeout(function(){ throw new TypeError("Cannot read properties of undefined (reading 'items')"); }, 50);
+               ${state.fixed ? "" : `setTimeout(function(){ throw new TypeError("Cannot read properties of undefined (reading 'items')"); }, 50);`}
              </script>`,
           ),
         );
@@ -83,6 +85,9 @@ export function startTestSite(port = 0): Promise<{ url: string; port: number; cl
         url: `http://127.0.0.1:${p}`,
         port: p,
         hits,
+        deployFix: () => {
+          state.fixed = true;
+        },
         close: () => new Promise<void>((r) => server.close(() => r())),
       });
     });

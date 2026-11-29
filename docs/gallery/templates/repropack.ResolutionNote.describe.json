@@ -1,0 +1,472 @@
+{
+  "version": 1,
+  "id": "repropack.ResolutionNote",
+  "templateVersion": "1.0.0",
+  "label": "ReproPack resolution note (email)",
+  "root": "Email",
+  "guidance": "Say what changed and how it was verified. 'Fixed' needs the release or commit that fixed it.",
+  "fields": [
+    {
+      "path": "issueId",
+      "kind": "text",
+      "label": "Issue id",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "pattern": "^RP-[0-9]{1,6}$",
+        "minLength": 1
+      }
+    },
+    {
+      "path": "issueTitle",
+      "kind": "text",
+      "label": "Issue title (from the record)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "severity",
+      "kind": "choice",
+      "label": "Severity (from the record)",
+      "required": true,
+      "schema": {
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "info"
+        ]
+      }
+    },
+    {
+      "path": "issueUrl",
+      "kind": "link",
+      "label": "Issue in ReproPack",
+      "required": true,
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "href"
+            ],
+            "properties": {
+              "href": {
+                "type": "string"
+              },
+              "target": {
+                "enum": [
+                  "_blank",
+                  "_self"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "outcome",
+      "kind": "choice",
+      "label": "Outcome",
+      "required": true,
+      "schema": {
+        "enum": [
+          "fixed-verified",
+          "mitigated",
+          "no-longer-observed"
+        ]
+      }
+    },
+    {
+      "path": "fixedIn",
+      "kind": "text",
+      "label": "Fixed in (release, tag or commit)",
+      "required": false,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "pattern": "^[A-Za-z0-9._/@+-]{1,40}$"
+      }
+    },
+    {
+      "path": "verifiedByScan",
+      "kind": "text",
+      "label": "Verifying ReproPack scan id",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "pattern": "^scn_[a-f0-9]{16}$",
+        "minLength": 1
+      }
+    },
+    {
+      "path": "verifiedOn",
+      "kind": "date",
+      "label": "Verified on",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    {
+      "path": "author",
+      "kind": "choice",
+      "label": "Who wrote the analysis",
+      "required": true,
+      "schema": {
+        "enum": [
+          "engineer",
+          "ai-agent"
+        ]
+      }
+    },
+    {
+      "path": "previewText",
+      "kind": "text",
+      "label": "Preview text",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 140,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "analysis",
+      "kind": "slot",
+      "label": "Analysis",
+      "required": true,
+      "schema": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "module"
+            ],
+            "properties": {
+              "module": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "fragment"
+            ],
+            "properties": {
+              "fragment": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "guidance": "What changed, what the verifying scan covered, and what would reopen the issue.",
+      "allow": [
+        "Column",
+        "Heading",
+        "Text",
+        "List",
+        "ListItem",
+        "Link",
+        "Span"
+      ],
+      "allowed": [
+        "Column",
+        "Heading",
+        "Text",
+        "List",
+        "ListItem",
+        "Link",
+        "Span"
+      ],
+      "styles": "none",
+      "count": {
+        "Heading": {
+          "max": 1
+        },
+        "Link": {
+          "max": 3
+        }
+      }
+    }
+  ],
+  "rules": {
+    "lint": [
+      {
+        "id": "lang",
+        "summary": "The email or page doesn't say its language, so a screen reader may read it in the wrong one.",
+        "fix": "give the root a lang (\"en\", \"fr\")"
+      },
+      {
+        "id": "preview-text",
+        "summary": "The email has no preview text, or a very short one: inboxes show its first words instead.",
+        "fix": "give the Email a previewText of 30 characters or more"
+      },
+      {
+        "id": "link-text",
+        "summary": "A link or button says only \"click here\", \"read more\" or the like: screen readers list links by their words alone.",
+        "fix": "say where it goes (\"Confirm your email\"), or give it an aria-label"
+      },
+      {
+        "id": "heading-order",
+        "summary": "A heading is more than one level below the heading before it (an h2 followed by an h4).",
+        "fix": "use the next level down, and style it as you want it to look"
+      },
+      {
+        "id": "contrast",
+        "summary": "Text is too faint against its background to read easily: under WCAG AA's 4.5:1, or 3:1 for large text.",
+        "fix": "darken the text or lighten the background (or the reverse) until it reaches the ratio"
+      }
+    ],
+    "core": [
+      {
+        "code": "layout/overflow",
+        "stage": "read"
+      }
+    ],
+    "links": {
+      "domains": [
+        "datwebguy.github.io"
+      ],
+      "tags": "deny"
+    },
+    "root": [
+      "lang",
+      "previewText"
+    ]
+  },
+  "theme": {
+    "tokens": [
+      {
+        "path": "colors.background",
+        "group": "colors",
+        "value": "#ffffff"
+      },
+      {
+        "path": "colors.foreground",
+        "group": "colors",
+        "value": "#2b323d"
+      },
+      {
+        "path": "colors.primary",
+        "group": "colors",
+        "value": "#1f4fd8"
+      },
+      {
+        "path": "colors.primaryForeground",
+        "group": "colors",
+        "value": "#ffffff"
+      },
+      {
+        "path": "colors.border",
+        "group": "colors",
+        "value": "#d9dde4"
+      },
+      {
+        "path": "colors.muted",
+        "group": "colors",
+        "value": "#586172"
+      },
+      {
+        "path": "fontSizes.body",
+        "group": "fontSizes",
+        "value": 15
+      },
+      {
+        "path": "lineHeights.body",
+        "group": "lineHeights",
+        "value": 1.55
+      },
+      {
+        "path": "fonts.body",
+        "group": "fonts",
+        "value": "Inter, Arial, sans-serif"
+      },
+      {
+        "path": "fonts.heading",
+        "group": "fonts",
+        "value": "Inter, Arial, sans-serif"
+      }
+    ],
+    "roles": [
+      "colors.background",
+      "colors.foreground",
+      "fonts.body",
+      "fontSizes.body",
+      "lineHeights.body",
+      "fonts.heading",
+      "colors.primary",
+      "colors.primaryForeground",
+      "colors.border"
+    ],
+    "styles": [
+      "panel",
+      "callout",
+      "label"
+    ],
+    "elements": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": []
+      }
+    ],
+    "components": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": []
+      }
+    ]
+  },
+  "valuesSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "issueId",
+      "issueTitle",
+      "severity",
+      "issueUrl",
+      "outcome",
+      "verifiedByScan",
+      "verifiedOn",
+      "author",
+      "previewText",
+      "analysis"
+    ],
+    "properties": {
+      "issueId": {
+        "type": "string",
+        "pattern": "^RP-[0-9]{1,6}$",
+        "minLength": 1
+      },
+      "issueTitle": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      },
+      "severity": {
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "info"
+        ]
+      },
+      "issueUrl": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "href"
+            ],
+            "properties": {
+              "href": {
+                "type": "string"
+              },
+              "target": {
+                "enum": [
+                  "_blank",
+                  "_self"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "outcome": {
+        "enum": [
+          "fixed-verified",
+          "mitigated",
+          "no-longer-observed"
+        ]
+      },
+      "fixedIn": {
+        "type": "string",
+        "maxLength": 40,
+        "pattern": "^[A-Za-z0-9._/@+-]{1,40}$"
+      },
+      "verifiedByScan": {
+        "type": "string",
+        "pattern": "^scn_[a-f0-9]{16}$",
+        "minLength": 1
+      },
+      "verifiedOn": {
+        "type": "string",
+        "format": "date"
+      },
+      "author": {
+        "enum": [
+          "engineer",
+          "ai-agent"
+        ]
+      },
+      "previewText": {
+        "type": "string",
+        "maxLength": 140,
+        "minLength": 1
+      },
+      "analysis": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "module"
+            ],
+            "properties": {
+              "module": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "fragment"
+            ],
+            "properties": {
+              "fragment": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "fixed": "Everything not listed: the layout, typography, colors, the fixed text and images, and the arrangement per format."
+}

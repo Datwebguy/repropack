@@ -1,0 +1,25 @@
+ReproPack · resolution note
+
+High RP-2
+
+UNCAUGHT EXCEPTION: TYPEERROR: CANNOT READ PROPERTIES OF UNDEFINED (READING 'ITEMS')
+
+Outcome
+
+Fixed and verified by a re-scan
+
+Verified by ReproPack scan scn_0303adaa72ca4630 on 2026-11-29 · fixed in fixture-fix-1. A new matching event reopens the issue.
+
+ANALYSIS
+
+Written by an AI agent. Verify it against the evidence before acting.
+
+The test site was changed so the widget no longer throws, and a full re-scan ran afterwards.
+
+The re-scan visited the entry route and recorded no uncaught exception. A new matching event would reopen the issue.
+
+Open RP-2 and its evidence in ReproPack (https://datwebguy.github.io/repropack/issues/iss_4a7f883d7ede41b1)
+
+- The issue id, title and severity come from the ReproPack record and cannot be edited in a note.
+
+repropack.ResolutionNote 1.0.0

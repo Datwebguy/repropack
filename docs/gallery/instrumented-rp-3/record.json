@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-3-202611291419",
-  "generatedAt": "2026-11-29 14:19 UTC",
-  "generatedAtIso": "2026-11-29T14:19:07.148Z",
+  "reportId": "RP-3-202611291453",
+  "generatedAt": "2026-11-29 14:53 UTC",
+  "generatedAtIso": "2026-11-29T14:53:15.056Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/instrumented-rp-3/page.html",
   "project": {
-    "id": "prj_6f1a3217f72e4e22",
+    "id": "prj_c5cc5b2ef3024eb1",
     "name": "Synthetic instrumented fixture",
-    "baseUrl": "http://127.0.0.1:4642",
+    "baseUrl": "http://127.0.0.1:4805",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_ed3cf52ebb4d4b9d",
+    "id": "iss_674f256ec0184b6b",
     "shortId": "RP-3",
     "title": "Uncaught exception: TypeError: Cannot read properties of undefined (reading 'orders')",
     "category": "frontend-runtime",
@@ -21,12 +21,12 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:18 UTC",
-    "lastSeenAt": "2026-11-29 14:18 UTC",
-    "eventCount": 5,
+    "firstSeenAt": "2026-11-29 14:52 UTC",
+    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "eventCount": 4,
     "affectedUsers": "Not measured",
-    "affectedSessions": "4 anonymous SDK session(s)",
-    "groupingReason": "Grouped by an identical fingerprint (1685c15f): rule \"uncaught-exception\", signature derived from the normalised frontend-runtime details. 5 event(s) across 1 route(s) from frontend-sdk, scanner. Similar-looking text alone never groups events."
+    "affectedSessions": "3 anonymous SDK session(s)",
+    "groupingReason": "Grouped by an identical fingerprint (1685c15f): rule \"uncaught-exception\", signature derived from the normalised frontend-runtime details. 4 event(s) across 1 route(s) from frontend-sdk, scanner. Similar-looking text alone never groups events."
   },
   "summary": "An uncaught JavaScript exception was raised: TypeError: Cannot read properties of undefined (reading 'orders')",
   "observed": "An uncaught JavaScript exception was raised: TypeError: Cannot read properties of undefined (reading 'orders')",
@@ -43,116 +43,96 @@
   ],
   "evidence": [
     {
-      "id": "evd_e84a86ac3ce24973",
+      "id": "evd_32d6eae79eb34372",
       "label": "Error reported by the frontend SDK",
       "kind": "sdk-event",
-      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
-      "capturedAt": "2026-11-29 14:18 UTC",
+      "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
+      "capturedAt": "2026-11-29 14:52 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4642/:7:45\",\"route\":\"/\",\"sessionId\":\"din0o4s69zomx1xcv9o\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4805/:7:45\",\"route\":\"/\",\"sessionId\":\"x2vxik0jionmx1ykpvb\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     },
     {
-      "id": "evd_887ae5db5b4a41de",
+      "id": "evd_55c4938454644c17",
       "label": "Error reported by the frontend SDK",
       "kind": "sdk-event",
-      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
-      "capturedAt": "2026-11-29 14:18 UTC",
+      "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
+      "capturedAt": "2026-11-29 14:52 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4642/:7:45\",\"route\":\"/\",\"sessionId\":\"vhk8epqbv5gmx1xcx9p\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4805/:7:45\",\"route\":\"/\",\"sessionId\":\"cj519syjwytmx1ykrux\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     },
     {
-      "id": "evd_c48c07c2413e401b",
+      "id": "evd_826e1eefdf694e75",
       "label": "Error reported by the frontend SDK",
       "kind": "sdk-event",
-      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
-      "capturedAt": "2026-11-29 14:18 UTC",
+      "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
+      "capturedAt": "2026-11-29 14:52 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4642/:7:45\",\"route\":\"/\",\"sessionId\":\"ce9y9961yrvmx1xcz8z\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4805/:7:45\",\"route\":\"/\",\"sessionId\":\"7azthk5ncpmx1yktup\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     },
     {
-      "id": "evd_7df54ac731414dbd",
-      "label": "Error reported by the frontend SDK",
-      "kind": "sdk-event",
-      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "/",
-      "redaction": "query-scrubbed",
-      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4642/:7:45\",\"route\":\"/\",\"sessionId\":\"guhlv9oq3xvmx1xd1c1\",\"userAgent\":\"ReproPackScanner/0.1 (+authorised diagnostic scan; non-destructive; GET/HEAD only)\"}"
-    },
-    {
-      "id": "evd_1243e78a22054a5e",
+      "id": "evd_6e3a1cdddfec4317",
       "label": "Uncaught exception (pageerror)",
       "kind": "console",
       "source": "ReproPack scanner (Playwright); method: playwright:page.on('pageerror')",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:4642/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:4805/",
       "redaction": "redacted",
       "detail": "Cannot read properties of undefined (reading 'orders')"
     },
     {
-      "id": "evd_470fe54fb19d4b27",
+      "id": "evd_76f3cce2f06f416c",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:4642/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:4805/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 49291e4ce6cd7f85…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "uncaught-exception on /",
-      "source": "Frontend SDK (user browser)",
+      "source": "Frontend SDK (browser session)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "uncaught-exception on /",
-      "source": "Frontend SDK (user browser)",
+      "source": "Frontend SDK (browser session)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "uncaught-exception on /",
-      "source": "Frontend SDK (user browser)",
+      "source": "Frontend SDK (browser session)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:18 UTC",
-      "label": "uncaught-exception on /",
-      "source": "Frontend SDK (user browser)",
-      "basis": "observed"
-    },
-    {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "uncaught-exception on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:18 UTC",
-    "to": "2026-11-29 14:18 UTC",
+    "from": "2026-11-29 14:52 UTC",
+    "to": "2026-11-29 14:52 UTC",
     "marks": [
       {
         "position": 0,
         "source": "frontend-sdk"
       },
       {
-        "position": 0.31131395628152775,
+        "position": 0.30985576923076924,
         "source": "frontend-sdk"
       },
       {
-        "position": 0.6195051645447994,
-        "source": "frontend-sdk"
-      },
-      {
-        "position": 0.9440307470574105,
+        "position": 0.6204326923076923,
         "source": "frontend-sdk"
       },
       {
@@ -167,7 +147,7 @@
       },
       {
         "source": "frontend-sdk",
-        "count": 4
+        "count": 3
       }
     ]
   },
@@ -186,8 +166,8 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_7996e3ef33c443d2 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:18 UTC",
-    "Telemetry source: Frontend SDK (user browser)"
+    "Scan scn_7954d5e964b3414c (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC",
+    "Telemetry source: Frontend SDK (browser session)"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

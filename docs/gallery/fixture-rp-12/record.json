@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-12-202611291418",
-  "generatedAt": "2026-11-29 14:18 UTC",
-  "generatedAtIso": "2026-11-29T14:18:57.811Z",
+  "reportId": "RP-12-202611291453",
+  "generatedAt": "2026-11-29 14:53 UTC",
+  "generatedAtIso": "2026-11-29T14:53:04.663Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-12/page.html",
   "project": {
-    "id": "prj_50201e4b8d4c4421",
+    "id": "prj_f71549d27df248c6",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:44813",
+    "baseUrl": "http://127.0.0.1:36797",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_5398db36763d4f2c",
+    "id": "iss_cc6d8001199b431b",
     "shortId": "RP-12",
     "title": "Horizontal overflow at mobile width (375px)",
     "category": "responsive-layout",
@@ -21,12 +21,12 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:18 UTC",
-    "lastSeenAt": "2026-11-29 14:18 UTC",
-    "eventCount": 1,
+    "firstSeenAt": "2026-11-29 14:52 UTC",
+    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "eventCount": 2,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
-    "groupingReason": "Grouped by an identical fingerprint (3d0913a2): rule \"horizontal-overflow\", signature derived from the normalised responsive-layout details. 1 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
+    "groupingReason": "Grouped by an identical fingerprint (3d0913a2): rule \"horizontal-overflow\", signature derived from the normalised responsive-layout details. 2 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
   },
   "summary": "At 375px wide the document is 908px wide, causing horizontal scrolling. Elements extending past the viewport include: div.",
   "observed": "At 375px wide the document is 908px wide, causing horizontal scrolling. Elements extending past the viewport include: div.",
@@ -43,47 +43,77 @@
   ],
   "evidence": [
     {
-      "id": "evd_1a6a5684ed2a4aaa",
+      "id": "evd_29ed2422077941e0",
       "label": "Document wider than the mobile viewport",
       "kind": "layout",
       "source": "ReproPack scanner (Playwright); method: playwright:page.setViewportSize + page.evaluate (scrollWidth)",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "none-needed",
       "detail": "viewport: 375x812; innerWidth: 375; scrollWidth: 908; offendingElements: div"
     },
     {
-      "id": "evd_41f7cf20a17a4ba4",
+      "id": "evd_df7352c6654644e3",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 3727a3c6139a7135…)."
+    },
+    {
+      "id": "evd_49133faa766545b7",
+      "label": "Document wider than the mobile viewport",
+      "kind": "layout",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.setViewportSize + page.evaluate (scrollWidth)",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
+      "redaction": "none-needed",
+      "detail": "viewport: 375x812; innerWidth: 375; scrollWidth: 908; offendingElements: div"
+    },
+    {
+      "id": "evd_12a1f9b77fe14264",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 3727a3c6139a7135…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
+      "label": "horizontal-overflow on /",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:52 UTC",
       "label": "horizontal-overflow on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:18 UTC",
-    "to": "2026-11-29 14:18 UTC",
+    "from": "2026-11-29 14:52 UTC",
+    "to": "2026-11-29 14:52 UTC",
     "marks": [
       {
-        "position": 0.5,
+        "position": 0,
+        "source": "scanner"
+      },
+      {
+        "position": 1,
         "source": "scanner"
       }
     ],
     "bySource": [
       {
         "source": "scanner",
-        "count": 1
+        "count": 2
       }
     ]
   },
@@ -91,7 +121,7 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:44813/ in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:36797/ in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
       "Set the browser viewport to 375px wide and scroll horizontally."
     ]
@@ -106,7 +136,8 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_838a52fddccf4489 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:18 UTC"
+    "Scan scn_0fdd6628d73346e0 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC",
+    "Scan scn_0303adaa72ca4630 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

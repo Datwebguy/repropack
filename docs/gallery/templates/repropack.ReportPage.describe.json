@@ -1,0 +1,2230 @@
+{
+  "version": 1,
+  "id": "repropack.ReportPage",
+  "templateVersion": "1.0.0",
+  "label": "ReproPack engineering report (page)",
+  "root": "Page",
+  "guidance": "Plain, factual engineering report. Keep unknown values explicit. Never present a suggestion as a confirmed cause.",
+  "fields": [
+    {
+      "path": "reportId",
+      "kind": "text",
+      "label": "Report id",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^RP-[A-Z0-9-]+$",
+        "minLength": 1
+      }
+    },
+    {
+      "path": "generatedAt",
+      "kind": "text",
+      "label": "Report generated (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "projectName",
+      "kind": "text",
+      "label": "Project",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "environment",
+      "kind": "text",
+      "label": "Environment",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "targetKind",
+      "kind": "choice",
+      "label": "Target kind",
+      "required": true,
+      "schema": {
+        "enum": [
+          "real",
+          "test-fixture"
+        ]
+      }
+    },
+    {
+      "path": "issueId",
+      "kind": "text",
+      "label": "Issue id",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "issueUrl",
+      "kind": "link",
+      "label": "Issue in ReproPack",
+      "required": true,
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "href"
+            ],
+            "properties": {
+              "href": {
+                "type": "string"
+              },
+              "target": {
+                "enum": [
+                  "_blank",
+                  "_self"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "title",
+      "kind": "text",
+      "label": "Issue title",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "severity",
+      "kind": "choice",
+      "label": "Severity",
+      "required": true,
+      "schema": {
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "info"
+        ]
+      }
+    },
+    {
+      "path": "status",
+      "kind": "choice",
+      "label": "Status",
+      "required": true,
+      "schema": {
+        "enum": [
+          "open",
+          "investigating",
+          "resolved",
+          "ignored"
+        ]
+      }
+    },
+    {
+      "path": "confidence",
+      "kind": "choice",
+      "label": "Confidence",
+      "required": true,
+      "schema": {
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      }
+    },
+    {
+      "path": "verification",
+      "kind": "choice",
+      "label": "Verification state",
+      "required": true,
+      "schema": {
+        "enum": [
+          "observed",
+          "correlated",
+          "inferred",
+          "suggested",
+          "unknown",
+          "unavailable",
+          "unverified"
+        ]
+      }
+    },
+    {
+      "path": "category",
+      "kind": "text",
+      "label": "Category",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "firstSeen",
+      "kind": "text",
+      "label": "First seen (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "lastSeen",
+      "kind": "text",
+      "label": "Last seen (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "eventCount",
+      "kind": "number",
+      "label": "Source events",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    {
+      "path": "affectedUsers",
+      "kind": "text",
+      "label": "Affected users",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "affectedSessions",
+      "kind": "text",
+      "label": "Affected sessions",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 80,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "primaryRoute",
+      "kind": "text",
+      "label": "Primary affected route",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "routeCount",
+      "kind": "number",
+      "label": "Affected routes",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    {
+      "path": "summary",
+      "kind": "text",
+      "label": "Summary",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 900,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "activityFrom",
+      "kind": "text",
+      "label": "Activity span start (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "activityTo",
+      "kind": "text",
+      "label": "Activity span end (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "activityMarks",
+      "kind": "list",
+      "label": "Event marks",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "position",
+            "source"
+          ],
+          "properties": {
+            "position": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "source": {
+              "enum": [
+                "scanner",
+                "frontend-sdk",
+                "otlp-trace",
+                "otlp-log"
+              ]
+            }
+          }
+        },
+        "minItems": 0,
+        "maxItems": 200
+      }
+    },
+    {
+      "path": "activityMarks[]",
+      "kind": "object",
+      "label": "Event mark",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "position",
+          "source"
+        ],
+        "properties": {
+          "position": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "source": {
+            "enum": [
+              "scanner",
+              "frontend-sdk",
+              "otlp-trace",
+              "otlp-log"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "path": "activityMarks[].position",
+      "kind": "number",
+      "label": "Position on the span (0..1)",
+      "required": true,
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    {
+      "path": "activityMarks[].source",
+      "kind": "choice",
+      "label": "Source",
+      "required": true,
+      "schema": {
+        "enum": [
+          "scanner",
+          "frontend-sdk",
+          "otlp-trace",
+          "otlp-log"
+        ]
+      }
+    },
+    {
+      "path": "sections",
+      "kind": "blocks",
+      "label": "Report sections",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "observed",
+                "expected"
+              ],
+              "properties": {
+                "type": {
+                  "const": "observed"
+                },
+                "observed": {
+                  "type": "string",
+                  "maxLength": 900,
+                  "minLength": 1
+                },
+                "expected": {
+                  "type": "string",
+                  "maxLength": 900,
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "items"
+              ],
+              "properties": {
+                "type": {
+                  "const": "evidence"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "label",
+                      "kind",
+                      "source",
+                      "capturedAt",
+                      "location",
+                      "redaction",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "kind": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 1
+                      },
+                      "source": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "capturedAt": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 1
+                      },
+                      "location": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "redaction": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "minLength": 1
+                      },
+                      "detail": {
+                        "type": "string",
+                        "maxLength": 420,
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "minItems": 0,
+                  "maxItems": 40
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "items"
+              ],
+              "properties": {
+                "type": {
+                  "const": "timeline"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "at",
+                      "label",
+                      "source",
+                      "basis"
+                    ],
+                    "properties": {
+                      "at": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "source": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "basis": {
+                        "enum": [
+                          "observed",
+                          "correlated",
+                          "inferred",
+                          "suggested",
+                          "unknown",
+                          "unavailable",
+                          "unverified"
+                        ]
+                      }
+                    }
+                  },
+                  "minItems": 0,
+                  "maxItems": 40
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "state",
+                "note",
+                "steps"
+              ],
+              "properties": {
+                "type": {
+                  "const": "reproduction"
+                },
+                "state": {
+                  "enum": [
+                    "captured",
+                    "not-captured"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "minLength": 1
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 30
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "items"
+              ],
+              "properties": {
+                "type": {
+                  "const": "gaps"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 60
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "items"
+              ],
+              "properties": {
+                "type": {
+                  "const": "suggestions"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 60
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "items"
+              ],
+              "properties": {
+                "type": {
+                  "const": "related"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "shortId",
+                      "title",
+                      "relation",
+                      "reason"
+                    ],
+                    "properties": {
+                      "shortId": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 1
+                      },
+                      "title": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 1
+                      },
+                      "relation": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 1
+                      },
+                      "reason": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "minItems": 0,
+                  "maxItems": 20
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "severity",
+                "confidence",
+                "grouping"
+              ],
+              "properties": {
+                "type": {
+                  "const": "assessment"
+                },
+                "severity": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 20
+                },
+                "confidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 20
+                },
+                "grouping": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "sources",
+                "limitations"
+              ],
+              "properties": {
+                "type": {
+                  "const": "provenance"
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 30
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 30
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 1,
+        "maxItems": 14
+      }
+    },
+    {
+      "path": "sections[].observed",
+      "kind": "text",
+      "label": "Observed behaviour",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 900,
+        "minLength": 1
+      },
+      "block": "observed"
+    },
+    {
+      "path": "sections[].expected",
+      "kind": "text",
+      "label": "Expected behaviour",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 900,
+        "minLength": 1
+      },
+      "block": "observed"
+    },
+    {
+      "path": "sections[].items",
+      "kind": "list",
+      "label": "Evidence",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "label",
+            "kind",
+            "source",
+            "capturedAt",
+            "location",
+            "redaction",
+            "detail"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "kind": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "capturedAt": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "redaction": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "detail": {
+              "type": "string",
+              "maxLength": 420,
+              "minLength": 1
+            }
+          }
+        },
+        "minItems": 0,
+        "maxItems": 40
+      },
+      "block": "evidence"
+    },
+    {
+      "path": "sections[].items[]",
+      "kind": "object",
+      "label": "Evidence item",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "kind",
+          "source",
+          "capturedAt",
+          "location",
+          "redaction",
+          "detail"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1
+          },
+          "capturedAt": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1
+          },
+          "redaction": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 420,
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "sections[].items[].id",
+      "kind": "text",
+      "label": "Evidence id",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].label",
+      "kind": "text",
+      "label": "Label",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].kind",
+      "kind": "text",
+      "label": "Kind",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].source",
+      "kind": "text",
+      "label": "Source",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].capturedAt",
+      "kind": "text",
+      "label": "Captured (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].location",
+      "kind": "text",
+      "label": "Location",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].redaction",
+      "kind": "text",
+      "label": "Redaction state",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].detail",
+      "kind": "text",
+      "label": "Detail",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 420,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items",
+      "kind": "list",
+      "label": "Timeline",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "at",
+            "label",
+            "source",
+            "basis"
+          ],
+          "properties": {
+            "at": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "basis": {
+              "enum": [
+                "observed",
+                "correlated",
+                "inferred",
+                "suggested",
+                "unknown",
+                "unavailable",
+                "unverified"
+              ]
+            }
+          }
+        },
+        "minItems": 0,
+        "maxItems": 40
+      },
+      "block": "timeline"
+    },
+    {
+      "path": "sections[].items[]",
+      "kind": "object",
+      "label": "Timeline entry",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "label",
+          "source",
+          "basis"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1
+          },
+          "basis": {
+            "enum": [
+              "observed",
+              "correlated",
+              "inferred",
+              "suggested",
+              "unknown",
+              "unavailable",
+              "unverified"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "path": "sections[].items[].at",
+      "kind": "text",
+      "label": "Time (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].label",
+      "kind": "text",
+      "label": "Event",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].source",
+      "kind": "text",
+      "label": "Source",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].basis",
+      "kind": "choice",
+      "label": "Basis",
+      "required": true,
+      "schema": {
+        "enum": [
+          "observed",
+          "correlated",
+          "inferred",
+          "suggested",
+          "unknown",
+          "unavailable",
+          "unverified"
+        ]
+      }
+    },
+    {
+      "path": "sections[].state",
+      "kind": "choice",
+      "label": "State",
+      "required": true,
+      "schema": {
+        "enum": [
+          "captured",
+          "not-captured"
+        ]
+      },
+      "block": "reproduction"
+    },
+    {
+      "path": "sections[].note",
+      "kind": "text",
+      "label": "Note",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      },
+      "block": "reproduction"
+    },
+    {
+      "path": "sections[].steps",
+      "kind": "list",
+      "label": "Step",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 1
+        },
+        "minItems": 0,
+        "maxItems": 30
+      },
+      "block": "reproduction"
+    },
+    {
+      "path": "sections[].steps[]",
+      "kind": "text",
+      "label": "Step",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items",
+      "kind": "list",
+      "label": "Missing information",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 1
+        },
+        "minItems": 0,
+        "maxItems": 60
+      },
+      "block": "gaps"
+    },
+    {
+      "path": "sections[].items[]",
+      "kind": "text",
+      "label": "Missing information",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items",
+      "kind": "list",
+      "label": "Suggestion",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 1
+        },
+        "minItems": 0,
+        "maxItems": 60
+      },
+      "block": "suggestions"
+    },
+    {
+      "path": "sections[].items[]",
+      "kind": "text",
+      "label": "Suggestion",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items",
+      "kind": "list",
+      "label": "Related",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "shortId",
+            "title",
+            "relation",
+            "reason"
+          ],
+          "properties": {
+            "shortId": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "relation": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            }
+          }
+        },
+        "minItems": 0,
+        "maxItems": 20
+      },
+      "block": "related"
+    },
+    {
+      "path": "sections[].items[]",
+      "kind": "object",
+      "label": "Related issue",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "shortId",
+          "title",
+          "relation",
+          "reason"
+        ],
+        "properties": {
+          "shortId": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "relation": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "sections[].items[].shortId",
+      "kind": "text",
+      "label": "Issue id",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].title",
+      "kind": "text",
+      "label": "Title",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].relation",
+      "kind": "text",
+      "label": "Relation",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].items[].reason",
+      "kind": "text",
+      "label": "Reason",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].severity",
+      "kind": "list",
+      "label": "Severity factor",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 1
+        },
+        "minItems": 0,
+        "maxItems": 20
+      },
+      "block": "assessment"
+    },
+    {
+      "path": "sections[].severity[]",
+      "kind": "text",
+      "label": "Severity factor",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].confidence",
+      "kind": "list",
+      "label": "Confidence factor",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 1
+        },
+        "minItems": 0,
+        "maxItems": 20
+      },
+      "block": "assessment"
+    },
+    {
+      "path": "sections[].confidence[]",
+      "kind": "text",
+      "label": "Confidence factor",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].grouping",
+      "kind": "text",
+      "label": "Grouping reason",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      },
+      "block": "assessment"
+    },
+    {
+      "path": "sections[].sources",
+      "kind": "list",
+      "label": "Source reference",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 1
+        },
+        "minItems": 0,
+        "maxItems": 30
+      },
+      "block": "provenance"
+    },
+    {
+      "path": "sections[].sources[]",
+      "kind": "text",
+      "label": "Source reference",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "sections[].limitations",
+      "kind": "list",
+      "label": "Limitation",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 1
+        },
+        "minItems": 0,
+        "maxItems": 30
+      },
+      "block": "provenance"
+    },
+    {
+      "path": "sections[].limitations[]",
+      "kind": "text",
+      "label": "Limitation",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    }
+  ],
+  "rules": {
+    "lint": [
+      {
+        "id": "lang",
+        "summary": "The email or page doesn't say its language, so a screen reader may read it in the wrong one.",
+        "fix": "give the root a lang (\"en\", \"fr\")"
+      },
+      {
+        "id": "title",
+        "summary": "The page has no title for the browser's tab and for screen readers.",
+        "fix": "give the root a title"
+      },
+      {
+        "id": "heading-order",
+        "summary": "A heading is more than one level below the heading before it (an h2 followed by an h4).",
+        "fix": "use the next level down, and style it as you want it to look"
+      },
+      {
+        "id": "link-text",
+        "summary": "A link or button says only \"click here\", \"read more\" or the like: screen readers list links by their words alone.",
+        "fix": "say where it goes (\"Confirm your email\"), or give it an aria-label"
+      },
+      {
+        "id": "contrast",
+        "summary": "Text is too faint against its background to read easily: under WCAG AA's 4.5:1, or 3:1 for large text.",
+        "fix": "darken the text or lighten the background (or the reverse) until it reaches the ratio"
+      },
+      {
+        "id": "alt-text",
+        "summary": "An image's alternate text is a file name, a URL or a word like \"image\" or \"logo\", which says nothing about it.",
+        "fix": "say what the image shows (\"Tarn's logo\", \"A blue bowl\"), or leave alt empty if it's only decoration"
+      }
+    ],
+    "core": [
+      {
+        "code": "layout/overflow",
+        "stage": "read"
+      }
+    ],
+    "links": {
+      "domains": [
+        "datwebguy.github.io"
+      ]
+    },
+    "root": [
+      "lang",
+      "title"
+    ]
+  },
+  "theme": {
+    "tokens": [
+      {
+        "path": "colors.background",
+        "group": "colors",
+        "value": "#ffffff"
+      },
+      {
+        "path": "colors.foreground",
+        "group": "colors",
+        "value": "#2b323d"
+      },
+      {
+        "path": "colors.primary",
+        "group": "colors",
+        "value": "#1f4fd8"
+      },
+      {
+        "path": "colors.primaryForeground",
+        "group": "colors",
+        "value": "#ffffff"
+      },
+      {
+        "path": "colors.border",
+        "group": "colors",
+        "value": "#d9dde4"
+      },
+      {
+        "path": "colors.muted",
+        "group": "colors",
+        "value": "#586172"
+      },
+      {
+        "path": "fontSizes.body",
+        "group": "fontSizes",
+        "value": 15
+      },
+      {
+        "path": "lineHeights.body",
+        "group": "lineHeights",
+        "value": 1.55
+      },
+      {
+        "path": "fonts.body",
+        "group": "fonts",
+        "value": "Inter, Arial, sans-serif"
+      },
+      {
+        "path": "fonts.heading",
+        "group": "fonts",
+        "value": "Inter, Arial, sans-serif"
+      }
+    ],
+    "roles": [
+      "colors.background",
+      "colors.foreground",
+      "fonts.body",
+      "fontSizes.body",
+      "lineHeights.body",
+      "fonts.heading",
+      "colors.primary",
+      "colors.primaryForeground",
+      "colors.border"
+    ],
+    "styles": [
+      "panel",
+      "callout",
+      "label"
+    ],
+    "elements": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": []
+      }
+    ],
+    "components": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": []
+      }
+    ]
+  },
+  "valuesSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "reportId",
+      "generatedAt",
+      "projectName",
+      "environment",
+      "targetKind",
+      "issueId",
+      "issueUrl",
+      "title",
+      "severity",
+      "status",
+      "confidence",
+      "verification",
+      "category",
+      "firstSeen",
+      "lastSeen",
+      "eventCount",
+      "affectedUsers",
+      "affectedSessions",
+      "primaryRoute",
+      "routeCount",
+      "summary",
+      "activityFrom",
+      "activityTo",
+      "activityMarks",
+      "sections"
+    ],
+    "properties": {
+      "reportId": {
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^RP-[A-Z0-9-]+$",
+        "minLength": 1
+      },
+      "generatedAt": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "projectName": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      },
+      "environment": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      },
+      "targetKind": {
+        "enum": [
+          "real",
+          "test-fixture"
+        ]
+      },
+      "issueId": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "issueUrl": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "href"
+            ],
+            "properties": {
+              "href": {
+                "type": "string"
+              },
+              "target": {
+                "enum": [
+                  "_blank",
+                  "_self"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      },
+      "severity": {
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "info"
+        ]
+      },
+      "status": {
+        "enum": [
+          "open",
+          "investigating",
+          "resolved",
+          "ignored"
+        ]
+      },
+      "confidence": {
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      },
+      "verification": {
+        "enum": [
+          "observed",
+          "correlated",
+          "inferred",
+          "suggested",
+          "unknown",
+          "unavailable",
+          "unverified"
+        ]
+      },
+      "category": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      },
+      "firstSeen": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "lastSeen": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "eventCount": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "affectedUsers": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      },
+      "affectedSessions": {
+        "type": "string",
+        "maxLength": 80,
+        "minLength": 1
+      },
+      "primaryRoute": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      },
+      "routeCount": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "summary": {
+        "type": "string",
+        "maxLength": 900,
+        "minLength": 1
+      },
+      "activityFrom": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "activityTo": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "activityMarks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "position",
+            "source"
+          ],
+          "properties": {
+            "position": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "source": {
+              "enum": [
+                "scanner",
+                "frontend-sdk",
+                "otlp-trace",
+                "otlp-log"
+              ]
+            }
+          }
+        },
+        "minItems": 0,
+        "maxItems": 200
+      },
+      "sections": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "observed",
+                "expected"
+              ],
+              "properties": {
+                "type": {
+                  "const": "observed"
+                },
+                "observed": {
+                  "type": "string",
+                  "maxLength": 900,
+                  "minLength": 1
+                },
+                "expected": {
+                  "type": "string",
+                  "maxLength": 900,
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "items"
+              ],
+              "properties": {
+                "type": {
+                  "const": "evidence"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "label",
+                      "kind",
+                      "source",
+                      "capturedAt",
+                      "location",
+                      "redaction",
+                      "detail"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "kind": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 1
+                      },
+                      "source": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "capturedAt": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 1
+                      },
+                      "location": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "redaction": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "minLength": 1
+                      },
+                      "detail": {
+                        "type": "string",
+                        "maxLength": 420,
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "minItems": 0,
+                  "maxItems": 40
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "items"
+              ],
+              "properties": {
+                "type": {
+                  "const": "timeline"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "at",
+                      "label",
+                      "source",
+                      "basis"
+                    ],
+                    "properties": {
+                      "at": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "source": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      },
+                      "basis": {
+                        "enum": [
+                          "observed",
+                          "correlated",
+                          "inferred",
+                          "suggested",
+                          "unknown",
+                          "unavailable",
+                          "unverified"
+                        ]
+                      }
+                    }
+                  },
+                  "minItems": 0,
+                  "maxItems": 40
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "state",
+                "note",
+                "steps"
+              ],
+              "properties": {
+                "type": {
+                  "const": "reproduction"
+                },
+                "state": {
+                  "enum": [
+                    "captured",
+                    "not-captured"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "minLength": 1
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 30
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "items"
+              ],
+              "properties": {
+                "type": {
+                  "const": "gaps"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 60
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "items"
+              ],
+              "properties": {
+                "type": {
+                  "const": "suggestions"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 60
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "items"
+              ],
+              "properties": {
+                "type": {
+                  "const": "related"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "shortId",
+                      "title",
+                      "relation",
+                      "reason"
+                    ],
+                    "properties": {
+                      "shortId": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 1
+                      },
+                      "title": {
+                        "type": "string",
+                        "maxLength": 200,
+                        "minLength": 1
+                      },
+                      "relation": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "minLength": 1
+                      },
+                      "reason": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "minItems": 0,
+                  "maxItems": 20
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "severity",
+                "confidence",
+                "grouping"
+              ],
+              "properties": {
+                "type": {
+                  "const": "assessment"
+                },
+                "severity": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 20
+                },
+                "confidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 20
+                },
+                "grouping": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "sources",
+                "limitations"
+              ],
+              "properties": {
+                "type": {
+                  "const": "provenance"
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 30
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 1
+                  },
+                  "minItems": 0,
+                  "maxItems": 30
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "minItems": 1,
+        "maxItems": 14
+      }
+    }
+  },
+  "fixed": "Everything not listed: the layout, typography, colors, the fixed text and images, and the arrangement per format."
+}

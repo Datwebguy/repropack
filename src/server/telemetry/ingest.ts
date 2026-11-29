@@ -71,7 +71,7 @@ export function ingestFrontend(db: DB, project: { id: string; environment: strin
       eventId: id,
       kind: kind === "network" ? "sdk-event" : "sdk-event",
       source: "frontend-sdk",
-      method: `repropack-js SDK (${payload.sdk ?? "unknown version"}) in the user's browser`,
+      method: `repropack-js SDK (${payload.sdk ?? "unknown version"}) in a browser session`,
       capturedAt: ts,
       url: route,
       title: kind === "network" ? "Failed request reported by the frontend SDK" : "Error reported by the frontend SDK",

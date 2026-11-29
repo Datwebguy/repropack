@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-7-202611291419",
-  "generatedAt": "2026-11-29 14:19 UTC",
-  "generatedAtIso": "2026-11-29T14:19:05.641Z",
+  "reportId": "RP-7-202611291453",
+  "generatedAt": "2026-11-29 14:53 UTC",
+  "generatedAtIso": "2026-11-29T14:53:13.817Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-7/page.html",
   "project": {
-    "id": "prj_50201e4b8d4c4421",
+    "id": "prj_f71549d27df248c6",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:44813",
+    "baseUrl": "http://127.0.0.1:36797",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_8db233051c754adc",
+    "id": "iss_c788cc4993e04735",
     "shortId": "RP-7",
     "title": "Page has no meta description",
     "category": "metadata",
@@ -21,12 +21,12 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:18 UTC",
-    "lastSeenAt": "2026-11-29 14:18 UTC",
-    "eventCount": 3,
+    "firstSeenAt": "2026-11-29 14:52 UTC",
+    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "eventCount": 6,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
-    "groupingReason": "Grouped by an identical fingerprint (4b991d63): rule \"meta-description-missing\", signature derived from the normalised metadata details. 3 event(s) across 3 route(s) from scanner. Similar-looking text alone never groups events."
+    "groupingReason": "Grouped by an identical fingerprint (4b991d63): rule \"meta-description-missing\", signature derived from the normalised metadata details. 6 event(s) across 3 route(s) from scanner. Similar-looking text alone never groups events."
   },
   "summary": "No <meta name=\"description\"> with content was found.",
   "observed": "No <meta name=\"description\"> with content was found.",
@@ -45,96 +45,186 @@
   ],
   "evidence": [
     {
-      "id": "evd_235d7e87488f44cd",
+      "id": "evd_262a02721aef4f07",
       "label": "No meta description",
       "kind": "metadata",
       "source": "ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read)",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "query-scrubbed",
       "detail": "{\"metaDescription\":null}"
     },
     {
-      "id": "evd_f5a8bb26304a4381",
+      "id": "evd_599c6e25d58e49f2",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     },
     {
-      "id": "evd_77accc5a43144307",
+      "id": "evd_9a4b345f9d8b4252",
       "label": "No meta description",
       "kind": "metadata",
       "source": "ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read)",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/about",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/about",
       "redaction": "query-scrubbed",
       "detail": "{\"metaDescription\":null}"
     },
     {
-      "id": "evd_5d4271e24ddd4f90",
+      "id": "evd_43bd04f3faa84e25",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/about",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/about",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 08f697dff7500936…)."
     },
     {
-      "id": "evd_73f20adb552d457b",
+      "id": "evd_d57e54f754e24cbd",
       "label": "No meta description",
       "kind": "metadata",
       "source": "ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read)",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/pricing",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
       "redaction": "query-scrubbed",
       "detail": "{\"metaDescription\":null}"
     },
     {
-      "id": "evd_71261643362c477b",
+      "id": "evd_72c5a1f44e08484f",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/pricing",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 d31b06050349a2fa…)."
+    },
+    {
+      "id": "evd_5529721c4fe24f9b",
+      "label": "No meta description",
+      "kind": "metadata",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read)",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
+      "redaction": "query-scrubbed",
+      "detail": "{\"metaDescription\":null}"
+    },
+    {
+      "id": "evd_00bf41844b2344d7",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
+    },
+    {
+      "id": "evd_aa764055fd814105",
+      "label": "No meta description",
+      "kind": "metadata",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read)",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/about",
+      "redaction": "query-scrubbed",
+      "detail": "{\"metaDescription\":null}"
+    },
+    {
+      "id": "evd_5b60b5edaf9d47b3",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/about",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 08f697dff7500936…)."
+    },
+    {
+      "id": "evd_61e7f87bbcb04bec",
+      "label": "No meta description",
+      "kind": "metadata",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read)",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
+      "redaction": "query-scrubbed",
+      "detail": "{\"metaDescription\":null}"
+    },
+    {
+      "id": "evd_62c434b29a3d4cd9",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 d31b06050349a2fa…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "meta-description-missing on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "meta-description-missing on /about",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
+      "label": "meta-description-missing on /pricing",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:52 UTC",
+      "label": "meta-description-missing on /",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:52 UTC",
+      "label": "meta-description-missing on /about",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:52 UTC",
       "label": "meta-description-missing on /pricing",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:18 UTC",
-    "to": "2026-11-29 14:18 UTC",
+    "from": "2026-11-29 14:52 UTC",
+    "to": "2026-11-29 14:52 UTC",
     "marks": [
       {
         "position": 0,
         "source": "scanner"
       },
       {
-        "position": 0.5229442562365261,
+        "position": 0.12398518168203673,
+        "source": "scanner"
+      },
+      {
+        "position": 0.24268936706865296,
+        "source": "scanner"
+      },
+      {
+        "position": 0.7524237408370773,
+        "source": "scanner"
+      },
+      {
+        "position": 0.8795617561283203,
         "source": "scanner"
       },
       {
@@ -145,7 +235,7 @@
     "bySource": [
       {
         "source": "scanner",
-        "count": 3
+        "count": 6
       }
     ]
   },
@@ -153,7 +243,7 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:44813/ in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:36797/ in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
       "Repeat for other affected routes (3 recorded)."
     ]
@@ -167,7 +257,8 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_838a52fddccf4489 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:18 UTC"
+    "Scan scn_0fdd6628d73346e0 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC",
+    "Scan scn_0303adaa72ca4630 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

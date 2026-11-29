@@ -1,0 +1,37 @@
+Email 600px: background #f4f6f9
+  Section 600px
+    Text 552px "ReproPack · incident update"
+  Section 600px: background #ffffff
+    Text 552px "Test fixture project: not a production application."
+    Text 552px "Low RP-13 · Open"
+    Heading h1 552px "Horizontal overflow at tablet width (768px)"
+    Text 552px "At 768px wide the document is 908px wide, causing horizontal scrolling. Element…"
+  Section 600px: background #ffffff
+    Row 552px: 2 side by side, stacked on phones
+      Column 268px
+        Text 268px "Project"
+        Text 268px "Synthetic fixture site (defective by design) (test)"
+      Column 268px
+        Text 268px "Affected route"
+        Text 268px "/"
+    Row 552px: 2 side by side, stacked on phones
+      Column 268px
+        Text 268px "Last seen (UTC)"
+        Text 268px "2026-11-29 14:52 UTC"
+      Column 268px
+        Text 268px "Confidence / basis"
+        Text 268px "High · Observed"
+    Text 552px "Users affected: Not measured. Sessions: Not measured (no frontend SDK events). …"
+  Section 600px: background #ffffff
+    Heading h2 552px "Evidence"
+    List 552px
+      ListItem 528px "Document wider than the tablet viewport (ReproPack scanner (Playwright); method…"
+      ListItem 528px "Screenshot of the page when the scan observed this finding (ReproPack scanner (…"
+      ListItem 528px "Document wider than the tablet viewport (ReproPack scanner (Playwright); method…"
+    Text 552px "2 item(s) of information are missing; see the full report."
+  Section 600px: background #ffffff
+    Heading h2 552px "Suggested next step"
+    Text 552px "Suggestion (not a confirmed cause): Inspect the listed elements for fixed width…"
+    Button: background #1f4fd8 "Open issue RP-13 in ReproPack" → https://datwebguy.github.io/repropack/gallery/fixture-rp-13/page.html
+  Section 600px
+    Text 552px "RP-13-202611291453 · generated 2026-11-29 14:53 UTC. Sent as an operational upd…"

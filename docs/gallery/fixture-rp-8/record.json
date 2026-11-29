@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-8-202611291418",
-  "generatedAt": "2026-11-29 14:18 UTC",
-  "generatedAtIso": "2026-11-29T14:18:52.868Z",
+  "reportId": "RP-8-202611291452",
+  "generatedAt": "2026-11-29 14:52 UTC",
+  "generatedAtIso": "2026-11-29T14:52:59.981Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-8/page.html",
   "project": {
-    "id": "prj_50201e4b8d4c4421",
+    "id": "prj_f71549d27df248c6",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:44813",
+    "baseUrl": "http://127.0.0.1:36797",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_5f79024d1ccb4f91",
+    "id": "iss_b3f0e2ddb4a6472b",
     "shortId": "RP-8",
-    "title": "Accessibility: Images must have alternative text",
+    "title": "Accessibility: Buttons must have discernible text",
     "category": "accessibility",
     "severity": "high",
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:18 UTC",
-    "lastSeenAt": "2026-11-29 14:18 UTC",
-    "eventCount": 1,
+    "firstSeenAt": "2026-11-29 14:52 UTC",
+    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "eventCount": 2,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
-    "groupingReason": "Grouped by an identical fingerprint (98583df2): rule \"axe\", signature derived from the normalised accessibility details. 1 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
+    "groupingReason": "Grouped by an identical fingerprint (ad6b815e): rule \"axe\", signature derived from the normalised accessibility details. 2 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
   },
-  "summary": "axe-core reported \"image-alt\" (critical) on 2 element(s): Ensure <img> elements have alternative text or a role of none or presentation",
-  "observed": "axe-core reported \"image-alt\" (critical) on 2 element(s): Ensure <img> elements have alternative text or a role of none or presentation",
-  "expected": "Images must have alternative text",
+  "summary": "axe-core reported \"button-name\" (critical) on 1 element(s): Ensure buttons have discernible text",
+  "observed": "axe-core reported \"button-name\" (critical) on 1 element(s): Ensure buttons have discernible text",
+  "expected": "Buttons must have discernible text",
   "affectedRoutes": [
     "/"
   ],
@@ -44,47 +44,77 @@
   ],
   "evidence": [
     {
-      "id": "evd_64ee8968f898420b",
-      "label": "axe-core rule image-alt",
+      "id": "evd_d5e5236b52584541",
+      "label": "axe-core rule button-name",
       "kind": "accessibility",
       "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "query-scrubbed",
-      "detail": "axe rule image-alt (critical) on 2 element(s): img[src$=\"missing.png\"]; img[src$=\"noalt.png\"]"
+      "detail": "axe rule button-name (critical) on 1 element(s): button"
     },
     {
-      "id": "evd_914f00313bc34ca0",
+      "id": "evd_37b56c25b3eb4793",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
+    },
+    {
+      "id": "evd_930302ad082c4f83",
+      "label": "axe-core rule button-name",
+      "kind": "accessibility",
+      "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
+      "redaction": "query-scrubbed",
+      "detail": "axe rule button-name (critical) on 1 element(s): button"
+    },
+    {
+      "id": "evd_907eb69987834f7f",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
+      "label": "axe on /",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:52 UTC",
       "label": "axe on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:18 UTC",
-    "to": "2026-11-29 14:18 UTC",
+    "from": "2026-11-29 14:52 UTC",
+    "to": "2026-11-29 14:52 UTC",
     "marks": [
       {
-        "position": 0.5,
+        "position": 0,
+        "source": "scanner"
+      },
+      {
+        "position": 1,
         "source": "scanner"
       }
     ],
     "bySource": [
       {
         "source": "scanner",
-        "count": 1
+        "count": 2
       }
     ]
   },
@@ -92,9 +122,9 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:44813/ in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:36797/ in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
-      "Run the axe rule \"image-alt\" (for example with the axe DevTools extension) on the page."
+      "Run the axe rule \"button-name\" (for example with the axe DevTools extension) on the page."
     ]
   },
   "missingInformation": [
@@ -102,12 +132,13 @@
     "Affected user count is not measured: no frontend SDK events back this issue."
   ],
   "suggestions": [
-    "Suggestion (not a confirmed cause): Read the rule guidance: https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+    "Suggestion (not a confirmed cause): Read the rule guidance: https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
     "Suggestion (not a confirmed cause): Verify the fix with a screen reader or keyboard; automated tools find only a subset of issues."
   ],
   "related": [],
   "sources": [
-    "Scan scn_838a52fddccf4489 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:18 UTC"
+    "Scan scn_0fdd6628d73346e0 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC",
+    "Scan scn_0303adaa72ca4630 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

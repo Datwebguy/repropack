@@ -1,44 +1,41 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-10-202611291418",
-  "generatedAt": "2026-11-29 14:18 UTC",
-  "generatedAtIso": "2026-11-29T14:18:56.899Z",
+  "reportId": "RP-10-202611291452",
+  "generatedAt": "2026-11-29 14:52 UTC",
+  "generatedAtIso": "2026-11-29T14:52:58.931Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-10/page.html",
   "project": {
-    "id": "prj_50201e4b8d4c4421",
+    "id": "prj_f71549d27df248c6",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:44813",
+    "baseUrl": "http://127.0.0.1:36797",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_1603626ff82045ce",
+    "id": "iss_68efd694b2fc4413",
     "shortId": "RP-10",
-    "title": "Accessibility: All page content should be contained by landmarks",
+    "title": "Accessibility: Images must have alternative text",
     "category": "accessibility",
-    "severity": "medium",
+    "severity": "high",
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:18 UTC",
-    "lastSeenAt": "2026-11-29 14:18 UTC",
-    "eventCount": 3,
+    "firstSeenAt": "2026-11-29 14:52 UTC",
+    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "eventCount": 2,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
-    "groupingReason": "Grouped by an identical fingerprint (08e63546): rule \"axe\", signature derived from the normalised accessibility details. 3 event(s) across 3 route(s) from scanner. Similar-looking text alone never groups events."
+    "groupingReason": "Grouped by an identical fingerprint (98583df2): rule \"axe\", signature derived from the normalised accessibility details. 2 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
   },
-  "summary": "axe-core reported \"region\" (moderate) on 4 element(s): Ensure all page content is contained by landmarks",
-  "observed": "axe-core reported \"region\" (moderate) on 4 element(s): Ensure all page content is contained by landmarks",
-  "expected": "All page content should be contained by landmarks",
+  "summary": "axe-core reported \"image-alt\" (critical) on 2 element(s): Ensure <img> elements have alternative text or a role of none or presentation",
+  "observed": "axe-core reported \"image-alt\" (critical) on 2 element(s): Ensure <img> elements have alternative text or a role of none or presentation",
+  "expected": "Images must have alternative text",
   "affectedRoutes": [
-    "/",
-    "/about",
-    "/pricing"
+    "/"
   ],
   "severityFactors": [
-    "low: axe-core impact \"moderate\". Automated checks cover only part of accessibility; this is not a conformance claim.",
-    "raised to medium: observed on 3 routes (>= 3)."
+    "high: axe-core impact \"critical\". Automated checks cover only part of accessibility; this is not a conformance claim."
   ],
   "confidenceFactors": [
     "Directly measured or reported by instrumentation; not a heuristic.",
@@ -47,96 +44,66 @@
   ],
   "evidence": [
     {
-      "id": "evd_45bdc08a05ef49f6",
-      "label": "axe-core rule region",
+      "id": "evd_9ee8e835e0be4d46",
+      "label": "axe-core rule image-alt",
       "kind": "accessibility",
       "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "query-scrubbed",
-      "detail": "axe rule region (moderate) on 4 element(s): h1; img[src$=\"missing.png\"]; img[src$=\"noalt.png\"]"
+      "detail": "axe rule image-alt (critical) on 2 element(s): img[src$=\"missing.png\"]; img[src$=\"noalt.png\"]"
     },
     {
-      "id": "evd_cf18080a624846bf",
+      "id": "evd_916f916ba5ee46ce",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     },
     {
-      "id": "evd_5a45fae760ed43b1",
-      "label": "axe-core rule region",
+      "id": "evd_ab241d4c78dc410e",
+      "label": "axe-core rule image-alt",
       "kind": "accessibility",
       "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/about",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "query-scrubbed",
-      "detail": "axe rule region (moderate) on 2 element(s): h1; p"
+      "detail": "axe rule image-alt (critical) on 2 element(s): img[src$=\"missing.png\"]; img[src$=\"noalt.png\"]"
     },
     {
-      "id": "evd_402d030cf7cc4977",
+      "id": "evd_c04041b95a154f94",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/about",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "not-collected",
-      "detail": "PNG screenshot stored by ReproPack (sha256 08f697dff7500936…)."
-    },
-    {
-      "id": "evd_b7be029b5e4b4a9d",
-      "label": "axe-core rule region",
-      "kind": "accessibility",
-      "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/pricing",
-      "redaction": "query-scrubbed",
-      "detail": "axe rule region (moderate) on 3 element(s): h1; p; a"
-    },
-    {
-      "id": "evd_2cbf338776d945d3",
-      "label": "Screenshot of the page when the scan observed this finding",
-      "kind": "screenshot",
-      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/pricing",
-      "redaction": "not-collected",
-      "detail": "PNG screenshot stored by ReproPack (sha256 d31b06050349a2fa…)."
+      "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "axe on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:18 UTC",
-      "label": "axe on /about",
-      "source": "ReproPack scanner (Playwright)",
-      "basis": "observed"
-    },
-    {
-      "at": "2026-11-29 14:18 UTC",
-      "label": "axe on /pricing",
+      "at": "2026-11-29 14:52 UTC",
+      "label": "axe on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:18 UTC",
-    "to": "2026-11-29 14:18 UTC",
+    "from": "2026-11-29 14:52 UTC",
+    "to": "2026-11-29 14:52 UTC",
     "marks": [
       {
         "position": 0,
-        "source": "scanner"
-      },
-      {
-        "position": 0.5136876006441223,
         "source": "scanner"
       },
       {
@@ -147,7 +114,7 @@
     "bySource": [
       {
         "source": "scanner",
-        "count": 3
+        "count": 2
       }
     ]
   },
@@ -155,10 +122,9 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:44813/ in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:36797/ in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
-      "Run the axe rule \"region\" (for example with the axe DevTools extension) on the page.",
-      "Repeat for other affected routes (3 recorded)."
+      "Run the axe rule \"image-alt\" (for example with the axe DevTools extension) on the page."
     ]
   },
   "missingInformation": [
@@ -166,12 +132,13 @@
     "Affected user count is not measured: no frontend SDK events back this issue."
   ],
   "suggestions": [
-    "Suggestion (not a confirmed cause): Read the rule guidance: https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+    "Suggestion (not a confirmed cause): Read the rule guidance: https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
     "Suggestion (not a confirmed cause): Verify the fix with a screen reader or keyboard; automated tools find only a subset of issues."
   ],
   "related": [],
   "sources": [
-    "Scan scn_838a52fddccf4489 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:18 UTC"
+    "Scan scn_0fdd6628d73346e0 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC",
+    "Scan scn_0303adaa72ca4630 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

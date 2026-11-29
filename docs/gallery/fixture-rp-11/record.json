@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-11-202611291418",
-  "generatedAt": "2026-11-29 14:18 UTC",
-  "generatedAtIso": "2026-11-29T14:18:58.594Z",
+  "reportId": "RP-11-202611291453",
+  "generatedAt": "2026-11-29 14:53 UTC",
+  "generatedAtIso": "2026-11-29T14:53:05.683Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-11/page.html",
   "project": {
-    "id": "prj_50201e4b8d4c4421",
+    "id": "prj_f71549d27df248c6",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:44813",
+    "baseUrl": "http://127.0.0.1:36797",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_93f1d76d940040b7",
+    "id": "iss_24d749fa2a8c4c4f",
     "shortId": "RP-11",
     "title": "Accessibility: Document should have one main landmark",
     "category": "accessibility",
@@ -21,12 +21,12 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:18 UTC",
-    "lastSeenAt": "2026-11-29 14:18 UTC",
-    "eventCount": 3,
+    "firstSeenAt": "2026-11-29 14:52 UTC",
+    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "eventCount": 6,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
-    "groupingReason": "Grouped by an identical fingerprint (98a0d2a6): rule \"axe\", signature derived from the normalised accessibility details. 3 event(s) across 3 route(s) from scanner. Similar-looking text alone never groups events."
+    "groupingReason": "Grouped by an identical fingerprint (98a0d2a6): rule \"axe\", signature derived from the normalised accessibility details. 6 event(s) across 3 route(s) from scanner. Similar-looking text alone never groups events."
   },
   "summary": "axe-core reported \"landmark-one-main\" (moderate) on 1 element(s): Ensure the document has a main landmark",
   "observed": "axe-core reported \"landmark-one-main\" (moderate) on 1 element(s): Ensure the document has a main landmark",
@@ -47,96 +47,186 @@
   ],
   "evidence": [
     {
-      "id": "evd_22a2973c9bb14fd5",
+      "id": "evd_315b0ed7d46b4dcf",
       "label": "axe-core rule landmark-one-main",
       "kind": "accessibility",
       "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "query-scrubbed",
       "detail": "axe rule landmark-one-main (moderate) on 1 element(s): html"
     },
     {
-      "id": "evd_f87cfc19d20341d3",
+      "id": "evd_b4b8b3aa5c084880",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     },
     {
-      "id": "evd_de0edc87b52a4e8f",
+      "id": "evd_c99369f747104015",
       "label": "axe-core rule landmark-one-main",
       "kind": "accessibility",
       "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/about",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/about",
       "redaction": "query-scrubbed",
       "detail": "axe rule landmark-one-main (moderate) on 1 element(s): html"
     },
     {
-      "id": "evd_18197888b4d34506",
+      "id": "evd_b4c9714a6c8e4870",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/about",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/about",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 08f697dff7500936…)."
     },
     {
-      "id": "evd_512c4daccdb141e3",
+      "id": "evd_8b7adbf64f6243aa",
       "label": "axe-core rule landmark-one-main",
       "kind": "accessibility",
       "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/pricing",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
       "redaction": "query-scrubbed",
       "detail": "axe rule landmark-one-main (moderate) on 1 element(s): html"
     },
     {
-      "id": "evd_e46d7f90f8844995",
+      "id": "evd_907cf9eabeeb4cac",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "http://127.0.0.1:44813/pricing",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 d31b06050349a2fa…)."
+    },
+    {
+      "id": "evd_62b8be959b38476e",
+      "label": "axe-core rule landmark-one-main",
+      "kind": "accessibility",
+      "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
+      "redaction": "query-scrubbed",
+      "detail": "axe rule landmark-one-main (moderate) on 1 element(s): html"
+    },
+    {
+      "id": "evd_5c58b06776844b5c",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
+    },
+    {
+      "id": "evd_38af5eac33ac4e12",
+      "label": "axe-core rule landmark-one-main",
+      "kind": "accessibility",
+      "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/about",
+      "redaction": "query-scrubbed",
+      "detail": "axe rule landmark-one-main (moderate) on 1 element(s): html"
+    },
+    {
+      "id": "evd_ba5221063c084d0d",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/about",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 08f697dff7500936…)."
+    },
+    {
+      "id": "evd_521e1ea706264cc0",
+      "label": "axe-core rule landmark-one-main",
+      "kind": "accessibility",
+      "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
+      "redaction": "query-scrubbed",
+      "detail": "axe rule landmark-one-main (moderate) on 1 element(s): html"
+    },
+    {
+      "id": "evd_376415c9759a44ed",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 14:52 UTC",
+      "location": "http://127.0.0.1:36797/pricing",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 d31b06050349a2fa…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "axe on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "axe on /about",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
+      "label": "axe on /pricing",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:52 UTC",
+      "label": "axe on /",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:52 UTC",
+      "label": "axe on /about",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 14:52 UTC",
       "label": "axe on /pricing",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:18 UTC",
-    "to": "2026-11-29 14:18 UTC",
+    "from": "2026-11-29 14:52 UTC",
+    "to": "2026-11-29 14:52 UTC",
     "marks": [
       {
         "position": 0,
         "source": "scanner"
       },
       {
-        "position": 0.513365539452496,
+        "position": 0.12345387221303081,
+        "source": "scanner"
+      },
+      {
+        "position": 0.2406050579059324,
+        "source": "scanner"
+      },
+      {
+        "position": 0.7552981958559836,
+        "source": "scanner"
+      },
+      {
+        "position": 0.8795399038840306,
         "source": "scanner"
       },
       {
@@ -147,7 +237,7 @@
     "bySource": [
       {
         "source": "scanner",
-        "count": 3
+        "count": 6
       }
     ]
   },
@@ -155,7 +245,7 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:44813/ in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:36797/ in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
       "Run the axe rule \"landmark-one-main\" (for example with the axe DevTools extension) on the page.",
       "Repeat for other affected routes (3 recorded)."
@@ -171,7 +261,8 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_838a52fddccf4489 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:18 UTC"
+    "Scan scn_0fdd6628d73346e0 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC",
+    "Scan scn_0303adaa72ca4630 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

@@ -2,11 +2,11 @@ ReproPack · incident update
 
 Test fixture project: not a production application.
 
-Medium RP-10 · Open
+High RP-10 · Open
 
-ACCESSIBILITY: ALL PAGE CONTENT SHOULD BE CONTAINED BY LANDMARKS
+ACCESSIBILITY: IMAGES MUST HAVE ALTERNATIVE TEXT
 
-axe-core reported "region" (moderate) on 4 element(s): Ensure all page content is contained by landmarks
+axe-core reported "image-alt" (critical) on 2 element(s): Ensure <img> elements have alternative text or a role of none or presentation
 
 Project
 
@@ -16,30 +16,28 @@ Affected route
 
 /
 
-and 2 more
-
 Last seen (UTC)
 
-2026-11-29 14:18 UTC
+2026-11-29 14:52 UTC
 
 Confidence / basis
 
 High · Observed
 
-Users affected: Not measured. Sessions: Not measured (no frontend SDK events). Source events: 3.
+Users affected: Not measured. Sessions: Not measured (no frontend SDK events). Source events: 2.
 
 EVIDENCE
 
-- axe-core rule region (ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page, captured 2026-11-29 14:18 UTC)
-- Screenshot of the page when the scan observed this finding (ReproPack scanner (Playwright); method: playwright:page.screenshot, captured 2026-11-29 14:18 UTC)
-- axe-core rule region (ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page, captured 2026-11-29 14:18 UTC)
+- axe-core rule image-alt (ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page, captured 2026-11-29 14:52 UTC)
+- Screenshot of the page when the scan observed this finding (ReproPack scanner (Playwright); method: playwright:page.screenshot, captured 2026-11-29 14:52 UTC)
+- axe-core rule image-alt (ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page, captured 2026-11-29 14:52 UTC)
 
 2 item(s) of information are missing; see the full report.
 
 SUGGESTED NEXT STEP
 
-Suggestion (not a confirmed cause): Read the rule guidance: https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI
+Suggestion (not a confirmed cause): Read the rule guidance: https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI
 
 Open issue RP-10 in ReproPack (https://datwebguy.github.io/repropack/gallery/fixture-rp-10/page.html)
 
-RP-10-202611291418 · generated 2026-11-29 14:18 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.
+RP-10-202611291452 · generated 2026-11-29 14:52 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

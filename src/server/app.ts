@@ -16,6 +16,7 @@ import { ingestFrontend, ingestOtlpLogs, ingestOtlpTraces, sdkPayload } from "./
 import { buildReportViewModel, saveReport } from "./reports/build.js";
 import { renderCanvasReport, renderDocumentHtml, renderDocumentReport, renderEmailReport, renderPageReport, ReportError } from "./reports/render.js";
 import type { ReportViewModel } from "./reports/viewModel.js";
+import { createNote, noteInput, NoteRefused } from "./reports/notes.js";
 import { SEVERITIES, STATUSES } from "../shared/types.js";
 
 export interface AppOptions {
@@ -296,7 +297,9 @@ export function createApp(opts: AppOptions) {
     const evidence = db.prepare("SELECT * FROM evidence WHERE event_id IN (SELECT id FROM events WHERE issue_id = ?) ORDER BY captured_at LIMIT 500").all(issue.id).map(rowToEvidence);
     const related = db.prepare("SELECT l.relation, l.reason, i.id, i.short_id AS shortId, i.title, i.severity FROM issue_links l JOIN issues i ON i.id = l.related_issue_id WHERE l.issue_id = ?").all(issue.id);
     const reports = db.prepare("SELECT id, generated_at AS generatedAt FROM reports WHERE issue_id = ? ORDER BY generated_at DESC LIMIT 10").all(issue.id);
-    return c.json({ issue, events, evidence, related, reports });
+    const notes = db.prepare("SELECT id, kind, author, decision, created_at AS createdAt FROM notes WHERE issue_id = ? ORDER BY created_at DESC").all(issue.id);
+    const scans = db.prepare("SELECT id, status, started_at AS startedAt FROM scans WHERE project_id = ? AND status = 'completed' ORDER BY started_at DESC LIMIT 20").all(issue.projectId);
+    return c.json({ issue, events, evidence, related, reports, notes, scans });
   });
   app.patch("/api/issues/:id", async (c) => {
     const body = z.object({ status: z.enum(STATUSES).optional(), owner: z.string().max(80).nullable().optional() }).parse(await c.req.json());
@@ -408,6 +411,32 @@ export function createApp(opts: AppOptions) {
     } catch (e) {
       return err(c, e);
     }
+  });
+
+  // ---------------------------------------------------------------- notes
+  app.post("/api/issues/:id/notes", async (c) => {
+    const id = c.req.param("id");
+    if (!db.prepare("SELECT 1 FROM issues WHERE id = ?").get(id)) return c.json({ error: "Not found." }, 404);
+    const parsed = noteInput.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return c.json({ error: "Invalid note.", issues: parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`) }, 400);
+    try {
+      return c.json(await createNote(db, id, parsed.data, ACTOR), 201);
+    } catch (e) {
+      if (e instanceof NoteRefused) return c.json({ error: e.message, codes: e.codes }, 422);
+      return err(c, e);
+    }
+  });
+  app.get("/api/issues/:id/notes", (c) => c.json(db.prepare("SELECT id, kind, author, decision, created_at AS createdAt, template FROM notes WHERE issue_id = ? ORDER BY created_at DESC").all(c.req.param("id"))));
+  app.get("/api/notes/:id/:format", (c) => {
+    const r = db.prepare("SELECT html, text FROM notes WHERE id = ?").get(c.req.param("id")) as { html: string; text: string } | undefined;
+    if (!r) return c.json({ error: "Not found." }, 404);
+    if (c.req.param("format") === "email.txt") {
+      c.header("Content-Type", "text/plain; charset=utf-8");
+      return c.body(r.text);
+    }
+    c.header("Content-Security-Policy", reportCsp);
+    c.header("Content-Type", "text/html; charset=utf-8");
+    return c.body(r.html);
   });
 
   // -------------------------------------------------- audit & retention

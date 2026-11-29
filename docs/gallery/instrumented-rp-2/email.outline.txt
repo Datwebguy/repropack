@@ -1,0 +1,37 @@
+Email 600px: background #f4f6f9
+  Section 600px
+    Text 552px "ReproPack · incident update"
+  Section 600px: background #ffffff
+    Text 552px "Test fixture project: not a production application."
+    Text 552px "High RP-2 · Open"
+    Heading h1 552px "GET /api/orders failed in a browser session (SDK, HTTP 503)"
+    Text 552px "The frontend SDK recorded a failed request: GET /api/orders returned HTTP 503."
+  Section 600px: background #ffffff
+    Row 552px: 2 side by side, stacked on phones
+      Column 268px
+        Text 268px "Project"
+        Text 268px "Synthetic instrumented fixture (test)"
+      Column 268px
+        Text 268px "Affected route"
+        Text 268px "/"
+    Row 552px: 2 side by side, stacked on phones
+      Column 268px
+        Text 268px "Last seen (UTC)"
+        Text 268px "2026-11-29 14:52 UTC"
+      Column 268px
+        Text 268px "Confidence / basis"
+        Text 268px "High · Observed"
+    Text 552px "Users affected: Not measured. Sessions: 3 anonymous SDK session(s). Source even…"
+  Section 600px: background #ffffff
+    Heading h2 552px "Evidence"
+    List 552px
+      ListItem 528px "Failed request reported by the frontend SDK (Frontend SDK (browser session); me…"
+      ListItem 528px "Failed request reported by the frontend SDK (Frontend SDK (browser session); me…"
+      ListItem 528px "Failed request reported by the frontend SDK (Frontend SDK (browser session); me…"
+    Text 552px "3 item(s) of information are missing; see the full report."
+  Section 600px: background #ffffff
+    Heading h2 552px "Suggested next step"
+    Text 552px "Suggestion (not a confirmed cause): Compare with backend telemetry for the same…"
+    Button: background #1f4fd8 "Open issue RP-2 in ReproPack" → https://datwebguy.github.io/repropack/gallery/instrumented-rp-2/page.html
+  Section 600px
+    Text 552px "RP-2-202611291453 · generated 2026-11-29 14:53 UTC. Sent as an operational upda…"

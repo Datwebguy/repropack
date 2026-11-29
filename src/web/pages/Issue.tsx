@@ -5,6 +5,7 @@ import { Camera, ChevronRight, FileText, GitMerge, Loader2, Network, ScrollText,
 import { api, useLoad } from "../lib/api.js";
 import { ago, cn, fmtTime, STATUSES } from "../lib/utils.js";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Checkbox, Dialog, DialogContent, Input, Select, Tabs, TabsContent, TabsList, TabsTrigger, Tip } from "../components/ui/primitives.js";
+import { NotesCard } from "./Notes.js";
 import { BasisBadge, Empty, ErrorBox, KV, LoadingRows, SeverityBadge, StatusLabel } from "../components/domain.js";
 
 const SOURCE: Record<string, string> = { scanner: "Scanner (Playwright)", "frontend-sdk": "Frontend SDK", "otlp-trace": "OpenTelemetry trace", "otlp-log": "OpenTelemetry log" };
@@ -17,7 +18,7 @@ export function IssuePage() {
   const [busy, setBusy] = useState(false);
   if (error) return <ErrorBox message={error} />;
   if (loading || !data) return <LoadingRows rows={10} />;
-  const { issue: i, events, evidence, related, reports } = data;
+  const { issue: i, events, evidence, related, reports, notes, scans } = data;
   const patch = async (body: Record<string, unknown>) => {
     try {
       await api(`/api/issues/${i.id}`, { method: "PATCH", body });
@@ -89,6 +90,7 @@ export function IssuePage() {
               <Prop label="Last seen">{fmtTime(i.lastSeenAt)}</Prop>
             </CardContent>
           </Card>
+          <NotesCard issue={i} notes={notes ?? []} scans={scans ?? []} reload={reload} />
           <Card>
             <CardHeader><CardTitle>Why this assessment</CardTitle></CardHeader>
             <CardContent className="grid gap-3 text-[12.5px]">

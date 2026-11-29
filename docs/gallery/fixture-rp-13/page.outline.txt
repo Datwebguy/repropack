@@ -1,0 +1,216 @@
+Page 880px: background #ffffff
+  Section 880px: background #14181f
+    Text 832px "ReproPack · engineering report RP-13-202611291453"
+  Section 880px: background #e8eefc
+    Text 832px "This project is marked as a test fixture: a deliberately defective site used fo…"
+  Section 880px
+    Text 832px "Low RP-13 · Open · Responsive-layout"
+    Heading h1 832px "Horizontal overflow at tablet width (768px)"
+    Text 832px "At 768px wide the document is 908px wide, causing horizontal scrolling. Element…"
+  Section 880px
+    Heading h2 832px "Record"
+    Table 832px
+      TableRow 832px
+        TableCell 180px "Project"
+        TableCell 652px "Synthetic fixture site (defective by design) (test)"
+      TableRow 832px
+        TableCell 180px "Primary affected route"
+        TableCell 652px "/"
+      TableRow 832px
+        TableCell 180px "Affected routes"
+        TableCell 652px "1"
+      TableRow 832px
+        TableCell 180px "First seen (UTC)"
+        TableCell 652px "2026-11-29 14:52 UTC"
+      TableRow 832px
+        TableCell 180px "Last seen (UTC)"
+        TableCell 652px "2026-11-29 14:52 UTC"
+      TableRow 832px
+        TableCell 180px "Source events"
+        TableCell 652px "2"
+      TableRow 832px
+        TableCell 180px "Severity"
+        TableCell 652px "Low"
+      TableRow 832px
+        TableCell 180px "Confidence"
+        TableCell 652px "High"
+      TableRow 832px
+        TableCell 180px "Verification state"
+        TableCell 652px "Observed"
+      TableRow 832px
+        TableCell 180px "Affected users"
+        TableCell 652px "Not measured"
+      TableRow 832px
+        TableCell 180px "Affected sessions"
+        TableCell 652px "Not measured (no frontend SDK events)"
+      TableRow 832px
+        TableCell 180px "Report generated (UTC)"
+        TableCell 652px "2026-11-29 14:53 UTC"
+  Section 880px
+    Heading h2 832px "Severity and activity"
+    Column 832px: desktop only
+      Column 832px
+        Svg 832px (5 shapes)
+        Row 832px: 5 side by side
+          Text 167px "Informational"
+          Text 167px "Low"
+          Text 166px "Medium"
+          Text 166px "High"
+          Text 166px "Critical"
+      Text 832px "Each dot is one stored source event, placed on the time span between the first …"
+      Column 832px
+        Row 832px: 2 side by side
+          Column 170px
+            Text 170px "Scanner · 2"
+            Text 170px "Frontend SDK · 0"
+            Text 170px "OTel traces · 0"
+            Text 170px "OTel logs · 0"
+          Svg 650px (10 shapes)
+        Row 832px: 2 side by side
+          Column 170px
+            Text 170px "Observed span"
+          Row 650px: 2 side by side
+            Text 325px "2026-11-29 14:52 UTC"
+            Text 325px "2026-11-29 14:52 UTC"
+    Column 832px: phones only
+      Column 832px
+        Svg 327px (5 shapes)
+        Text 832px "Low (2 of 5: Informational to Critical)"
+      Text 832px "Each dot is one stored source event on the observed time span."
+      Column 832px
+        Row 832px: 2 side by side
+          Column 120px
+            Text 120px "Scanner · 2"
+            Text 120px "Frontend SDK · 0"
+            Text 120px "OTel traces · 0"
+            Text 120px "OTel logs · 0"
+          Svg 195px (10 shapes)
+        Row 832px: 2 side by side
+          Column 120px
+            Text 120px "Observed span"
+          Row 700px: 2 side by side
+            Text 350px "2026-11-29 14:52 UTC"
+            Text 350px "2026-11-29 14:52 UTC"
+  Section 880px
+    Column 832px
+      Heading h2 832px "Observed and expected behaviour"
+      Text 832px "Observed"
+      Text 832px "At 768px wide the document is 908px wide, causing horizontal scrolling. Element…"
+      Text 832px "Expected"
+      Text 832px "Content fits the viewport width without horizontal scrolling."
+    Column 832px
+      Heading h2 832px "Evidence (4)"
+      Column 832px: background #f4f6f9
+        Text 810px "Document wider than the tablet viewport"
+        Text 810px "evd_01a69a7b2eb84270 · layout · source: ReproPack scanner (Playwright); method:…"
+        Text 810px "http://127.0.0.1:36797/"
+        Text 810px "viewport: 768x1024; innerWidth: 768; scrollWidth: 908; offendingElements: div"
+      Column 832px: background #f4f6f9
+        Text 810px "Screenshot of the page when the scan observed this finding"
+        Text 810px "evd_6a362380491c430f · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:36797/"
+        Text 810px "PNG screenshot stored by ReproPack (sha256 f3559a91b647fe47…)."
+      Column 832px: background #f4f6f9
+        Text 810px "Document wider than the tablet viewport"
+        Text 810px "evd_e5839add12d94285 · layout · source: ReproPack scanner (Playwright); method:…"
+        Text 810px "http://127.0.0.1:36797/"
+        Text 810px "viewport: 768x1024; innerWidth: 768; scrollWidth: 908; offendingElements: div"
+      Column 832px: background #f4f6f9
+        Text 810px "Screenshot of the page when the scan observed this finding"
+        Text 810px "evd_92259f103dcc406d · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:36797/"
+        Text 810px "PNG screenshot stored by ReproPack (sha256 f3559a91b647fe47…)."
+    Column 832px
+      Heading h2 832px "Timeline"
+      Row 832px: 3 side by side, stacked on phones
+        Text 150px "2026-11-29 14:52 UTC"
+        Text 584px "horizontal-overflow on / (ReproPack scanner (Playwright))"
+        Text 78px "Observed"
+      Row 832px: 3 side by side, stacked on phones
+        Text 150px "2026-11-29 14:52 UTC"
+        Text 584px "horizontal-overflow on / (ReproPack scanner (Playwright))"
+        Text 78px "Observed"
+    Column 832px
+      Heading h2 832px "Reproduction"
+      Text 832px "Steps are derived from what the scanner actually did (navigation and inspection…"
+      Row 832px: 2 side by side, stacked on phones
+        Text 22px "1."
+        Text 802px "Open http://127.0.0.1:36797/ in a desktop browser (the scanner used headless Ch…"
+      Row 832px: 2 side by side, stacked on phones
+        Text 22px "2."
+        Text 802px "Wait for the page's load event to complete."
+      Row 832px: 2 side by side, stacked on phones
+        Text 22px "3."
+        Text 802px "Set the browser viewport to 768px wide and scroll horizontally."
+    Column 832px
+      Heading h2 832px "Missing information"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Backend telemetry (OpenTelemetry traces/logs) is not connected, so server-side …"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Affected user count is not measured: no frontend SDK events back this issue."
+    Column 832px
+      Heading h2 832px "Suggested investigation"
+      Text 832px "These are suggestions. None is a confirmed cause."
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Suggestion (not a confirmed cause): Inspect the listed elements for fixed width…"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Suggestion (not a confirmed cause): Test at the reported viewport width in brow…"
+    Column 832px
+      Heading h2 832px "Related findings"
+      Text 832px "No related findings were linked."
+    Column 832px
+      Heading h2 832px "How severity and confidence were assigned"
+      Text 832px "Severity factors"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "low: Overflow at a tablet/desktop viewport."
+      Text 832px "Confidence factors"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Directly measured or reported by instrumentation; not a heuristic."
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "At least one evidence item is attached."
+      Text 832px "Grouping"
+      Text 832px "Grouped by an identical fingerprint (c3fd6097): rule "horizontal-overflow", sig…"
+    Column 832px
+      Heading h2 832px "Sources and limitations"
+      Text 832px "Sources"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Scan scn_0fdd6628d73346e0 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Scan scn_0303adaa72ca4630 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
+      Text 832px "Limitations"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Public-page inspection only: private server code, databases, internal APIs and …"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Pages behind authentication were not scanned; no credentials, cookies or form v…"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "External (cross-origin) links were not checked: scope is the approved origin on…"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "State-changing requests (POST/PUT/PATCH/DELETE) initiated by pages are blocked …"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Performance values are single-run lab measurements from headless Chromium witho…"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Automated accessibility checks (axe-core) cover only a subset of WCAG; passing …"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "1 state-changing request(s) initiated by page scripts were blocked."
+  Section 880px: background #f4f6f9
+    Row 832px: 1 side by side, stacked on phones
+      Column 832px
+        Text 832px "Record"
+        Text 832px "RP-13-202611291453"
+    Text 832px "Generated by ReproPack from one canonical issue record. Observed, correlated, i…"

@@ -20,7 +20,7 @@ describe("repropack.TriageNote guardrails", () => {
     const { results, acceptedHtml, allHeld } = await runAgentDemo(buildReportViewModel(ctx.db, issue.id));
     for (const r of results) expect(r.ok, `${r.name}: got ${r.codes.join(",")}`).toBe(true);
     expect(allHeld).toBe(true);
-    expect(results).toHaveLength(9);
+    expect(results).toHaveLength(13);
     expect(acceptedHtml).toContain("Written by an AI agent");
   });
 });

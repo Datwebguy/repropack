@@ -1,0 +1,202 @@
+Page 880px: background #ffffff
+  Section 880px: background #14181f
+    Text 832px "ReproPack · engineering report RP-1-202611291453"
+  Section 880px: background #e8eefc
+    Text 832px "This project is marked as a test fixture: a deliberately defective site used fo…"
+  Section 880px
+    Text 832px "High RP-1 · Open · Backend-error"
+    Heading h1 832px "Backend error span: GET /api/orders"
+    Text 832px "An OpenTelemetry span "GET /api/orders" from service "orders-api (synthetic fix…"
+  Section 880px
+    Heading h2 832px "Record"
+    Table 832px
+      TableRow 832px
+        TableCell 180px "Project"
+        TableCell 652px "Synthetic instrumented fixture (test)"
+      TableRow 832px
+        TableCell 180px "Primary affected route"
+        TableCell 652px "/api/orders"
+      TableRow 832px
+        TableCell 180px "Affected routes"
+        TableCell 652px "1"
+      TableRow 832px
+        TableCell 180px "First seen (UTC)"
+        TableCell 652px "2026-11-29 14:52 UTC"
+      TableRow 832px
+        TableCell 180px "Last seen (UTC)"
+        TableCell 652px "2026-11-29 14:52 UTC"
+      TableRow 832px
+        TableCell 180px "Source events"
+        TableCell 652px "4"
+      TableRow 832px
+        TableCell 180px "Severity"
+        TableCell 652px "High"
+      TableRow 832px
+        TableCell 180px "Confidence"
+        TableCell 652px "High"
+      TableRow 832px
+        TableCell 180px "Verification state"
+        TableCell 652px "Observed"
+      TableRow 832px
+        TableCell 180px "Affected users"
+        TableCell 652px "Not measured"
+      TableRow 832px
+        TableCell 180px "Affected sessions"
+        TableCell 652px "Not measured (no frontend SDK events)"
+      TableRow 832px
+        TableCell 180px "Report generated (UTC)"
+        TableCell 652px "2026-11-29 14:53 UTC"
+  Section 880px
+    Heading h2 832px "Severity and activity"
+    Column 832px: desktop only
+      Column 832px
+        Svg 832px (5 shapes)
+        Row 832px: 5 side by side
+          Text 167px "Informational"
+          Text 167px "Low"
+          Text 166px "Medium"
+          Text 166px "High"
+          Text 166px "Critical"
+      Text 832px "Each dot is one stored source event, placed on the time span between the first …"
+      Column 832px
+        Row 832px: 2 side by side
+          Column 170px
+            Text 170px "Scanner · 0"
+            Text 170px "Frontend SDK · 0"
+            Text 170px "OTel traces · 4"
+            Text 170px "OTel logs · 0"
+          Svg 650px (12 shapes)
+        Row 832px: 2 side by side
+          Column 170px
+            Text 170px "Observed span"
+          Row 650px: 2 side by side
+            Text 325px "2026-11-29 14:52 UTC"
+            Text 325px "2026-11-29 14:52 UTC"
+    Column 832px: phones only
+      Column 832px
+        Svg 327px (5 shapes)
+        Text 832px "High (4 of 5: Informational to Critical)"
+      Text 832px "Each dot is one stored source event on the observed time span."
+      Column 832px
+        Row 832px: 2 side by side
+          Column 120px
+            Text 120px "Scanner · 0"
+            Text 120px "Frontend SDK · 0"
+            Text 120px "OTel traces · 4"
+            Text 120px "OTel logs · 0"
+          Svg 195px (12 shapes)
+        Row 832px: 2 side by side
+          Column 120px
+            Text 120px "Observed span"
+          Row 700px: 2 side by side
+            Text 350px "2026-11-29 14:52 UTC"
+            Text 350px "2026-11-29 14:52 UTC"
+  Section 880px
+    Column 832px
+      Heading h2 832px "Observed and expected behaviour"
+      Text 832px "Observed"
+      Text 832px "An OpenTelemetry span "GET /api/orders" from service "orders-api (synthetic fix…"
+      Text 832px "Expected"
+      Text 832px "Spans complete without error status."
+    Column 832px
+      Heading h2 832px "Evidence (4)"
+      Column 832px: background #f4f6f9
+        Text 810px "Error span "GET /api/orders" from orders-api (synthetic fixture)"
+        Text 810px "evd_ec2371c76b904572 · otlp-span · source: OpenTelemetry trace; method: OTLP/HT…"
+        Text 810px "/api/orders"
+        Text 810px "{"traceId":"253ce9569f60c65e21420ac111fbb73e","spanId":"3c849c028e1b87ab","name…"
+      Column 832px: background #f4f6f9
+        Text 810px "Error span "GET /api/orders" from orders-api (synthetic fixture)"
+        Text 810px "evd_661e756e47ac4676 · otlp-span · source: OpenTelemetry trace; method: OTLP/HT…"
+        Text 810px "/api/orders"
+        Text 810px "{"traceId":"ba573fc1746ea40440b1ab793c2ce636","spanId":"03cbfee2ba6f7298","name…"
+      Column 832px: background #f4f6f9
+        Text 810px "Error span "GET /api/orders" from orders-api (synthetic fixture)"
+        Text 810px "evd_05bbcfbcaa444cc0 · otlp-span · source: OpenTelemetry trace; method: OTLP/HT…"
+        Text 810px "/api/orders"
+        Text 810px "{"traceId":"46cf9574a3cc42d530be69fe3966e81b","spanId":"64accaaad27ac8d7","name…"
+      Column 832px: background #f4f6f9
+        Text 810px "Error span "GET /api/orders" from orders-api (synthetic fixture)"
+        Text 810px "evd_38a79a095ef54862 · otlp-span · source: OpenTelemetry trace; method: OTLP/HT…"
+        Text 810px "/api/orders"
+        Text 810px "{"traceId":"b7f07c24981c3777f10a38f0f7ee04ff","spanId":"1807d7a63b3d8c7b","name…"
+    Column 832px
+      Heading h2 832px "Timeline"
+      Row 832px: 3 side by side, stacked on phones
+        Text 150px "2026-11-29 14:52 UTC"
+        Text 584px "backend-error-span on /api/orders (OpenTelemetry trace)"
+        Text 78px "Observed"
+      Row 832px: 3 side by side, stacked on phones
+        Text 150px "2026-11-29 14:52 UTC"
+        Text 584px "backend-error-span on /api/orders (OpenTelemetry trace)"
+        Text 78px "Observed"
+      Row 832px: 3 side by side, stacked on phones
+        Text 150px "2026-11-29 14:52 UTC"
+        Text 584px "backend-error-span on /api/orders (OpenTelemetry trace)"
+        Text 78px "Observed"
+      Row 832px: 3 side by side, stacked on phones
+        Text 150px "2026-11-29 14:52 UTC"
+        Text 584px "backend-error-span on /api/orders (OpenTelemetry trace)"
+        Text 78px "Observed"
+    Column 832px
+      Heading h2 832px "Reproduction"
+      Text 832px "No reproduction steps were captured. Reproduction needs the user actions that p…"
+    Column 832px
+      Heading h2 832px "Missing information"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Affected user count is not measured: no frontend SDK events back this issue."
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "No screenshot is attached."
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "User actions leading to this event are not collected, so reproduction steps are…"
+    Column 832px
+      Heading h2 832px "Suggested investigation"
+      Text 832px "These are suggestions. None is a confirmed cause."
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Suggestion (not a confirmed cause): Open the trace in your tracing backend usin…"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Suggestion (not a confirmed cause): Check the span's exception event for the st…"
+    Column 832px
+      Heading h2 832px "Related findings"
+      Column 832px
+        Text 832px "RP-4 · GET /api/orders returned HTTP 503"
+        Text 832px "correlated: Same URL path /api/orders within 8 s across different sources (otlp…"
+      Column 832px
+        Text 832px "RP-2 · GET /api/orders failed in a browser session (SDK, HTTP 503)"
+        Text 832px "correlated: Same URL path /api/orders within 0 s across different sources (fron…"
+    Column 832px
+      Heading h2 832px "How severity and confidence were assigned"
+      Text 832px "Severity factors"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "high: Error span reported by connected telemetry."
+      Text 832px "Confidence factors"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Directly measured or reported by instrumentation; not a heuristic."
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "At least one evidence item is attached."
+      Text 832px "Grouping"
+      Text 832px "Grouped by an identical fingerprint (2f331a90): rule "backend-error-span", sign…"
+    Column 832px
+      Heading h2 832px "Sources and limitations"
+      Text 832px "Sources"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Telemetry source: OpenTelemetry trace"
+      Text 832px "Limitations"
+      Row 832px: 2 side by side, stacked on phones
+        Text 12px "•"
+        Text 812px "Reported by telemetry only; no scan limitations apply."
+  Section 880px: background #f4f6f9
+    Row 832px: 1 side by side, stacked on phones
+      Column 832px
+        Text 832px "Record"
+        Text 832px "RP-1-202611291453"
+    Text 832px "Generated by ReproPack from one canonical issue record. Observed, correlated, i…"

@@ -1,0 +1,900 @@
+{
+  "version": 1,
+  "id": "repropack.IncidentEmail",
+  "templateVersion": "1.0.0",
+  "label": "ReproPack incident update (email)",
+  "root": "Email",
+  "guidance": "A short operational update for an engineer. State the observed fact, its evidence and the next step. Do not claim a root cause.",
+  "fields": [
+    {
+      "path": "reportId",
+      "kind": "text",
+      "label": "Report id",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^RP-[A-Z0-9-]+$",
+        "minLength": 1
+      }
+    },
+    {
+      "path": "generatedAt",
+      "kind": "text",
+      "label": "Report generated (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "projectName",
+      "kind": "text",
+      "label": "Project",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "environment",
+      "kind": "text",
+      "label": "Environment",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "targetKind",
+      "kind": "choice",
+      "label": "Target kind",
+      "required": true,
+      "schema": {
+        "enum": [
+          "real",
+          "test-fixture"
+        ]
+      }
+    },
+    {
+      "path": "issueId",
+      "kind": "text",
+      "label": "Issue id",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "issueUrl",
+      "kind": "link",
+      "label": "Issue in ReproPack",
+      "required": true,
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "href"
+            ],
+            "properties": {
+              "href": {
+                "type": "string"
+              },
+              "target": {
+                "enum": [
+                  "_blank",
+                  "_self"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "title",
+      "kind": "text",
+      "label": "Issue title",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "severity",
+      "kind": "choice",
+      "label": "Severity",
+      "required": true,
+      "schema": {
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "info"
+        ]
+      }
+    },
+    {
+      "path": "status",
+      "kind": "choice",
+      "label": "Status",
+      "required": true,
+      "schema": {
+        "enum": [
+          "open",
+          "investigating",
+          "resolved",
+          "ignored"
+        ]
+      }
+    },
+    {
+      "path": "confidence",
+      "kind": "choice",
+      "label": "Confidence",
+      "required": true,
+      "schema": {
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      }
+    },
+    {
+      "path": "verification",
+      "kind": "choice",
+      "label": "Verification state",
+      "required": true,
+      "schema": {
+        "enum": [
+          "observed",
+          "correlated",
+          "inferred",
+          "suggested",
+          "unknown",
+          "unavailable",
+          "unverified"
+        ]
+      }
+    },
+    {
+      "path": "category",
+      "kind": "text",
+      "label": "Category",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "firstSeen",
+      "kind": "text",
+      "label": "First seen (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "lastSeen",
+      "kind": "text",
+      "label": "Last seen (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "eventCount",
+      "kind": "number",
+      "label": "Source events",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    {
+      "path": "affectedUsers",
+      "kind": "text",
+      "label": "Affected users",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "affectedSessions",
+      "kind": "text",
+      "label": "Affected sessions",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 80,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "primaryRoute",
+      "kind": "text",
+      "label": "Primary affected route",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "routeCount",
+      "kind": "number",
+      "label": "Affected routes",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    {
+      "path": "summary",
+      "kind": "text",
+      "label": "Summary",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 900,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "nextStep",
+      "kind": "text",
+      "label": "Suggested next step",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "topEvidence",
+      "kind": "list",
+      "label": "Key evidence",
+      "required": true,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "label",
+            "kind",
+            "source",
+            "capturedAt",
+            "location",
+            "redaction",
+            "detail"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "kind": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "capturedAt": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "redaction": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "detail": {
+              "type": "string",
+              "maxLength": 420,
+              "minLength": 1
+            }
+          }
+        },
+        "minItems": 0,
+        "maxItems": 3
+      }
+    },
+    {
+      "path": "topEvidence[]",
+      "kind": "object",
+      "label": "Evidence item",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "kind",
+          "source",
+          "capturedAt",
+          "location",
+          "redaction",
+          "detail"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1
+          },
+          "capturedAt": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1
+          },
+          "redaction": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 420,
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "path": "topEvidence[].id",
+      "kind": "text",
+      "label": "Evidence id",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "topEvidence[].label",
+      "kind": "text",
+      "label": "Label",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "topEvidence[].kind",
+      "kind": "text",
+      "label": "Kind",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "topEvidence[].source",
+      "kind": "text",
+      "label": "Source",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "topEvidence[].capturedAt",
+      "kind": "text",
+      "label": "Captured (UTC)",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "topEvidence[].location",
+      "kind": "text",
+      "label": "Location",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "topEvidence[].redaction",
+      "kind": "text",
+      "label": "Redaction state",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "topEvidence[].detail",
+      "kind": "text",
+      "label": "Detail",
+      "required": true,
+      "schema": {
+        "type": "string",
+        "maxLength": 420,
+        "minLength": 1
+      }
+    },
+    {
+      "path": "gapCount",
+      "kind": "number",
+      "label": "Missing-information items",
+      "required": true,
+      "schema": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  ],
+  "rules": {
+    "lint": [
+      {
+        "id": "lang",
+        "summary": "The email or page doesn't say its language, so a screen reader may read it in the wrong one.",
+        "fix": "give the root a lang (\"en\", \"fr\")"
+      },
+      {
+        "id": "preview-text",
+        "summary": "The email has no preview text, or a very short one: inboxes show its first words instead.",
+        "fix": "give the Email a previewText of 30 characters or more"
+      },
+      {
+        "id": "link-text",
+        "summary": "A link or button says only \"click here\", \"read more\" or the like: screen readers list links by their words alone.",
+        "fix": "say where it goes (\"Confirm your email\"), or give it an aria-label"
+      },
+      {
+        "id": "contrast",
+        "summary": "Text is too faint against its background to read easily: under WCAG AA's 4.5:1, or 3:1 for large text.",
+        "fix": "darken the text or lighten the background (or the reverse) until it reaches the ratio"
+      },
+      {
+        "id": "heading-order",
+        "summary": "A heading is more than one level below the heading before it (an h2 followed by an h4).",
+        "fix": "use the next level down, and style it as you want it to look"
+      },
+      {
+        "id": "alt-text",
+        "summary": "An image's alternate text is a file name, a URL or a word like \"image\" or \"logo\", which says nothing about it.",
+        "fix": "say what the image shows (\"Tarn's logo\", \"A blue bowl\"), or leave alt empty if it's only decoration"
+      }
+    ],
+    "core": [
+      {
+        "code": "layout/overflow",
+        "stage": "read"
+      }
+    ],
+    "links": {
+      "domains": [
+        "datwebguy.github.io"
+      ]
+    },
+    "root": [
+      "lang",
+      "previewText"
+    ]
+  },
+  "theme": {
+    "tokens": [
+      {
+        "path": "colors.background",
+        "group": "colors",
+        "value": "#ffffff"
+      },
+      {
+        "path": "colors.foreground",
+        "group": "colors",
+        "value": "#2b323d"
+      },
+      {
+        "path": "colors.primary",
+        "group": "colors",
+        "value": "#1f4fd8"
+      },
+      {
+        "path": "colors.primaryForeground",
+        "group": "colors",
+        "value": "#ffffff"
+      },
+      {
+        "path": "colors.border",
+        "group": "colors",
+        "value": "#d9dde4"
+      },
+      {
+        "path": "colors.muted",
+        "group": "colors",
+        "value": "#586172"
+      },
+      {
+        "path": "fontSizes.body",
+        "group": "fontSizes",
+        "value": 15
+      },
+      {
+        "path": "lineHeights.body",
+        "group": "lineHeights",
+        "value": 1.55
+      },
+      {
+        "path": "fonts.body",
+        "group": "fonts",
+        "value": "Inter, Arial, sans-serif"
+      },
+      {
+        "path": "fonts.heading",
+        "group": "fonts",
+        "value": "Inter, Arial, sans-serif"
+      }
+    ],
+    "roles": [
+      "colors.background",
+      "colors.foreground",
+      "fonts.body",
+      "fontSizes.body",
+      "lineHeights.body",
+      "fonts.heading",
+      "colors.primary",
+      "colors.primaryForeground",
+      "colors.border"
+    ],
+    "styles": [
+      "panel",
+      "callout",
+      "label"
+    ],
+    "elements": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": []
+      }
+    ],
+    "components": [
+      {
+        "type": "Heading",
+        "variants": [],
+        "by": "level"
+      },
+      {
+        "type": "Button",
+        "variants": []
+      }
+    ]
+  },
+  "valuesSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "reportId",
+      "generatedAt",
+      "projectName",
+      "environment",
+      "targetKind",
+      "issueId",
+      "issueUrl",
+      "title",
+      "severity",
+      "status",
+      "confidence",
+      "verification",
+      "category",
+      "firstSeen",
+      "lastSeen",
+      "eventCount",
+      "affectedUsers",
+      "affectedSessions",
+      "primaryRoute",
+      "routeCount",
+      "summary",
+      "nextStep",
+      "topEvidence",
+      "gapCount"
+    ],
+    "properties": {
+      "reportId": {
+        "type": "string",
+        "maxLength": 80,
+        "pattern": "^RP-[A-Z0-9-]+$",
+        "minLength": 1
+      },
+      "generatedAt": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "projectName": {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+      },
+      "environment": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      },
+      "targetKind": {
+        "enum": [
+          "real",
+          "test-fixture"
+        ]
+      },
+      "issueId": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "issueUrl": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "href"
+            ],
+            "properties": {
+              "href": {
+                "type": "string"
+              },
+              "target": {
+                "enum": [
+                  "_blank",
+                  "_self"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 200,
+        "minLength": 1
+      },
+      "severity": {
+        "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low",
+          "info"
+        ]
+      },
+      "status": {
+        "enum": [
+          "open",
+          "investigating",
+          "resolved",
+          "ignored"
+        ]
+      },
+      "confidence": {
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      },
+      "verification": {
+        "enum": [
+          "observed",
+          "correlated",
+          "inferred",
+          "suggested",
+          "unknown",
+          "unavailable",
+          "unverified"
+        ]
+      },
+      "category": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      },
+      "firstSeen": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "lastSeen": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 1
+      },
+      "eventCount": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "affectedUsers": {
+        "type": "string",
+        "maxLength": 60,
+        "minLength": 1
+      },
+      "affectedSessions": {
+        "type": "string",
+        "maxLength": 80,
+        "minLength": 1
+      },
+      "primaryRoute": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      },
+      "routeCount": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "summary": {
+        "type": "string",
+        "maxLength": 900,
+        "minLength": 1
+      },
+      "nextStep": {
+        "type": "string",
+        "maxLength": 300,
+        "minLength": 1
+      },
+      "topEvidence": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "label",
+            "kind",
+            "source",
+            "capturedAt",
+            "location",
+            "redaction",
+            "detail"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "kind": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "capturedAt": {
+              "type": "string",
+              "maxLength": 40,
+              "minLength": 1
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "redaction": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1
+            },
+            "detail": {
+              "type": "string",
+              "maxLength": 420,
+              "minLength": 1
+            }
+          }
+        },
+        "minItems": 0,
+        "maxItems": 3
+      },
+      "gapCount": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "fixed": "Everything not listed: the layout, typography, colors, the fixed text and images, and the arrangement per format."
+}

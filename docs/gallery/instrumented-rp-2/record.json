@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-2-202611291419",
-  "generatedAt": "2026-11-29 14:19 UTC",
-  "generatedAtIso": "2026-11-29T14:19:08.290Z",
+  "reportId": "RP-2-202611291453",
+  "generatedAt": "2026-11-29 14:53 UTC",
+  "generatedAtIso": "2026-11-29T14:53:16.077Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/instrumented-rp-2/page.html",
   "project": {
-    "id": "prj_6f1a3217f72e4e22",
+    "id": "prj_c5cc5b2ef3024eb1",
     "name": "Synthetic instrumented fixture",
-    "baseUrl": "http://127.0.0.1:4642",
+    "baseUrl": "http://127.0.0.1:4805",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_c6a18d3aef694696",
+    "id": "iss_925605d23804430b",
     "shortId": "RP-2",
     "title": "GET /api/orders failed in a browser session (SDK, HTTP 503)",
     "category": "network-failure",
@@ -21,12 +21,12 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:18 UTC",
-    "lastSeenAt": "2026-11-29 14:18 UTC",
-    "eventCount": 4,
+    "firstSeenAt": "2026-11-29 14:52 UTC",
+    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "eventCount": 3,
     "affectedUsers": "Not measured",
-    "affectedSessions": "4 anonymous SDK session(s)",
-    "groupingReason": "Grouped by an identical fingerprint (24d5d7f4): rule \"sdk-failed-request\", signature derived from the normalised network-failure details. 4 event(s) across 1 route(s) from frontend-sdk. Similar-looking text alone never groups events."
+    "affectedSessions": "3 anonymous SDK session(s)",
+    "groupingReason": "Grouped by an identical fingerprint (24d5d7f4): rule \"sdk-failed-request\", signature derived from the normalised network-failure details. 3 event(s) across 1 route(s) from frontend-sdk. Similar-looking text alone never groups events."
   },
   "summary": "The frontend SDK recorded a failed request: GET /api/orders returned HTTP 503.",
   "observed": "The frontend SDK recorded a failed request: GET /api/orders returned HTTP 503.",
@@ -43,86 +43,66 @@
   ],
   "evidence": [
     {
-      "id": "evd_4b39ac07d392489d",
+      "id": "evd_21c2a0d5c07f4f7c",
       "label": "Failed request reported by the frontend SDK",
       "kind": "sdk-event",
-      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
-      "capturedAt": "2026-11-29 14:18 UTC",
+      "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
+      "capturedAt": "2026-11-29 14:52 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"din0o4s69zomx1xcv9o\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"x2vxik0jionmx1ykpvb\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     },
     {
-      "id": "evd_1f8724a121a544af",
+      "id": "evd_20fb8577b5474c84",
       "label": "Failed request reported by the frontend SDK",
       "kind": "sdk-event",
-      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
-      "capturedAt": "2026-11-29 14:18 UTC",
+      "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
+      "capturedAt": "2026-11-29 14:52 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"vhk8epqbv5gmx1xcx9p\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"cj519syjwytmx1ykrux\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     },
     {
-      "id": "evd_073b8d1c4811435d",
+      "id": "evd_8b4d32b6f369422e",
       "label": "Failed request reported by the frontend SDK",
       "kind": "sdk-event",
-      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
-      "capturedAt": "2026-11-29 14:18 UTC",
+      "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
+      "capturedAt": "2026-11-29 14:52 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"ce9y9961yrvmx1xcz8z\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
-    },
-    {
-      "id": "evd_e78a922aa82b43a4",
-      "label": "Failed request reported by the frontend SDK",
-      "kind": "sdk-event",
-      "source": "Frontend SDK (user browser); method: repropack-js SDK (repropack-js/0.1.0) in the user's browser",
-      "capturedAt": "2026-11-29 14:18 UTC",
-      "location": "/",
-      "redaction": "query-scrubbed",
-      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"guhlv9oq3xvmx1xd1c1\",\"userAgent\":\"ReproPackScanner/0.1 (+authorised diagnostic scan; non-destructive; GET/HEAD only)\"}"
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"7azthk5ncpmx1yktup\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "sdk-failed-request on /",
-      "source": "Frontend SDK (user browser)",
+      "source": "Frontend SDK (browser session)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "sdk-failed-request on /",
-      "source": "Frontend SDK (user browser)",
+      "source": "Frontend SDK (browser session)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:18 UTC",
+      "at": "2026-11-29 14:52 UTC",
       "label": "sdk-failed-request on /",
-      "source": "Frontend SDK (user browser)",
-      "basis": "observed"
-    },
-    {
-      "at": "2026-11-29 14:18 UTC",
-      "label": "sdk-failed-request on /",
-      "source": "Frontend SDK (user browser)",
+      "source": "Frontend SDK (browser session)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:18 UTC",
-    "to": "2026-11-29 14:18 UTC",
+    "from": "2026-11-29 14:52 UTC",
+    "to": "2026-11-29 14:52 UTC",
     "marks": [
       {
         "position": 0,
         "source": "frontend-sdk"
       },
       {
-        "position": 0.3270408163265306,
-        "source": "frontend-sdk"
-      },
-      {
-        "position": 0.6552295918367347,
+        "position": 0.49728155339805824,
         "source": "frontend-sdk"
       },
       {
@@ -133,7 +113,7 @@
     "bySource": [
       {
         "source": "frontend-sdk",
-        "count": 4
+        "count": 3
       }
     ]
   },
@@ -165,7 +145,7 @@
     }
   ],
   "sources": [
-    "Telemetry source: Frontend SDK (user browser)"
+    "Telemetry source: Frontend SDK (browser session)"
   ],
   "limitations": [
     "Reported by telemetry only; no scan limitations apply."
