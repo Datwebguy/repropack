@@ -1,12 +1,12 @@
 Page 880px: background #ffffff
   Section 880px: background #14181f
-    Text 832px "ReproPack · engineering report RP-6-202611291452"
+    Text 832px "ReproPack · engineering report RP-6-202611291544"
   Section 880px: background #e8eefc
     Text 832px "This project is marked as a test fixture: a deliberately defective site used fo…"
   Section 880px
-    Text 832px "High RP-6 · Open · Network-failure"
-    Heading h1 832px "GET /api/fail returned HTTP 503"
-    Text 832px "A fetch request GET http://127.0.0.1:36797/api/fail returned HTTP 503."
+    Text 832px "Medium RP-6 · Open · Broken-asset"
+    Heading h1 832px "Failed stylesheet request: /css/missing.css (HTTP 404)"
+    Text 832px "A stylesheet request to http://127.0.0.1:42361/css/missing.css returned HTTP 40…"
   Section 880px
     Heading h2 832px "Record"
     Table 832px
@@ -21,16 +21,16 @@ Page 880px: background #ffffff
         TableCell 652px "1"
       TableRow 832px
         TableCell 180px "First seen (UTC)"
-        TableCell 652px "2026-11-29 14:52 UTC"
+        TableCell 652px "2026-11-29 15:44 UTC"
       TableRow 832px
         TableCell 180px "Last seen (UTC)"
-        TableCell 652px "2026-11-29 14:52 UTC"
+        TableCell 652px "2026-11-29 15:44 UTC"
       TableRow 832px
         TableCell 180px "Source events"
         TableCell 652px "2"
       TableRow 832px
         TableCell 180px "Severity"
-        TableCell 652px "High"
+        TableCell 652px "Medium"
       TableRow 832px
         TableCell 180px "Confidence"
         TableCell 652px "High"
@@ -45,7 +45,7 @@ Page 880px: background #ffffff
         TableCell 652px "Not measured (no frontend SDK events)"
       TableRow 832px
         TableCell 180px "Report generated (UTC)"
-        TableCell 652px "2026-11-29 14:52 UTC"
+        TableCell 652px "2026-11-29 15:44 UTC"
   Section 880px
     Heading h2 832px "Severity and activity"
     Column 832px: desktop only
@@ -70,12 +70,12 @@ Page 880px: background #ffffff
           Column 170px
             Text 170px "Observed span"
           Row 650px: 2 side by side
-            Text 325px "2026-11-29 14:52 UTC"
-            Text 325px "2026-11-29 14:52 UTC"
+            Text 325px "2026-11-29 15:44 UTC"
+            Text 325px "2026-11-29 15:44 UTC"
     Column 832px: phones only
       Column 832px
         Svg 327px (5 shapes)
-        Text 832px "High (4 of 5: Informational to Critical)"
+        Text 832px "Medium (3 of 5: Informational to Critical)"
       Text 832px "Each dot is one stored source event on the observed time span."
       Column 832px
         Row 832px: 2 side by side
@@ -89,53 +89,53 @@ Page 880px: background #ffffff
           Column 120px
             Text 120px "Observed span"
           Row 700px: 2 side by side
-            Text 350px "2026-11-29 14:52 UTC"
-            Text 350px "2026-11-29 14:52 UTC"
+            Text 350px "2026-11-29 15:44 UTC"
+            Text 350px "2026-11-29 15:44 UTC"
   Section 880px
     Column 832px
       Heading h2 832px "Observed and expected behaviour"
       Text 832px "Observed"
-      Text 832px "A fetch request GET http://127.0.0.1:36797/api/fail returned HTTP 503."
+      Text 832px "A stylesheet request to http://127.0.0.1:42361/css/missing.css returned HTTP 40…"
       Text 832px "Expected"
-      Text 832px "Application requests succeed."
+      Text 832px "Referenced assets load successfully."
     Column 832px
       Heading h2 832px "Evidence (4)"
       Column 832px: background #f4f6f9
-        Text 810px "HTTP 503 for fetch request"
-        Text 810px "evd_70159c5f53cb4cb4 · http-response · source: ReproPack scanner (Playwright); …"
-        Text 810px "http://127.0.0.1:36797/api/fail"
-        Text 810px "GET http://127.0.0.1:36797/api/fail HTTP 503 (fetch)"
+        Text 810px "HTTP 404 for stylesheet request"
+        Text 810px "evd_ca02063257b04ed1 · http-response · source: ReproPack scanner (Playwright); …"
+        Text 810px "http://127.0.0.1:42361/css/missing.css"
+        Text 810px "GET http://127.0.0.1:42361/css/missing.css HTTP 404 (stylesheet)"
       Column 832px: background #f4f6f9
         Text 810px "Screenshot of the page when the scan observed this finding"
-        Text 810px "evd_f69e4c5a075b4d14 · screenshot · source: ReproPack scanner (Playwright); met…"
-        Text 810px "http://127.0.0.1:36797/api/fail"
+        Text 810px "evd_2330d35844c048d1 · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:42361/css/missing.css"
         Text 810px "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
       Column 832px: background #f4f6f9
-        Text 810px "HTTP 503 for fetch request"
-        Text 810px "evd_16030493027043ca · http-response · source: ReproPack scanner (Playwright); …"
-        Text 810px "http://127.0.0.1:36797/api/fail"
-        Text 810px "GET http://127.0.0.1:36797/api/fail HTTP 503 (fetch)"
+        Text 810px "HTTP 404 for stylesheet request"
+        Text 810px "evd_76b2acd9d3dc47b4 · http-response · source: ReproPack scanner (Playwright); …"
+        Text 810px "http://127.0.0.1:42361/css/missing.css"
+        Text 810px "GET http://127.0.0.1:42361/css/missing.css HTTP 404 (stylesheet)"
       Column 832px: background #f4f6f9
         Text 810px "Screenshot of the page when the scan observed this finding"
-        Text 810px "evd_a1d41373e121426a · screenshot · source: ReproPack scanner (Playwright); met…"
-        Text 810px "http://127.0.0.1:36797/api/fail"
+        Text 810px "evd_8d9273f40eb8444c · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:42361/css/missing.css"
         Text 810px "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     Column 832px
       Heading h2 832px "Timeline"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 14:52 UTC"
-        Text 584px "http-error on / (ReproPack scanner (Playwright))"
+        Text 150px "2026-11-29 15:44 UTC"
+        Text 584px "asset-failed on / (ReproPack scanner (Playwright))"
         Text 78px "Observed"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 14:52 UTC"
-        Text 584px "http-error on / (ReproPack scanner (Playwright))"
+        Text 150px "2026-11-29 15:44 UTC"
+        Text 584px "asset-failed on / (ReproPack scanner (Playwright))"
         Text 78px "Observed"
     Column 832px
       Heading h2 832px "Reproduction"
       Text 832px "Steps are derived from what the scanner actually did (navigation and inspection…"
       Row 832px: 2 side by side, stacked on phones
         Text 22px "1."
-        Text 802px "Open http://127.0.0.1:36797/api/fail in a desktop browser (the scanner used hea…"
+        Text 802px "Open http://127.0.0.1:42361/css/missing.css in a desktop browser (the scanner u…"
       Row 832px: 2 side by side, stacked on phones
         Text 22px "2."
         Text 802px "Wait for the page's load event to complete."
@@ -155,10 +155,10 @@ Page 880px: background #ffffff
       Text 832px "These are suggestions. None is a confirmed cause."
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
-        Text 812px "Suggestion (not a confirmed cause): Check the API handler for this route and it…"
+        Text 812px "Suggestion (not a confirmed cause): Check that the asset path exists in the dep…"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
-        Text 812px "Suggestion (not a confirmed cause): Check whether the request depends on authen…"
+        Text 812px "Suggestion (not a confirmed cause): Check CDN or cache configuration for the as…"
     Column 832px
       Heading h2 832px "Related findings"
       Text 832px "No related findings were linked."
@@ -167,7 +167,7 @@ Page 880px: background #ffffff
       Text 832px "Severity factors"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
-        Text 812px "high: Server error (5xx) response to a page-initiated request."
+        Text 812px "medium: A failed stylesheet request. Scripts rank high (can break behaviour), s…"
       Text 832px "Confidence factors"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
@@ -176,16 +176,16 @@ Page 880px: background #ffffff
         Text 12px "•"
         Text 812px "At least one evidence item is attached."
       Text 832px "Grouping"
-      Text 832px "Grouped by an identical fingerprint (3c3828c4): rule "http-error", signature de…"
+      Text 832px "Grouped by an identical fingerprint (dad83dab): rule "asset-failed", signature …"
     Column 832px
       Heading h2 832px "Sources and limitations"
       Text 832px "Sources"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
-        Text 812px "Scan scn_0fdd6628d73346e0 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
+        Text 812px "Scan scn_1507e65dc93f4b7a (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
-        Text 812px "Scan scn_0303adaa72ca4630 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
+        Text 812px "Scan scn_a416ef8adb5447a5 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
       Text 832px "Limitations"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
@@ -212,5 +212,5 @@ Page 880px: background #ffffff
     Row 832px: 1 side by side, stacked on phones
       Column 832px
         Text 832px "Record"
-        Text 832px "RP-6-202611291452"
+        Text 832px "RP-6-202611291544"
     Text 832px "Generated by ReproPack from one canonical issue record. Observed, correlated, i…"

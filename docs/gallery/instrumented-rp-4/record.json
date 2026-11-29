@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-4-202611291453",
-  "generatedAt": "2026-11-29 14:53 UTC",
-  "generatedAtIso": "2026-11-29T14:53:17.733Z",
+  "reportId": "RP-4-202611291544",
+  "generatedAt": "2026-11-29 15:44 UTC",
+  "generatedAtIso": "2026-11-29T15:44:59.951Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/instrumented-rp-4/page.html",
   "project": {
-    "id": "prj_c5cc5b2ef3024eb1",
+    "id": "prj_fdbbb7077fb44601",
     "name": "Synthetic instrumented fixture",
-    "baseUrl": "http://127.0.0.1:4805",
+    "baseUrl": "http://127.0.0.1:4698",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_72b4e86e11514a19",
+    "id": "iss_fe80291f5e4f4194",
     "shortId": "RP-4",
     "title": "GET /api/orders returned HTTP 503",
     "category": "network-failure",
@@ -21,15 +21,15 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:52 UTC",
-    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "firstSeenAt": "2026-11-29 15:44 UTC",
+    "lastSeenAt": "2026-11-29 15:44 UTC",
     "eventCount": 1,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
     "groupingReason": "Grouped by an identical fingerprint (81432230): rule \"http-error\", signature derived from the normalised network-failure details. 1 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
   },
-  "summary": "A fetch request GET http://127.0.0.1:4805/api/orders returned HTTP 503.",
-  "observed": "A fetch request GET http://127.0.0.1:4805/api/orders returned HTTP 503.",
+  "summary": "A fetch request GET http://127.0.0.1:4698/api/orders returned HTTP 503.",
+  "observed": "A fetch request GET http://127.0.0.1:4698/api/orders returned HTTP 503.",
   "expected": "Application requests succeed.",
   "affectedRoutes": [
     "/"
@@ -43,37 +43,37 @@
   ],
   "evidence": [
     {
-      "id": "evd_7f3d747e6ce84500",
+      "id": "evd_bf92ae7e9d3544ee",
       "label": "HTTP 503 for fetch request",
       "kind": "http-response",
       "source": "ReproPack scanner (Playwright); method: playwright:page.on('response')",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:4805/api/orders",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:4698/api/orders",
       "redaction": "none-needed",
-      "detail": "GET http://127.0.0.1:4805/api/orders HTTP 503 (fetch)"
+      "detail": "GET http://127.0.0.1:4698/api/orders HTTP 503 (fetch)"
     },
     {
-      "id": "evd_db452723b24440d3",
+      "id": "evd_0712d70633eb4cfa",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:4805/api/orders",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:4698/api/orders",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 49291e4ce6cd7f85…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:52 UTC",
+      "at": "2026-11-29 15:44 UTC",
       "label": "http-error on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:52 UTC",
-    "to": "2026-11-29 14:52 UTC",
+    "from": "2026-11-29 15:44 UTC",
+    "to": "2026-11-29 15:44 UTC",
     "marks": [
       {
         "position": 0.5,
@@ -91,7 +91,7 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:4805/api/orders in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:4698/api/orders in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
       "Open the browser developer tools Network tab and look for the failing request listed in the evidence."
     ]
@@ -118,7 +118,7 @@
     }
   ],
   "sources": [
-    "Scan scn_7954d5e964b3414c (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC"
+    "Scan scn_86c453c84daf4b17 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",
@@ -126,6 +126,7 @@
     "External (cross-origin) links were not checked: scope is the approved origin only.",
     "State-changing requests (POST/PUT/PATCH/DELETE) initiated by pages are blocked and not recorded as failures.",
     "Performance values are single-run lab measurements from headless Chromium without throttling.",
-    "Automated accessibility checks (axe-core) cover only a subset of WCAG; passing them is not a conformance claim."
+    "Automated accessibility checks (axe-core) cover only a subset of WCAG; passing them is not a conformance claim.",
+    "1 state-changing request(s) initiated by page scripts were blocked."
   ]
 }

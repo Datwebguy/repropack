@@ -1,41 +1,42 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-2-202611291452",
-  "generatedAt": "2026-11-29 14:52 UTC",
-  "generatedAtIso": "2026-11-29T14:52:56.346Z",
+  "reportId": "RP-2-202611291544",
+  "generatedAt": "2026-11-29 15:44 UTC",
+  "generatedAtIso": "2026-11-29T15:44:50.639Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-2/page.html",
   "project": {
-    "id": "prj_f71549d27df248c6",
+    "id": "prj_e607c31a41b74e95",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:36797",
+    "baseUrl": "http://127.0.0.1:42361",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_4a7f883d7ede41b1",
+    "id": "iss_bcb9ca9c832548e3",
     "shortId": "RP-2",
-    "title": "Uncaught exception: TypeError: Cannot read properties of undefined (reading 'items')",
-    "category": "frontend-runtime",
-    "severity": "high",
-    "status": "resolved",
+    "title": "Console error: Synthetic console error: widget 4821 failed to initialise",
+    "category": "console-error",
+    "severity": "medium",
+    "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:52 UTC",
-    "lastSeenAt": "2026-11-29 14:52 UTC",
-    "eventCount": 1,
+    "firstSeenAt": "2026-11-29 15:44 UTC",
+    "lastSeenAt": "2026-11-29 15:44 UTC",
+    "eventCount": 4,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
-    "groupingReason": "Grouped by an identical fingerprint (3072c83d): rule \"uncaught-exception\", signature derived from the normalised frontend-runtime details. 1 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
+    "groupingReason": "Grouped by an identical fingerprint (fda475b6): rule \"console-error\", signature derived from the normalised console-error details. 4 event(s) across 2 route(s) from scanner. Similar-looking text alone never groups events."
   },
-  "summary": "An uncaught JavaScript exception was raised: TypeError: Cannot read properties of undefined (reading 'items')",
-  "observed": "An uncaught JavaScript exception was raised: TypeError: Cannot read properties of undefined (reading 'items')",
-  "expected": "Scripts run without uncaught exceptions.",
+  "summary": "The browser console logged an error: Synthetic console error: widget 4821 failed to initialise",
+  "observed": "The browser console logged an error: Synthetic console error: widget 4821 failed to initialise",
+  "expected": "Pages load without console errors.",
   "affectedRoutes": [
-    "/"
+    "/",
+    "/about"
   ],
   "severityFactors": [
-    "high: An uncaught exception can interrupt page scripts; the affected user journey is not established."
+    "medium: Console errors indicate failed code or requests; user impact is not established from the message alone."
   ],
   "confidenceFactors": [
     "Directly measured or reported by instrumentation; not a heuristic.",
@@ -43,47 +44,137 @@
   ],
   "evidence": [
     {
-      "id": "evd_db92bbff53af45ea",
-      "label": "Uncaught exception (pageerror)",
+      "id": "evd_b7a4355737444937",
+      "label": "Browser console error",
       "kind": "console",
-      "source": "ReproPack scanner (Playwright); method: playwright:page.on('pageerror')",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:36797/",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.on('console')",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/",
       "redaction": "redacted",
-      "detail": "Cannot read properties of undefined (reading 'items')"
+      "detail": "Synthetic console error: widget 4821 failed to initialise"
     },
     {
-      "id": "evd_756bfdb78dcd467d",
+      "id": "evd_bae692daceee4d08",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:36797/",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
+    },
+    {
+      "id": "evd_090cc6289ee6460e",
+      "label": "Browser console error",
+      "kind": "console",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.on('console')",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/about",
+      "redaction": "redacted",
+      "detail": "Synthetic console error: widget 9917 failed to initialise"
+    },
+    {
+      "id": "evd_174f66b00d0d4ced",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/about",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 08f697dff7500936…)."
+    },
+    {
+      "id": "evd_71207bdda7a04971",
+      "label": "Browser console error",
+      "kind": "console",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.on('console')",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/",
+      "redaction": "redacted",
+      "detail": "Synthetic console error: widget 4821 failed to initialise"
+    },
+    {
+      "id": "evd_55bbda4242c04474",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
+    },
+    {
+      "id": "evd_4bdd0ea4164d41f4",
+      "label": "Browser console error",
+      "kind": "console",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.on('console')",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/about",
+      "redaction": "redacted",
+      "detail": "Synthetic console error: widget 9917 failed to initialise"
+    },
+    {
+      "id": "evd_4877bef540b64458",
+      "label": "Screenshot of the page when the scan observed this finding",
+      "kind": "screenshot",
+      "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/about",
+      "redaction": "not-collected",
+      "detail": "PNG screenshot stored by ReproPack (sha256 08f697dff7500936…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:52 UTC",
-      "label": "uncaught-exception on /",
+      "at": "2026-11-29 15:44 UTC",
+      "label": "console-error on /",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 15:44 UTC",
+      "label": "console-error on /about",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 15:44 UTC",
+      "label": "console-error on /",
+      "source": "ReproPack scanner (Playwright)",
+      "basis": "observed"
+    },
+    {
+      "at": "2026-11-29 15:44 UTC",
+      "label": "console-error on /about",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:52 UTC",
-    "to": "2026-11-29 14:52 UTC",
+    "from": "2026-11-29 15:44 UTC",
+    "to": "2026-11-29 15:44 UTC",
     "marks": [
       {
-        "position": 0.5,
+        "position": 0,
+        "source": "scanner"
+      },
+      {
+        "position": 0.1478954364200266,
+        "source": "scanner"
+      },
+      {
+        "position": 0.8620292423571112,
+        "source": "scanner"
+      },
+      {
+        "position": 1,
         "source": "scanner"
       }
     ],
     "bySource": [
       {
         "source": "scanner",
-        "count": 1
+        "count": 4
       }
     ]
   },
@@ -91,9 +182,10 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:36797/ in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:42361/ in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
-      "Open the browser developer console and look for the error message recorded in the evidence."
+      "Open the browser developer console and look for the error message recorded in the evidence.",
+      "Repeat for other affected routes (2 recorded)."
     ]
   },
   "missingInformation": [
@@ -101,12 +193,13 @@
     "Affected user count is not measured: no frontend SDK events back this issue."
   ],
   "suggestions": [
-    "Suggestion (not a confirmed cause): Locate the throwing script from the recorded stack top (if collected) and reproduce locally.",
-    "Suggestion (not a confirmed cause): Add source maps for production bundles if the stack is minified."
+    "Suggestion (not a confirmed cause): Open the page in a browser with developer tools and locate the source file and line reported with the message.",
+    "Suggestion (not a confirmed cause): Check whether the error appears on every route or only some (see affected routes)."
   ],
   "related": [],
   "sources": [
-    "Scan scn_0fdd6628d73346e0 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC"
+    "Scan scn_1507e65dc93f4b7a (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC",
+    "Scan scn_a416ef8adb5447a5 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

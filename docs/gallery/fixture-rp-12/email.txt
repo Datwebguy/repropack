@@ -18,7 +18,7 @@ Affected route
 
 Last seen (UTC)
 
-2026-11-29 14:52 UTC
+2026-11-29 15:44 UTC
 
 Confidence / basis
 
@@ -28,9 +28,9 @@ Users affected: Not measured. Sessions: Not measured (no frontend SDK events). S
 
 EVIDENCE
 
-- Document wider than the mobile viewport (ReproPack scanner (Playwright); method: playwright:page.setViewportSize + page.evaluate (scrollWidth), captured 2026-11-29 14:52 UTC)
-- Screenshot of the page when the scan observed this finding (ReproPack scanner (Playwright); method: playwright:page.screenshot, captured 2026-11-29 14:52 UTC)
-- Document wider than the mobile viewport (ReproPack scanner (Playwright); method: playwright:page.setViewportSize + page.evaluate (scrollWidth), captured 2026-11-29 14:52 UTC)
+- Document wider than the mobile viewport (ReproPack scanner (Playwright); method: playwright:page.setViewportSize + page.evaluate (scrollWidth), captured 2026-11-29 15:44 UTC)
+- Screenshot of the page when the scan observed this finding (ReproPack scanner (Playwright); method: playwright:page.screenshot, captured 2026-11-29 15:44 UTC)
+- Document wider than the mobile viewport (ReproPack scanner (Playwright); method: playwright:page.setViewportSize + page.evaluate (scrollWidth), captured 2026-11-29 15:44 UTC)
 
 2 item(s) of information are missing; see the full report.
 
@@ -40,4 +40,4 @@ Suggestion (not a confirmed cause): Inspect the listed elements for fixed widths
 
 Open issue RP-12 in ReproPack (https://datwebguy.github.io/repropack/gallery/fixture-rp-12/page.html)
 
-RP-12-202611291453 · generated 2026-11-29 14:53 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.
+RP-12-202611291544 · generated 2026-11-29 15:44 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

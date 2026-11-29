@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-10-202611291452",
-  "generatedAt": "2026-11-29 14:52 UTC",
-  "generatedAtIso": "2026-11-29T14:52:58.931Z",
+  "reportId": "RP-10-202611291544",
+  "generatedAt": "2026-11-29 15:44 UTC",
+  "generatedAtIso": "2026-11-29T15:44:41.386Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-10/page.html",
   "project": {
-    "id": "prj_f71549d27df248c6",
+    "id": "prj_e607c31a41b74e95",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:36797",
+    "baseUrl": "http://127.0.0.1:42361",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_68efd694b2fc4413",
+    "id": "iss_bac2263481754aa1",
     "shortId": "RP-10",
     "title": "Accessibility: Images must have alternative text",
     "category": "accessibility",
@@ -21,8 +21,8 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:52 UTC",
-    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "firstSeenAt": "2026-11-29 15:44 UTC",
+    "lastSeenAt": "2026-11-29 15:44 UTC",
     "eventCount": 2,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
@@ -44,63 +44,63 @@
   ],
   "evidence": [
     {
-      "id": "evd_9ee8e835e0be4d46",
+      "id": "evd_8fa311b0a11b4205",
       "label": "axe-core rule image-alt",
       "kind": "accessibility",
       "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:36797/",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/",
       "redaction": "query-scrubbed",
       "detail": "axe rule image-alt (critical) on 2 element(s): img[src$=\"missing.png\"]; img[src$=\"noalt.png\"]"
     },
     {
-      "id": "evd_916f916ba5ee46ce",
+      "id": "evd_5651931935044b32",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:36797/",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     },
     {
-      "id": "evd_ab241d4c78dc410e",
+      "id": "evd_83ad98e6abe14655",
       "label": "axe-core rule image-alt",
       "kind": "accessibility",
       "source": "ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:36797/",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/",
       "redaction": "query-scrubbed",
       "detail": "axe rule image-alt (critical) on 2 element(s): img[src$=\"missing.png\"]; img[src$=\"noalt.png\"]"
     },
     {
-      "id": "evd_c04041b95a154f94",
+      "id": "evd_707e92a732ee4430",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:36797/",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:52 UTC",
+      "at": "2026-11-29 15:44 UTC",
       "label": "axe on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:52 UTC",
+      "at": "2026-11-29 15:44 UTC",
       "label": "axe on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:52 UTC",
-    "to": "2026-11-29 14:52 UTC",
+    "from": "2026-11-29 15:44 UTC",
+    "to": "2026-11-29 15:44 UTC",
     "marks": [
       {
         "position": 0,
@@ -122,7 +122,7 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:36797/ in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:42361/ in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
       "Run the axe rule \"image-alt\" (for example with the axe DevTools extension) on the page."
     ]
@@ -137,8 +137,8 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_0fdd6628d73346e0 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC",
-    "Scan scn_0303adaa72ca4630 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC"
+    "Scan scn_1507e65dc93f4b7a (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC",
+    "Scan scn_a416ef8adb5447a5 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

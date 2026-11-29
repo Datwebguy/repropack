@@ -49,6 +49,8 @@ Bug reports usually arrive as a screenshot and a sentence. Engineers then spend 
 
 ![A short tour of ReproPack](docs/demo.gif)
 
+**Full walkthrough video (1 min 43 s, captioned):** [docs/demo.mp4](docs/demo.mp4). It covers project creation with the authorisation check, a real scan's coverage and limits, grouped issues, labelled evidence, a backend error correlated with the browser-side failure, the resolution guard, and one issue rendered as Page, Email, Document and Canvas. It was recorded from the running app on the seeded demo data with `npm run demo:video`.
+
 The easiest way to look around without installing anything is the **[gallery](https://datwebguy.github.io/repropack/)**. It holds every report from a real build: 21 issues, each in all four formats, plus the email previewed in 22 email clients.
 
 ---
@@ -227,7 +229,7 @@ flowchart LR
 
 | Command | What it checks |
 |---|---|
-| `npm test` | 95 automated tests: security, the scanner against a real browser, grouping, telemetry, the API, every template, the notes and the fix-verification flow |
+| `npm test` | 108 automated tests: security, the scanner against a real browser, grouping, telemetry, the API, every template, the notes and the fix-verification flow |
 | `npm run templates:check` | Runs the official Hyper Elements checker on the templates with zero warnings allowed |
 | `npm run gallery` | Rebuilds the gallery from scratch and verifies everything (below) |
 

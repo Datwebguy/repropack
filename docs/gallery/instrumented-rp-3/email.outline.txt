@@ -17,7 +17,7 @@ Email 600px: background #f4f6f9
     Row 552px: 2 side by side, stacked on phones
       Column 268px
         Text 268px "Last seen (UTC)"
-        Text 268px "2026-11-29 14:52 UTC"
+        Text 268px "2026-11-29 15:44 UTC"
       Column 268px
         Text 268px "Confidence / basis"
         Text 268px "High · Observed"
@@ -34,4 +34,4 @@ Email 600px: background #f4f6f9
     Text 552px "Suggestion (not a confirmed cause): Locate the throwing script from the recorde…"
     Button: background #1f4fd8 "Open issue RP-3 in ReproPack" → https://datwebguy.github.io/repropack/gallery/instrumented-rp-3/page.html
   Section 600px
-    Text 552px "RP-3-202611291453 · generated 2026-11-29 14:53 UTC. Sent as an operational upda…"
+    Text 552px "RP-3-202611291544 · generated 2026-11-29 15:44 UTC. Sent as an operational upda…"

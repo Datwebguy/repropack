@@ -20,7 +20,7 @@ and 2 more
 
 Last seen (UTC)
 
-2026-11-29 14:52 UTC
+2026-11-29 15:44 UTC
 
 Confidence / basis
 
@@ -30,9 +30,9 @@ Users affected: Not measured. Sessions: Not measured (no frontend SDK events). S
 
 EVIDENCE
 
-- No meta description (ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read), captured 2026-11-29 14:52 UTC)
-- Screenshot of the page when the scan observed this finding (ReproPack scanner (Playwright); method: playwright:page.screenshot, captured 2026-11-29 14:52 UTC)
-- No meta description (ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read), captured 2026-11-29 14:52 UTC)
+- No meta description (ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read), captured 2026-11-29 15:44 UTC)
+- Screenshot of the page when the scan observed this finding (ReproPack scanner (Playwright); method: playwright:page.screenshot, captured 2026-11-29 15:44 UTC)
+- No meta description (ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read), captured 2026-11-29 15:44 UTC)
 
 2 item(s) of information are missing; see the full report.
 
@@ -42,4 +42,4 @@ Suggestion (not a confirmed cause): Add a concise meta description if the page i
 
 Open issue RP-7 in ReproPack (https://datwebguy.github.io/repropack/gallery/fixture-rp-7/page.html)
 
-RP-7-202611291453 · generated 2026-11-29 14:53 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.
+RP-7-202611291544 · generated 2026-11-29 15:44 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

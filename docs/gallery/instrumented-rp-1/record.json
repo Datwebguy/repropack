@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-1-202611291453",
-  "generatedAt": "2026-11-29 14:53 UTC",
-  "generatedAtIso": "2026-11-29T14:53:16.974Z",
+  "reportId": "RP-1-202611291544",
+  "generatedAt": "2026-11-29 15:44 UTC",
+  "generatedAtIso": "2026-11-29T15:44:58.928Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/instrumented-rp-1/page.html",
   "project": {
-    "id": "prj_c5cc5b2ef3024eb1",
+    "id": "prj_fdbbb7077fb44601",
     "name": "Synthetic instrumented fixture",
-    "baseUrl": "http://127.0.0.1:4805",
+    "baseUrl": "http://127.0.0.1:4698",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_9b98964f15cb40ca",
+    "id": "iss_5e22269003ff4247",
     "shortId": "RP-1",
     "title": "Backend error span: GET /api/orders",
     "category": "backend-error",
@@ -21,8 +21,8 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:52 UTC",
-    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "firstSeenAt": "2026-11-29 15:44 UTC",
+    "lastSeenAt": "2026-11-29 15:44 UTC",
     "eventCount": 4,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
@@ -43,86 +43,86 @@
   ],
   "evidence": [
     {
-      "id": "evd_ec2371c76b904572",
+      "id": "evd_4a4e10482c0a4952",
       "label": "Error span \"GET /api/orders\" from orders-api (synthetic fixture)",
       "kind": "otlp-span",
       "source": "OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces",
-      "capturedAt": "2026-11-29 14:52 UTC",
+      "capturedAt": "2026-11-29 15:44 UTC",
       "location": "/api/orders",
       "redaction": "redacted",
-      "detail": "{\"traceId\":\"253ce9569f60c65e21420ac111fbb73e\",\"spanId\":\"3c849c028e1b87ab\",\"name\":\"GET /api/orders\",\"service\":\"orders-api (synthetic fixture)\",\"statusCode\":2,\"statusMessage\":\"upstream database unavailable\",\"httpStatus\":503,\"path\":\"/api/orders\",\"note\":\"Only an allowlist of span fields is stored; attributes and events are discarded.\"}"
+      "detail": "{\"traceId\":\"04b0064f087c9b29c7998e6a68394931\",\"spanId\":\"6941d7de9af746c2\",\"name\":\"GET /api/orders\",\"service\":\"orders-api (synthetic fixture)\",\"statusCode\":2,\"statusMessage\":\"upstream database unavailable\",\"httpStatus\":503,\"path\":\"/api/orders\",\"note\":\"Only an allowlist of span fields is stored; attributes and events are discarded.\"}"
     },
     {
-      "id": "evd_661e756e47ac4676",
+      "id": "evd_31f286bf401b4bb2",
       "label": "Error span \"GET /api/orders\" from orders-api (synthetic fixture)",
       "kind": "otlp-span",
       "source": "OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces",
-      "capturedAt": "2026-11-29 14:52 UTC",
+      "capturedAt": "2026-11-29 15:44 UTC",
       "location": "/api/orders",
       "redaction": "redacted",
-      "detail": "{\"traceId\":\"ba573fc1746ea40440b1ab793c2ce636\",\"spanId\":\"03cbfee2ba6f7298\",\"name\":\"GET /api/orders\",\"service\":\"orders-api (synthetic fixture)\",\"statusCode\":2,\"statusMessage\":\"upstream database unavailable\",\"httpStatus\":503,\"path\":\"/api/orders\",\"note\":\"Only an allowlist of span fields is stored; attributes and events are discarded.\"}"
+      "detail": "{\"traceId\":\"dfe64ad143c2fc6af5af85e3e3ecd865\",\"spanId\":\"c3bd5395c50c54d8\",\"name\":\"GET /api/orders\",\"service\":\"orders-api (synthetic fixture)\",\"statusCode\":2,\"statusMessage\":\"upstream database unavailable\",\"httpStatus\":503,\"path\":\"/api/orders\",\"note\":\"Only an allowlist of span fields is stored; attributes and events are discarded.\"}"
     },
     {
-      "id": "evd_05bbcfbcaa444cc0",
+      "id": "evd_2cfd01b8ffa74d5b",
       "label": "Error span \"GET /api/orders\" from orders-api (synthetic fixture)",
       "kind": "otlp-span",
       "source": "OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces",
-      "capturedAt": "2026-11-29 14:52 UTC",
+      "capturedAt": "2026-11-29 15:44 UTC",
       "location": "/api/orders",
       "redaction": "redacted",
-      "detail": "{\"traceId\":\"46cf9574a3cc42d530be69fe3966e81b\",\"spanId\":\"64accaaad27ac8d7\",\"name\":\"GET /api/orders\",\"service\":\"orders-api (synthetic fixture)\",\"statusCode\":2,\"statusMessage\":\"upstream database unavailable\",\"httpStatus\":503,\"path\":\"/api/orders\",\"note\":\"Only an allowlist of span fields is stored; attributes and events are discarded.\"}"
+      "detail": "{\"traceId\":\"f5f8390582f55d4b7b8353ac450a3751\",\"spanId\":\"b39b41d56d52b18c\",\"name\":\"GET /api/orders\",\"service\":\"orders-api (synthetic fixture)\",\"statusCode\":2,\"statusMessage\":\"upstream database unavailable\",\"httpStatus\":503,\"path\":\"/api/orders\",\"note\":\"Only an allowlist of span fields is stored; attributes and events are discarded.\"}"
     },
     {
-      "id": "evd_38a79a095ef54862",
+      "id": "evd_388c10bdd0a740eb",
       "label": "Error span \"GET /api/orders\" from orders-api (synthetic fixture)",
       "kind": "otlp-span",
       "source": "OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces",
-      "capturedAt": "2026-11-29 14:52 UTC",
+      "capturedAt": "2026-11-29 15:44 UTC",
       "location": "/api/orders",
       "redaction": "redacted",
-      "detail": "{\"traceId\":\"b7f07c24981c3777f10a38f0f7ee04ff\",\"spanId\":\"1807d7a63b3d8c7b\",\"name\":\"GET /api/orders\",\"service\":\"orders-api (synthetic fixture)\",\"statusCode\":2,\"statusMessage\":\"upstream database unavailable\",\"httpStatus\":503,\"path\":\"/api/orders\",\"note\":\"Only an allowlist of span fields is stored; attributes and events are discarded.\"}"
+      "detail": "{\"traceId\":\"73e541826d13c9e4a738858b589a5144\",\"spanId\":\"e1a5a1c3eec5fe25\",\"name\":\"GET /api/orders\",\"service\":\"orders-api (synthetic fixture)\",\"statusCode\":2,\"statusMessage\":\"upstream database unavailable\",\"httpStatus\":503,\"path\":\"/api/orders\",\"note\":\"Only an allowlist of span fields is stored; attributes and events are discarded.\"}"
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:52 UTC",
+      "at": "2026-11-29 15:44 UTC",
       "label": "backend-error-span on /api/orders",
       "source": "OpenTelemetry trace",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:52 UTC",
+      "at": "2026-11-29 15:44 UTC",
       "label": "backend-error-span on /api/orders",
       "source": "OpenTelemetry trace",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:52 UTC",
+      "at": "2026-11-29 15:44 UTC",
       "label": "backend-error-span on /api/orders",
       "source": "OpenTelemetry trace",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:52 UTC",
+      "at": "2026-11-29 15:44 UTC",
       "label": "backend-error-span on /api/orders",
       "source": "OpenTelemetry trace",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:52 UTC",
-    "to": "2026-11-29 14:52 UTC",
+    "from": "2026-11-29 15:44 UTC",
+    "to": "2026-11-29 15:44 UTC",
     "marks": [
       {
         "position": 0,
         "source": "otlp-trace"
       },
       {
-        "position": 0.32736052865675436,
+        "position": 0.32827251849961725,
         "source": "otlp-trace"
       },
       {
-        "position": 0.6559918668191638,
+        "position": 0.6553967848941057,
         "source": "otlp-trace"
       },
       {
@@ -153,16 +153,16 @@
   ],
   "related": [
     {
-      "shortId": "RP-4",
-      "title": "GET /api/orders returned HTTP 503",
-      "relation": "correlated",
-      "reason": "Same URL path /api/orders within 8 s across different sources (otlp-trace / scanner). Correlated by path and time only; not proven causal."
-    },
-    {
       "shortId": "RP-2",
       "title": "GET /api/orders failed in a browser session (SDK, HTTP 503)",
       "relation": "correlated",
       "reason": "Same URL path /api/orders within 0 s across different sources (frontend-sdk / otlp-trace). Correlated by path and time only; not proven causal."
+    },
+    {
+      "shortId": "RP-4",
+      "title": "GET /api/orders returned HTTP 503",
+      "relation": "correlated",
+      "reason": "Same URL path /api/orders within 8 s across different sources (otlp-trace / scanner). Correlated by path and time only; not proven causal."
     }
   ],
   "sources": [

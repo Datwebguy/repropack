@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-14-202611291453",
-  "generatedAt": "2026-11-29 14:53 UTC",
-  "generatedAtIso": "2026-11-29T14:53:11.964Z",
+  "reportId": "RP-14-202611291544",
+  "generatedAt": "2026-11-29 15:44 UTC",
+  "generatedAtIso": "2026-11-29T15:44:53.795Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-14/page.html",
   "project": {
-    "id": "prj_f71549d27df248c6",
+    "id": "prj_e607c31a41b74e95",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:36797",
+    "baseUrl": "http://127.0.0.1:42361",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_045f8b211d80467f",
+    "id": "iss_9c8e0f47ec564d17",
     "shortId": "RP-14",
     "title": "Page has no <title>",
     "category": "metadata",
@@ -21,8 +21,8 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 14:52 UTC",
-    "lastSeenAt": "2026-11-29 14:52 UTC",
+    "firstSeenAt": "2026-11-29 15:44 UTC",
+    "lastSeenAt": "2026-11-29 15:44 UTC",
     "eventCount": 2,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
@@ -43,63 +43,63 @@
   ],
   "evidence": [
     {
-      "id": "evd_ac7812ba12be4ee6",
+      "id": "evd_4fe4f81f56374160",
       "label": "Document <title> is empty",
       "kind": "metadata",
       "source": "ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read)",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:36797/pricing",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/pricing",
       "redaction": "query-scrubbed",
       "detail": "{\"title\":\"\"}"
     },
     {
-      "id": "evd_edc4807c3ebc46e8",
+      "id": "evd_52e219896d53446b",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:36797/pricing",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/pricing",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 d31b06050349a2fa…)."
     },
     {
-      "id": "evd_ccf68df3d2cc4eb9",
+      "id": "evd_5980d4967809414e",
       "label": "Document <title> is empty",
       "kind": "metadata",
       "source": "ReproPack scanner (Playwright); method: playwright:page.evaluate (DOM read)",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:36797/pricing",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/pricing",
       "redaction": "query-scrubbed",
       "detail": "{\"title\":\"\"}"
     },
     {
-      "id": "evd_e8d686faee2e4523",
+      "id": "evd_041e74b094454eb6",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 14:52 UTC",
-      "location": "http://127.0.0.1:36797/pricing",
+      "capturedAt": "2026-11-29 15:44 UTC",
+      "location": "http://127.0.0.1:42361/pricing",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 d31b06050349a2fa…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 14:52 UTC",
+      "at": "2026-11-29 15:44 UTC",
       "label": "title-missing on /pricing",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 14:52 UTC",
+      "at": "2026-11-29 15:44 UTC",
       "label": "title-missing on /pricing",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 14:52 UTC",
-    "to": "2026-11-29 14:52 UTC",
+    "from": "2026-11-29 15:44 UTC",
+    "to": "2026-11-29 15:44 UTC",
     "marks": [
       {
         "position": 0,
@@ -121,7 +121,7 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:36797/pricing in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:42361/pricing in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete."
     ]
   },
@@ -134,8 +134,8 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_0fdd6628d73346e0 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC",
-    "Scan scn_0303adaa72ca4630 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 14:52 UTC"
+    "Scan scn_1507e65dc93f4b7a (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC",
+    "Scan scn_a416ef8adb5447a5 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

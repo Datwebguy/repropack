@@ -21,7 +21,8 @@
     "demo:server": "REPROPACK_ADMIN_PASSWORD=demo REPROPACK_ALLOW_PRIVATE_TARGETS=1 REPROPACK_PUBLIC_URL=http://repropack.localhost:8787 tsx src/server/index.ts",
     "demo:seed": "REPROPACK_ADMIN_PASSWORD=demo tsx scripts/demo-fixture.ts",
     "screenshots": "node scripts/ui-shots.mjs",
-    "demo:gif": "node scripts/demo-gif.mjs"
+    "demo:gif": "node scripts/demo-gif.mjs",
+    "demo:video": "node scripts/demo-video.mjs"
   },
   "repository": {
     "type": "git",

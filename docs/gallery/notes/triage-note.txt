@@ -1,6 +1,6 @@
 ReproPack · triage note
 
-High RP-2
+High RP-1
 
 UNCAUGHT EXCEPTION: TYPEERROR: CANNOT READ PROPERTIES OF UNDEFINED (READING 'ITEMS')
 
@@ -21,7 +21,7 @@ The scanner observed an uncaught TypeError on the entry route while the page loa
 
 Next step: find the widget script that reads 'items' before its data arrives.
 
-Open RP-2 and its evidence in ReproPack (https://datwebguy.github.io/repropack/issues/iss_4a7f883d7ede41b1)
+Open RP-1 and its evidence in ReproPack (https://datwebguy.github.io/repropack/issues/iss_5ac782d678544882)
 
 - The issue id, title and severity come from the ReproPack record and cannot be edited in a note.
 

@@ -3,9 +3,9 @@ Email 600px: background #f4f6f9
     Text 552px "ReproPack · incident update"
   Section 600px: background #ffffff
     Text 552px "Test fixture project: not a production application."
-    Text 552px "High RP-2 · Resolved"
-    Heading h1 552px "Uncaught exception: TypeError: Cannot read properties of undefined (reading 'it…"
-    Text 552px "An uncaught JavaScript exception was raised: TypeError: Cannot read properties …"
+    Text 552px "Medium RP-2 · Open"
+    Heading h1 552px "Console error: Synthetic console error: widget 4821 failed to initialise"
+    Text 552px "The browser console logged an error: Synthetic console error: widget 4821 faile…"
   Section 600px: background #ffffff
     Row 552px: 2 side by side, stacked on phones
       Column 268px
@@ -14,10 +14,11 @@ Email 600px: background #f4f6f9
       Column 268px
         Text 268px "Affected route"
         Text 268px "/"
+        Text 268px "and 1 more"
     Row 552px: 2 side by side, stacked on phones
       Column 268px
         Text 268px "Last seen (UTC)"
-        Text 268px "2026-11-29 14:52 UTC"
+        Text 268px "2026-11-29 15:44 UTC"
       Column 268px
         Text 268px "Confidence / basis"
         Text 268px "High · Observed"
@@ -25,12 +26,13 @@ Email 600px: background #f4f6f9
   Section 600px: background #ffffff
     Heading h2 552px "Evidence"
     List 552px
-      ListItem 528px "Uncaught exception (pageerror) (ReproPack scanner (Playwright); method: playwri…"
+      ListItem 528px "Browser console error (ReproPack scanner (Playwright); method: playwright:page.…"
       ListItem 528px "Screenshot of the page when the scan observed this finding (ReproPack scanner (…"
+      ListItem 528px "Browser console error (ReproPack scanner (Playwright); method: playwright:page.…"
     Text 552px "2 item(s) of information are missing; see the full report."
   Section 600px: background #ffffff
     Heading h2 552px "Suggested next step"
-    Text 552px "Suggestion (not a confirmed cause): Locate the throwing script from the recorde…"
+    Text 552px "Suggestion (not a confirmed cause): Open the page in a browser with developer t…"
     Button: background #1f4fd8 "Open issue RP-2 in ReproPack" → https://datwebguy.github.io/repropack/gallery/fixture-rp-2/page.html
   Section 600px
-    Text 552px "RP-2-202611291452 · generated 2026-11-29 14:52 UTC. Sent as an operational upda…"
+    Text 552px "RP-2-202611291544 · generated 2026-11-29 15:44 UTC. Sent as an operational upda…"

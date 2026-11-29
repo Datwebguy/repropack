@@ -43,8 +43,8 @@ stored issue/event/evidence rows -> `buildReportViewModel()` (`reports/build.ts`
 ## Verification (run 2026-11-29)
 
 ```bash
-npm run templates:check   # page, email, document, triage, resolution with --max-warnings 0
-# 5 designs: 0 errors, 0 warnings, 0 skipped
+npm run templates:check   # page, email, document, canvas, triage, resolution with --max-warnings 0
+# 6 designs: 0 errors, 0 warnings, 0 skipped
 npm run gallery           # 21 real issues x 4 formats: 0 errors, 0 warnings, 0 notes; 315/315 independent checks;
                           # 13/13 guardrail fills; 22 email-client previews (light and dark), 0 flagged
 npx hyper-elements design new src/server/reports/templates/canvas.tsx -o out/designs/synthetic-card.values.json --values out/designs/card.json
