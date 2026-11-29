@@ -20,7 +20,7 @@ and 2 more
 
 Last seen (UTC)
 
-2026-11-29 15:44 UTC
+2026-11-29 18:58 UTC
 
 Confidence / basis
 
@@ -30,9 +30,9 @@ Users affected: Not measured. Sessions: Not measured (no frontend SDK events). S
 
 EVIDENCE
 
-- axe-core rule landmark-one-main (ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page, captured 2026-11-29 15:44 UTC)
-- Screenshot of the page when the scan observed this finding (ReproPack scanner (Playwright); method: playwright:page.screenshot, captured 2026-11-29 15:44 UTC)
-- axe-core rule landmark-one-main (ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page, captured 2026-11-29 15:44 UTC)
+- axe-core rule landmark-one-main (ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page, captured 2026-11-29 18:58 UTC)
+- Screenshot of the page when the scan observed this finding (ReproPack scanner (Playwright); method: playwright:page.screenshot, captured 2026-11-29 18:58 UTC)
+- axe-core rule landmark-one-main (ReproPack scanner (Playwright); method: axe-core 4.14.1 run in page, captured 2026-11-29 18:58 UTC)
 
 2 item(s) of information are missing; see the full report.
 
@@ -42,4 +42,4 @@ Suggestion (not a confirmed cause): Read the rule guidance: https://dequeunivers
 
 Open issue RP-11 in ReproPack (https://datwebguy.github.io/repropack/gallery/fixture-rp-11/page.html)
 
-RP-11-202611291544 · generated 2026-11-29 15:44 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.
+RP-11-202611291858 · generated 2026-11-29 18:58 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

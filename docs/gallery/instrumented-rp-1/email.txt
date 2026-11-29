@@ -18,7 +18,7 @@ Affected route
 
 Last seen (UTC)
 
-2026-11-29 15:44 UTC
+2026-11-29 18:58 UTC
 
 Confidence / basis
 
@@ -28,9 +28,9 @@ Users affected: Not measured. Sessions: Not measured (no frontend SDK events). S
 
 EVIDENCE
 
-- Error span "GET /api/orders" from orders-api (synthetic fixture) (OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces, captured 2026-11-29 15:44 UTC)
-- Error span "GET /api/orders" from orders-api (synthetic fixture) (OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces, captured 2026-11-29 15:44 UTC)
-- Error span "GET /api/orders" from orders-api (synthetic fixture) (OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces, captured 2026-11-29 15:44 UTC)
+- Error span "GET /api/orders" from orders-api (synthetic fixture) (OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces, captured 2026-11-29 18:58 UTC)
+- Error span "GET /api/orders" from orders-api (synthetic fixture) (OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces, captured 2026-11-29 18:58 UTC)
+- Error span "GET /api/orders" from orders-api (synthetic fixture) (OpenTelemetry trace; method: OTLP/HTTP JSON export received at /v1/traces, captured 2026-11-29 18:58 UTC)
 
 3 item(s) of information are missing; see the full report.
 
@@ -40,4 +40,4 @@ Suggestion (not a confirmed cause): Open the trace in your tracing backend using
 
 Open issue RP-1 in ReproPack (https://datwebguy.github.io/repropack/gallery/instrumented-rp-1/page.html)
 
-RP-1-202611291544 · generated 2026-11-29 15:44 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.
+RP-1-202611291858 · generated 2026-11-29 18:58 UTC. Sent as an operational update about a project you administer; ReproPack does not send email automatically.

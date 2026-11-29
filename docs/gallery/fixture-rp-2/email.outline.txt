@@ -18,7 +18,7 @@ Email 600px: background #f4f6f9
     Row 552px: 2 side by side, stacked on phones
       Column 268px
         Text 268px "Last seen (UTC)"
-        Text 268px "2026-11-29 15:44 UTC"
+        Text 268px "2026-11-29 18:58 UTC"
       Column 268px
         Text 268px "Confidence / basis"
         Text 268px "High · Observed"
@@ -35,4 +35,4 @@ Email 600px: background #f4f6f9
     Text 552px "Suggestion (not a confirmed cause): Open the page in a browser with developer t…"
     Button: background #1f4fd8 "Open issue RP-2 in ReproPack" → https://datwebguy.github.io/repropack/gallery/fixture-rp-2/page.html
   Section 600px
-    Text 552px "RP-2-202611291544 · generated 2026-11-29 15:44 UTC. Sent as an operational upda…"
+    Text 552px "RP-2-202611291858 · generated 2026-11-29 18:58 UTC. Sent as an operational upda…"

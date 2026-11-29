@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-12-202611291544",
-  "generatedAt": "2026-11-29 15:44 UTC",
-  "generatedAtIso": "2026-11-29T15:44:46.517Z",
+  "reportId": "RP-12-202611291858",
+  "generatedAt": "2026-11-29 18:58 UTC",
+  "generatedAtIso": "2026-11-29T18:58:35.859Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-12/page.html",
   "project": {
-    "id": "prj_e607c31a41b74e95",
+    "id": "prj_32625c141947426e",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:42361",
+    "baseUrl": "http://127.0.0.1:42807",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_df0ad8512be7491d",
+    "id": "iss_33ce04414a9b42c0",
     "shortId": "RP-12",
     "title": "Horizontal overflow at mobile width (375px)",
     "category": "responsive-layout",
@@ -21,8 +21,8 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 15:44 UTC",
-    "lastSeenAt": "2026-11-29 15:44 UTC",
+    "firstSeenAt": "2026-11-29 18:58 UTC",
+    "lastSeenAt": "2026-11-29 18:58 UTC",
     "eventCount": 2,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
@@ -43,63 +43,63 @@
   ],
   "evidence": [
     {
-      "id": "evd_37b2fa7b90ec4ed0",
+      "id": "evd_431419a0e91747b6",
       "label": "Document wider than the mobile viewport",
       "kind": "layout",
       "source": "ReproPack scanner (Playwright); method: playwright:page.setViewportSize + page.evaluate (scrollWidth)",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/",
       "redaction": "none-needed",
       "detail": "viewport: 375x812; innerWidth: 375; scrollWidth: 908; offendingElements: div"
     },
     {
-      "id": "evd_820f240b66ff478f",
+      "id": "evd_b21e1a7fef0a4a99",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 3727a3c6139a7135…)."
     },
     {
-      "id": "evd_3d2c1df4d01744c0",
+      "id": "evd_abf478a7212a4a1f",
       "label": "Document wider than the mobile viewport",
       "kind": "layout",
       "source": "ReproPack scanner (Playwright); method: playwright:page.setViewportSize + page.evaluate (scrollWidth)",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/",
       "redaction": "none-needed",
       "detail": "viewport: 375x812; innerWidth: 375; scrollWidth: 908; offendingElements: div"
     },
     {
-      "id": "evd_7305d78b279a4060",
+      "id": "evd_15e1f4e09575403d",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 3727a3c6139a7135…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "horizontal-overflow on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "horizontal-overflow on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 15:44 UTC",
-    "to": "2026-11-29 15:44 UTC",
+    "from": "2026-11-29 18:58 UTC",
+    "to": "2026-11-29 18:58 UTC",
     "marks": [
       {
         "position": 0,
@@ -121,7 +121,7 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:42361/ in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:42807/ in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
       "Set the browser viewport to 375px wide and scroll horizontally."
     ]
@@ -136,8 +136,8 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_1507e65dc93f4b7a (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC",
-    "Scan scn_a416ef8adb5447a5 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC"
+    "Scan scn_7f228cd5837242c1 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 18:58 UTC",
+    "Scan scn_d591a0c434f84409 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 18:58 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

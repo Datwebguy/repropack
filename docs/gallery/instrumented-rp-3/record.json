@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-3-202611291544",
-  "generatedAt": "2026-11-29 15:44 UTC",
-  "generatedAtIso": "2026-11-29T15:44:56.898Z",
+  "reportId": "RP-3-202611291858",
+  "generatedAt": "2026-11-29 18:58 UTC",
+  "generatedAtIso": "2026-11-29T18:58:43.767Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/instrumented-rp-3/page.html",
   "project": {
-    "id": "prj_fdbbb7077fb44601",
+    "id": "prj_4a56edcad704483c",
     "name": "Synthetic instrumented fixture",
-    "baseUrl": "http://127.0.0.1:4698",
+    "baseUrl": "http://127.0.0.1:4690",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_806ac95e19684975",
+    "id": "iss_24c78f624b004d62",
     "shortId": "RP-3",
     "title": "Uncaught exception: TypeError: Cannot read properties of undefined (reading 'orders')",
     "category": "frontend-runtime",
@@ -21,8 +21,8 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 15:44 UTC",
-    "lastSeenAt": "2026-11-29 15:44 UTC",
+    "firstSeenAt": "2026-11-29 18:58 UTC",
+    "lastSeenAt": "2026-11-29 18:58 UTC",
     "eventCount": 4,
     "affectedUsers": "Not measured",
     "affectedSessions": "3 anonymous SDK session(s)",
@@ -43,96 +43,96 @@
   ],
   "evidence": [
     {
-      "id": "evd_7dc0add45ba94a63",
+      "id": "evd_93955e7e5a344fc1",
       "label": "Error reported by the frontend SDK",
       "kind": "sdk-event",
       "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
-      "capturedAt": "2026-11-29 15:44 UTC",
+      "capturedAt": "2026-11-29 18:58 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4698/:7:45\",\"route\":\"/\",\"sessionId\":\"iwrqu4ui6qmx20f7sn\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4690/:7:45\",\"route\":\"/\",\"sessionId\":\"klcxzuv2g0fmx27ciqy\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     },
     {
-      "id": "evd_6280a59ae8a24c02",
+      "id": "evd_27acdf8bc6974cf5",
       "label": "Error reported by the frontend SDK",
       "kind": "sdk-event",
       "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
-      "capturedAt": "2026-11-29 15:44 UTC",
+      "capturedAt": "2026-11-29 18:58 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4698/:7:45\",\"route\":\"/\",\"sessionId\":\"2j0apqviwo4mx20f9s6\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4690/:7:45\",\"route\":\"/\",\"sessionId\":\"h9s521od5qtmx27ckqf\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     },
     {
-      "id": "evd_6feb43a469de4674",
+      "id": "evd_b4111b9b457640fb",
       "label": "Error reported by the frontend SDK",
       "kind": "sdk-event",
       "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
-      "capturedAt": "2026-11-29 15:44 UTC",
+      "capturedAt": "2026-11-29 18:58 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4698/:7:45\",\"route\":\"/\",\"sessionId\":\"d0aioqtz0hmx20fbre\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+      "detail": "{\"name\":\"TypeError\",\"message\":\"Cannot read properties of undefined (reading 'orders')\",\"stackTop\":\"    at http://127.0.0.1:4690/:7:45\",\"route\":\"/\",\"sessionId\":\"9e3rpek5b0wmx27cmp8\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     },
     {
-      "id": "evd_1f41d5b22af6436a",
+      "id": "evd_ad0b98d3371c40ad",
       "label": "Uncaught exception (pageerror)",
       "kind": "console",
       "source": "ReproPack scanner (Playwright); method: playwright:page.on('pageerror')",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:4698/",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:4690/",
       "redaction": "redacted",
       "detail": "Cannot read properties of undefined (reading 'orders')"
     },
     {
-      "id": "evd_02ff00b502044c60",
+      "id": "evd_029a57042fc045f3",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:4698/",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:4690/",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 49291e4ce6cd7f85…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "uncaught-exception on /",
       "source": "Frontend SDK (browser session)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "uncaught-exception on /",
       "source": "Frontend SDK (browser session)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "uncaught-exception on /",
       "source": "Frontend SDK (browser session)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "uncaught-exception on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 15:44 UTC",
-    "to": "2026-11-29 15:44 UTC",
+    "from": "2026-11-29 18:58 UTC",
+    "to": "2026-11-29 18:58 UTC",
     "marks": [
       {
         "position": 0,
         "source": "frontend-sdk"
       },
       {
-        "position": 0.31019522776572667,
+        "position": 0.313933626159102,
         "source": "frontend-sdk"
       },
       {
-        "position": 0.6191853458664739,
+        "position": 0.6248169838945827,
         "source": "frontend-sdk"
       },
       {
@@ -166,7 +166,7 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_86c453c84daf4b17 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC",
+    "Scan scn_1eb3eff0bf704c4f (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 18:58 UTC",
     "Telemetry source: Frontend SDK (browser session)"
   ],
   "limitations": [
@@ -175,7 +175,6 @@
     "External (cross-origin) links were not checked: scope is the approved origin only.",
     "State-changing requests (POST/PUT/PATCH/DELETE) initiated by pages are blocked and not recorded as failures.",
     "Performance values are single-run lab measurements from headless Chromium without throttling.",
-    "Automated accessibility checks (axe-core) cover only a subset of WCAG; passing them is not a conformance claim.",
-    "1 state-changing request(s) initiated by page scripts were blocked."
+    "Automated accessibility checks (axe-core) cover only a subset of WCAG; passing them is not a conformance claim."
   ]
 }

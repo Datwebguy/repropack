@@ -1,6 +1,6 @@
 Page 880px: background #ffffff
   Section 880px: background #14181f
-    Text 832px "ReproPack · engineering report RP-12-202611291544"
+    Text 832px "ReproPack · engineering report RP-12-202611291858"
   Section 880px: background #e8eefc
     Text 832px "This project is marked as a test fixture: a deliberately defective site used fo…"
   Section 880px
@@ -21,10 +21,10 @@ Page 880px: background #ffffff
         TableCell 652px "1"
       TableRow 832px
         TableCell 180px "First seen (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
       TableRow 832px
         TableCell 180px "Last seen (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
       TableRow 832px
         TableCell 180px "Source events"
         TableCell 652px "2"
@@ -45,7 +45,7 @@ Page 880px: background #ffffff
         TableCell 652px "Not measured (no frontend SDK events)"
       TableRow 832px
         TableCell 180px "Report generated (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
   Section 880px
     Heading h2 832px "Severity and activity"
     Column 832px: desktop only
@@ -70,8 +70,8 @@ Page 880px: background #ffffff
           Column 170px
             Text 170px "Observed span"
           Row 650px: 2 side by side
-            Text 325px "2026-11-29 15:44 UTC"
-            Text 325px "2026-11-29 15:44 UTC"
+            Text 325px "2026-11-29 18:58 UTC"
+            Text 325px "2026-11-29 18:58 UTC"
     Column 832px: phones only
       Column 832px
         Svg 327px (5 shapes)
@@ -89,8 +89,8 @@ Page 880px: background #ffffff
           Column 120px
             Text 120px "Observed span"
           Row 700px: 2 side by side
-            Text 350px "2026-11-29 15:44 UTC"
-            Text 350px "2026-11-29 15:44 UTC"
+            Text 350px "2026-11-29 18:58 UTC"
+            Text 350px "2026-11-29 18:58 UTC"
   Section 880px
     Column 832px
       Heading h2 832px "Observed and expected behaviour"
@@ -102,32 +102,32 @@ Page 880px: background #ffffff
       Heading h2 832px "Evidence (4)"
       Column 832px: background #f4f6f9
         Text 810px "Document wider than the mobile viewport"
-        Text 810px "evd_37b2fa7b90ec4ed0 · layout · source: ReproPack scanner (Playwright); method:…"
-        Text 810px "http://127.0.0.1:42361/"
+        Text 810px "evd_431419a0e91747b6 · layout · source: ReproPack scanner (Playwright); method:…"
+        Text 810px "http://127.0.0.1:42807/"
         Text 810px "viewport: 375x812; innerWidth: 375; scrollWidth: 908; offendingElements: div"
       Column 832px: background #f4f6f9
         Text 810px "Screenshot of the page when the scan observed this finding"
-        Text 810px "evd_820f240b66ff478f · screenshot · source: ReproPack scanner (Playwright); met…"
-        Text 810px "http://127.0.0.1:42361/"
+        Text 810px "evd_b21e1a7fef0a4a99 · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:42807/"
         Text 810px "PNG screenshot stored by ReproPack (sha256 3727a3c6139a7135…)."
       Column 832px: background #f4f6f9
         Text 810px "Document wider than the mobile viewport"
-        Text 810px "evd_3d2c1df4d01744c0 · layout · source: ReproPack scanner (Playwright); method:…"
-        Text 810px "http://127.0.0.1:42361/"
+        Text 810px "evd_abf478a7212a4a1f · layout · source: ReproPack scanner (Playwright); method:…"
+        Text 810px "http://127.0.0.1:42807/"
         Text 810px "viewport: 375x812; innerWidth: 375; scrollWidth: 908; offendingElements: div"
       Column 832px: background #f4f6f9
         Text 810px "Screenshot of the page when the scan observed this finding"
-        Text 810px "evd_7305d78b279a4060 · screenshot · source: ReproPack scanner (Playwright); met…"
-        Text 810px "http://127.0.0.1:42361/"
+        Text 810px "evd_15e1f4e09575403d · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:42807/"
         Text 810px "PNG screenshot stored by ReproPack (sha256 3727a3c6139a7135…)."
     Column 832px
       Heading h2 832px "Timeline"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "horizontal-overflow on / (ReproPack scanner (Playwright))"
         Text 78px "Observed"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "horizontal-overflow on / (ReproPack scanner (Playwright))"
         Text 78px "Observed"
     Column 832px
@@ -135,7 +135,7 @@ Page 880px: background #ffffff
       Text 832px "Steps are derived from what the scanner actually did (navigation and inspection…"
       Row 832px: 2 side by side, stacked on phones
         Text 22px "1."
-        Text 802px "Open http://127.0.0.1:42361/ in a desktop browser (the scanner used headless Ch…"
+        Text 802px "Open http://127.0.0.1:42807/ in a desktop browser (the scanner used headless Ch…"
       Row 832px: 2 side by side, stacked on phones
         Text 22px "2."
         Text 802px "Wait for the page's load event to complete."
@@ -182,10 +182,10 @@ Page 880px: background #ffffff
       Text 832px "Sources"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
-        Text 812px "Scan scn_1507e65dc93f4b7a (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
+        Text 812px "Scan scn_7f228cd5837242c1 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
-        Text 812px "Scan scn_a416ef8adb5447a5 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
+        Text 812px "Scan scn_d591a0c434f84409 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
       Text 832px "Limitations"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
@@ -212,5 +212,5 @@ Page 880px: background #ffffff
     Row 832px: 1 side by side, stacked on phones
       Column 832px
         Text 832px "Record"
-        Text 832px "RP-12-202611291544"
+        Text 832px "RP-12-202611291858"
     Text 832px "Generated by ReproPack from one canonical issue record. Observed, correlated, i…"

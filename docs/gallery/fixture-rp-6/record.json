@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-6-202611291544",
-  "generatedAt": "2026-11-29 15:44 UTC",
-  "generatedAtIso": "2026-11-29T15:44:49.649Z",
+  "reportId": "RP-6-202611291858",
+  "generatedAt": "2026-11-29 18:58 UTC",
+  "generatedAtIso": "2026-11-29T18:58:38.256Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-6/page.html",
   "project": {
-    "id": "prj_e607c31a41b74e95",
+    "id": "prj_32625c141947426e",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:42361",
+    "baseUrl": "http://127.0.0.1:42807",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_0f7c41b862fa4588",
+    "id": "iss_3da8874276b141e9",
     "shortId": "RP-6",
     "title": "Failed stylesheet request: /css/missing.css (HTTP 404)",
     "category": "broken-asset",
@@ -21,15 +21,15 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 15:44 UTC",
-    "lastSeenAt": "2026-11-29 15:44 UTC",
+    "firstSeenAt": "2026-11-29 18:58 UTC",
+    "lastSeenAt": "2026-11-29 18:58 UTC",
     "eventCount": 2,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
     "groupingReason": "Grouped by an identical fingerprint (dad83dab): rule \"asset-failed\", signature derived from the normalised broken-asset details. 2 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
   },
-  "summary": "A stylesheet request to http://127.0.0.1:42361/css/missing.css returned HTTP 404.",
-  "observed": "A stylesheet request to http://127.0.0.1:42361/css/missing.css returned HTTP 404.",
+  "summary": "A stylesheet request to http://127.0.0.1:42807/css/missing.css returned HTTP 404.",
+  "observed": "A stylesheet request to http://127.0.0.1:42807/css/missing.css returned HTTP 404.",
   "expected": "Referenced assets load successfully.",
   "affectedRoutes": [
     "/"
@@ -43,63 +43,63 @@
   ],
   "evidence": [
     {
-      "id": "evd_ca02063257b04ed1",
+      "id": "evd_9c9b58323d064867",
       "label": "HTTP 404 for stylesheet request",
       "kind": "http-response",
       "source": "ReproPack scanner (Playwright); method: playwright:page.on('response')",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/css/missing.css",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/css/missing.css",
       "redaction": "none-needed",
-      "detail": "GET http://127.0.0.1:42361/css/missing.css HTTP 404 (stylesheet)"
+      "detail": "GET http://127.0.0.1:42807/css/missing.css HTTP 404 (stylesheet)"
     },
     {
-      "id": "evd_2330d35844c048d1",
+      "id": "evd_1d94b073306248c7",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/css/missing.css",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/css/missing.css",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     },
     {
-      "id": "evd_76b2acd9d3dc47b4",
+      "id": "evd_856b126f68c04193",
       "label": "HTTP 404 for stylesheet request",
       "kind": "http-response",
       "source": "ReproPack scanner (Playwright); method: playwright:page.on('response')",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/css/missing.css",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/css/missing.css",
       "redaction": "none-needed",
-      "detail": "GET http://127.0.0.1:42361/css/missing.css HTTP 404 (stylesheet)"
+      "detail": "GET http://127.0.0.1:42807/css/missing.css HTTP 404 (stylesheet)"
     },
     {
-      "id": "evd_8d9273f40eb8444c",
+      "id": "evd_ae45158f055d43a8",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/css/missing.css",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/css/missing.css",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "asset-failed on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "asset-failed on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 15:44 UTC",
-    "to": "2026-11-29 15:44 UTC",
+    "from": "2026-11-29 18:58 UTC",
+    "to": "2026-11-29 18:58 UTC",
     "marks": [
       {
         "position": 0,
@@ -121,7 +121,7 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:42361/css/missing.css in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:42807/css/missing.css in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
       "Open the browser developer tools Network tab and look for the failing request listed in the evidence."
     ]
@@ -136,8 +136,8 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_1507e65dc93f4b7a (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC",
-    "Scan scn_a416ef8adb5447a5 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC"
+    "Scan scn_7f228cd5837242c1 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 18:58 UTC",
+    "Scan scn_d591a0c434f84409 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 18:58 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

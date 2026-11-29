@@ -1,6 +1,6 @@
 Page 880px: background #ffffff
   Section 880px: background #14181f
-    Text 832px "ReproPack · engineering report RP-2-202611291544"
+    Text 832px "ReproPack · engineering report RP-2-202611291858"
   Section 880px: background #e8eefc
     Text 832px "This project is marked as a test fixture: a deliberately defective site used fo…"
   Section 880px
@@ -21,10 +21,10 @@ Page 880px: background #ffffff
         TableCell 652px "1"
       TableRow 832px
         TableCell 180px "First seen (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
       TableRow 832px
         TableCell 180px "Last seen (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
       TableRow 832px
         TableCell 180px "Source events"
         TableCell 652px "3"
@@ -45,7 +45,7 @@ Page 880px: background #ffffff
         TableCell 652px "3 anonymous SDK session(s)"
       TableRow 832px
         TableCell 180px "Report generated (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
   Section 880px
     Heading h2 832px "Severity and activity"
     Column 832px: desktop only
@@ -70,8 +70,8 @@ Page 880px: background #ffffff
           Column 170px
             Text 170px "Observed span"
           Row 650px: 2 side by side
-            Text 325px "2026-11-29 15:44 UTC"
-            Text 325px "2026-11-29 15:44 UTC"
+            Text 325px "2026-11-29 18:58 UTC"
+            Text 325px "2026-11-29 18:58 UTC"
     Column 832px: phones only
       Column 832px
         Svg 327px (5 shapes)
@@ -89,8 +89,8 @@ Page 880px: background #ffffff
           Column 120px
             Text 120px "Observed span"
           Row 700px: 2 side by side
-            Text 350px "2026-11-29 15:44 UTC"
-            Text 350px "2026-11-29 15:44 UTC"
+            Text 350px "2026-11-29 18:58 UTC"
+            Text 350px "2026-11-29 18:58 UTC"
   Section 880px
     Column 832px
       Heading h2 832px "Observed and expected behaviour"
@@ -102,31 +102,31 @@ Page 880px: background #ffffff
       Heading h2 832px "Evidence (3)"
       Column 832px: background #f4f6f9
         Text 810px "Failed request reported by the frontend SDK"
-        Text 810px "evd_bdc8c2cc23a14888 · sdk-event · source: Frontend SDK (browser session); meth…"
+        Text 810px "evd_2d371376525e41fc · sdk-event · source: Frontend SDK (browser session); meth…"
         Text 810px "/"
         Text 810px "{"method":"GET","path":"/api/orders","status":503,"error":null,"route":"/","ses…"
       Column 832px: background #f4f6f9
         Text 810px "Failed request reported by the frontend SDK"
-        Text 810px "evd_4dd291f27f9b45c0 · sdk-event · source: Frontend SDK (browser session); meth…"
+        Text 810px "evd_c92ac864493947b9 · sdk-event · source: Frontend SDK (browser session); meth…"
         Text 810px "/"
         Text 810px "{"method":"GET","path":"/api/orders","status":503,"error":null,"route":"/","ses…"
       Column 832px: background #f4f6f9
         Text 810px "Failed request reported by the frontend SDK"
-        Text 810px "evd_3cb11d566ab34043 · sdk-event · source: Frontend SDK (browser session); meth…"
+        Text 810px "evd_0572e9f567ae4ac1 · sdk-event · source: Frontend SDK (browser session); meth…"
         Text 810px "/"
         Text 810px "{"method":"GET","path":"/api/orders","status":503,"error":null,"route":"/","ses…"
     Column 832px
       Heading h2 832px "Timeline"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "sdk-failed-request on / (Frontend SDK (browser session))"
         Text 78px "Observed"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "sdk-failed-request on / (Frontend SDK (browser session))"
         Text 78px "Observed"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "sdk-failed-request on / (Frontend SDK (browser session))"
         Text 78px "Observed"
     Column 832px
@@ -152,11 +152,11 @@ Page 880px: background #ffffff
     Column 832px
       Heading h2 832px "Related findings"
       Column 832px
-        Text 832px "RP-1 · Backend error span: GET /api/orders"
-        Text 832px "correlated: Same URL path /api/orders within 0 s across different sources (fron…"
-      Column 832px
         Text 832px "RP-4 · GET /api/orders returned HTTP 503"
         Text 832px "correlated: Same URL path /api/orders within 8 s across different sources (fron…"
+      Column 832px
+        Text 832px "RP-1 · Backend error span: GET /api/orders"
+        Text 832px "correlated: Same URL path /api/orders within 0 s across different sources (fron…"
     Column 832px
       Heading h2 832px "How severity and confidence were assigned"
       Text 832px "Severity factors"
@@ -186,5 +186,5 @@ Page 880px: background #ffffff
     Row 832px: 1 side by side, stacked on phones
       Column 832px
         Text 832px "Record"
-        Text 832px "RP-2-202611291544"
+        Text 832px "RP-2-202611291858"
     Text 832px "Generated by ReproPack from one canonical issue record. Observed, correlated, i…"

@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-16-202611291544",
-  "generatedAt": "2026-11-29 15:44 UTC",
-  "generatedAtIso": "2026-11-29T15:44:43.338Z",
+  "reportId": "RP-16-202611291858",
+  "generatedAt": "2026-11-29 18:58 UTC",
+  "generatedAtIso": "2026-11-29T18:58:33.640Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-16/page.html",
   "project": {
-    "id": "prj_e607c31a41b74e95",
+    "id": "prj_32625c141947426e",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:42361",
+    "baseUrl": "http://127.0.0.1:42807",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_c5f11288d3db41a5",
+    "id": "iss_022291ea827540bf",
     "shortId": "RP-16",
-    "title": "Broken link: http://127.0.0.1:42361/server-error (HTTP 500)",
+    "title": "Broken link: http://127.0.0.1:42807/server-error (HTTP 500)",
     "category": "broken-link",
     "severity": "high",
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 15:44 UTC",
-    "lastSeenAt": "2026-11-29 15:44 UTC",
+    "firstSeenAt": "2026-11-29 18:58 UTC",
+    "lastSeenAt": "2026-11-29 18:58 UTC",
     "eventCount": 2,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
     "groupingReason": "Grouped by an identical fingerprint (bc787fc6): rule \"broken-link\", signature derived from the normalised broken-link details. 2 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
   },
-  "summary": "http://127.0.0.1:42361/server-error returned HTTP 500. Linked from 1 page(s).",
-  "observed": "http://127.0.0.1:42361/server-error returned HTTP 500. Linked from 1 page(s).",
+  "summary": "http://127.0.0.1:42807/server-error returned HTTP 500. Linked from 1 page(s).",
+  "observed": "http://127.0.0.1:42807/server-error returned HTTP 500. Linked from 1 page(s).",
   "expected": "Same-origin links resolve to a 2xx page.",
   "affectedRoutes": [
     "/server-error"
@@ -43,43 +43,43 @@
   ],
   "evidence": [
     {
-      "id": "evd_64329e2988c5405f",
+      "id": "evd_51dcce55dd084cbb",
       "label": "Linked page response (followed by the scanner)",
       "kind": "http-response",
       "source": "ReproPack scanner (Playwright); method: playwright:page.goto response",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/server-error",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/server-error",
       "redaction": "query-scrubbed",
-      "detail": "http://127.0.0.1:42361/server-error HTTP 500"
+      "detail": "http://127.0.0.1:42807/server-error HTTP 500"
     },
     {
-      "id": "evd_e7743933fcc74065",
+      "id": "evd_815f8f797ca144c2",
       "label": "Linked page response (followed by the scanner)",
       "kind": "http-response",
       "source": "ReproPack scanner (Playwright); method: playwright:page.goto response",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/server-error",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/server-error",
       "redaction": "query-scrubbed",
-      "detail": "http://127.0.0.1:42361/server-error HTTP 500"
+      "detail": "http://127.0.0.1:42807/server-error HTTP 500"
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "broken-link on /server-error",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "broken-link on /server-error",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 15:44 UTC",
-    "to": "2026-11-29 15:44 UTC",
+    "from": "2026-11-29 18:58 UTC",
+    "to": "2026-11-29 18:58 UTC",
     "marks": [
       {
         "position": 0,
@@ -101,9 +101,9 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:42361/server-error in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:42807/server-error in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
-      "Follow the link to http://127.0.0.1:42361/server-error."
+      "Follow the link to http://127.0.0.1:42807/server-error."
     ]
   },
   "missingInformation": [
@@ -117,8 +117,8 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_1507e65dc93f4b7a (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC",
-    "Scan scn_a416ef8adb5447a5 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC"
+    "Scan scn_7f228cd5837242c1 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 18:58 UTC",
+    "Scan scn_d591a0c434f84409 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 18:58 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

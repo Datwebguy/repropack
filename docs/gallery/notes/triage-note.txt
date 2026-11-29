@@ -21,7 +21,7 @@ The scanner observed an uncaught TypeError on the entry route while the page loa
 
 Next step: find the widget script that reads 'items' before its data arrives.
 
-Open RP-1 and its evidence in ReproPack (https://datwebguy.github.io/repropack/issues/iss_5ac782d678544882)
+Open RP-1 and its evidence in ReproPack (https://datwebguy.github.io/repropack/issues/iss_cb020e9a04474946)
 
 - The issue id, title and severity come from the ReproPack record and cannot be edited in a note.
 

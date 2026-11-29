@@ -1,6 +1,6 @@
 Page 880px: background #ffffff
   Section 880px: background #14181f
-    Text 832px "ReproPack · engineering report RP-7-202611291544"
+    Text 832px "ReproPack · engineering report RP-7-202611291858"
   Section 880px: background #e8eefc
     Text 832px "This project is marked as a test fixture: a deliberately defective site used fo…"
   Section 880px
@@ -21,10 +21,10 @@ Page 880px: background #ffffff
         TableCell 652px "3"
       TableRow 832px
         TableCell 180px "First seen (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
       TableRow 832px
         TableCell 180px "Last seen (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
       TableRow 832px
         TableCell 180px "Source events"
         TableCell 652px "6"
@@ -45,7 +45,7 @@ Page 880px: background #ffffff
         TableCell 652px "Not measured (no frontend SDK events)"
       TableRow 832px
         TableCell 180px "Report generated (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
   Section 880px
     Heading h2 832px "Severity and activity"
     Column 832px: desktop only
@@ -70,8 +70,8 @@ Page 880px: background #ffffff
           Column 170px
             Text 170px "Observed span"
           Row 650px: 2 side by side
-            Text 325px "2026-11-29 15:44 UTC"
-            Text 325px "2026-11-29 15:44 UTC"
+            Text 325px "2026-11-29 18:58 UTC"
+            Text 325px "2026-11-29 18:58 UTC"
     Column 832px: phones only
       Column 832px
         Svg 327px (5 shapes)
@@ -89,8 +89,8 @@ Page 880px: background #ffffff
           Column 120px
             Text 120px "Observed span"
           Row 700px: 2 side by side
-            Text 350px "2026-11-29 15:44 UTC"
-            Text 350px "2026-11-29 15:44 UTC"
+            Text 350px "2026-11-29 18:58 UTC"
+            Text 350px "2026-11-29 18:58 UTC"
   Section 880px
     Column 832px
       Heading h2 832px "Observed and expected behaviour"
@@ -102,88 +102,88 @@ Page 880px: background #ffffff
       Heading h2 832px "Evidence (12)"
       Column 832px: background #f4f6f9
         Text 810px "No meta description"
-        Text 810px "evd_1fec77d983734490 · metadata · source: ReproPack scanner (Playwright); metho…"
-        Text 810px "http://127.0.0.1:42361/"
+        Text 810px "evd_2763d07280684b8c · metadata · source: ReproPack scanner (Playwright); metho…"
+        Text 810px "http://127.0.0.1:42807/"
         Text 810px "{"metaDescription":null}"
       Column 832px: background #f4f6f9
         Text 810px "Screenshot of the page when the scan observed this finding"
-        Text 810px "evd_b7d254310a934ab7 · screenshot · source: ReproPack scanner (Playwright); met…"
-        Text 810px "http://127.0.0.1:42361/"
+        Text 810px "evd_c06b9526ea9a4d15 · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:42807/"
         Text 810px "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
       Column 832px: background #f4f6f9
         Text 810px "No meta description"
-        Text 810px "evd_4524ee95b89d4fea · metadata · source: ReproPack scanner (Playwright); metho…"
-        Text 810px "http://127.0.0.1:42361/about"
+        Text 810px "evd_e6b5cdbbccb340a8 · metadata · source: ReproPack scanner (Playwright); metho…"
+        Text 810px "http://127.0.0.1:42807/about"
         Text 810px "{"metaDescription":null}"
       Column 832px: background #f4f6f9
         Text 810px "Screenshot of the page when the scan observed this finding"
-        Text 810px "evd_647f731a6b0b46c5 · screenshot · source: ReproPack scanner (Playwright); met…"
-        Text 810px "http://127.0.0.1:42361/about"
+        Text 810px "evd_73b50c958edc4330 · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:42807/about"
         Text 810px "PNG screenshot stored by ReproPack (sha256 08f697dff7500936…)."
       Column 832px: background #f4f6f9
         Text 810px "No meta description"
-        Text 810px "evd_622d0bb02d464213 · metadata · source: ReproPack scanner (Playwright); metho…"
-        Text 810px "http://127.0.0.1:42361/pricing"
+        Text 810px "evd_56f948fc2f6e4236 · metadata · source: ReproPack scanner (Playwright); metho…"
+        Text 810px "http://127.0.0.1:42807/pricing"
         Text 810px "{"metaDescription":null}"
       Column 832px: background #f4f6f9
         Text 810px "Screenshot of the page when the scan observed this finding"
-        Text 810px "evd_bedc368a212c43c0 · screenshot · source: ReproPack scanner (Playwright); met…"
-        Text 810px "http://127.0.0.1:42361/pricing"
+        Text 810px "evd_7207c12dd770479c · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:42807/pricing"
         Text 810px "PNG screenshot stored by ReproPack (sha256 d31b06050349a2fa…)."
       Column 832px: background #f4f6f9
         Text 810px "No meta description"
-        Text 810px "evd_4a6b86dc1bd14af3 · metadata · source: ReproPack scanner (Playwright); metho…"
-        Text 810px "http://127.0.0.1:42361/"
+        Text 810px "evd_01aa8ebeb7bf46cd · metadata · source: ReproPack scanner (Playwright); metho…"
+        Text 810px "http://127.0.0.1:42807/"
         Text 810px "{"metaDescription":null}"
       Column 832px: background #f4f6f9
         Text 810px "Screenshot of the page when the scan observed this finding"
-        Text 810px "evd_d7dbe938c5324914 · screenshot · source: ReproPack scanner (Playwright); met…"
-        Text 810px "http://127.0.0.1:42361/"
+        Text 810px "evd_9aafeb16748e48ac · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:42807/"
         Text 810px "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
       Column 832px: background #f4f6f9
         Text 810px "No meta description"
-        Text 810px "evd_ead97b90bcbb4a91 · metadata · source: ReproPack scanner (Playwright); metho…"
-        Text 810px "http://127.0.0.1:42361/about"
+        Text 810px "evd_0db0a70cd1a743f6 · metadata · source: ReproPack scanner (Playwright); metho…"
+        Text 810px "http://127.0.0.1:42807/about"
         Text 810px "{"metaDescription":null}"
       Column 832px: background #f4f6f9
         Text 810px "Screenshot of the page when the scan observed this finding"
-        Text 810px "evd_1eebbb922c8b447e · screenshot · source: ReproPack scanner (Playwright); met…"
-        Text 810px "http://127.0.0.1:42361/about"
+        Text 810px "evd_e3ac27b65cfd4b1a · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:42807/about"
         Text 810px "PNG screenshot stored by ReproPack (sha256 08f697dff7500936…)."
       Column 832px: background #f4f6f9
         Text 810px "No meta description"
-        Text 810px "evd_17eeadaa401c4107 · metadata · source: ReproPack scanner (Playwright); metho…"
-        Text 810px "http://127.0.0.1:42361/pricing"
+        Text 810px "evd_0f1c8945caac40b3 · metadata · source: ReproPack scanner (Playwright); metho…"
+        Text 810px "http://127.0.0.1:42807/pricing"
         Text 810px "{"metaDescription":null}"
       Column 832px: background #f4f6f9
         Text 810px "Screenshot of the page when the scan observed this finding"
-        Text 810px "evd_552625475ec54849 · screenshot · source: ReproPack scanner (Playwright); met…"
-        Text 810px "http://127.0.0.1:42361/pricing"
+        Text 810px "evd_828b0feee5af4fdb · screenshot · source: ReproPack scanner (Playwright); met…"
+        Text 810px "http://127.0.0.1:42807/pricing"
         Text 810px "PNG screenshot stored by ReproPack (sha256 d31b06050349a2fa…)."
     Column 832px
       Heading h2 832px "Timeline"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "meta-description-missing on / (ReproPack scanner (Playwright))"
         Text 78px "Observed"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "meta-description-missing on /about (ReproPack scanner (Playwright))"
         Text 78px "Observed"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "meta-description-missing on /pricing (ReproPack scanner (Playwright))"
         Text 78px "Observed"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "meta-description-missing on / (ReproPack scanner (Playwright))"
         Text 78px "Observed"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "meta-description-missing on /about (ReproPack scanner (Playwright))"
         Text 78px "Observed"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "meta-description-missing on /pricing (ReproPack scanner (Playwright))"
         Text 78px "Observed"
     Column 832px
@@ -191,7 +191,7 @@ Page 880px: background #ffffff
       Text 832px "Steps are derived from what the scanner actually did (navigation and inspection…"
       Row 832px: 2 side by side, stacked on phones
         Text 22px "1."
-        Text 802px "Open http://127.0.0.1:42361/ in a desktop browser (the scanner used headless Ch…"
+        Text 802px "Open http://127.0.0.1:42807/ in a desktop browser (the scanner used headless Ch…"
       Row 832px: 2 side by side, stacked on phones
         Text 22px "2."
         Text 802px "Wait for the page's load event to complete."
@@ -235,10 +235,10 @@ Page 880px: background #ffffff
       Text 832px "Sources"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
-        Text 812px "Scan scn_1507e65dc93f4b7a (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
+        Text 812px "Scan scn_7f228cd5837242c1 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
-        Text 812px "Scan scn_a416ef8adb5447a5 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
+        Text 812px "Scan scn_d591a0c434f84409 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
       Text 832px "Limitations"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
@@ -265,5 +265,5 @@ Page 880px: background #ffffff
     Row 832px: 1 side by side, stacked on phones
       Column 832px
         Text 832px "Record"
-        Text 832px "RP-7-202611291544"
+        Text 832px "RP-7-202611291858"
     Text 832px "Generated by ReproPack from one canonical issue record. Observed, correlated, i…"

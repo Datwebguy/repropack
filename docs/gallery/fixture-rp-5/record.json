@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-5-202611291544",
-  "generatedAt": "2026-11-29 15:44 UTC",
-  "generatedAtIso": "2026-11-29T15:44:52.796Z",
+  "reportId": "RP-5-202611291858",
+  "generatedAt": "2026-11-29 18:58 UTC",
+  "generatedAtIso": "2026-11-29T18:58:40.682Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/fixture-rp-5/page.html",
   "project": {
-    "id": "prj_e607c31a41b74e95",
+    "id": "prj_32625c141947426e",
     "name": "Synthetic fixture site (defective by design)",
-    "baseUrl": "http://127.0.0.1:42361",
+    "baseUrl": "http://127.0.0.1:42807",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_fb29e911fee1476a",
+    "id": "iss_057d65dae6d149c4",
     "shortId": "RP-5",
     "title": "Failed image request: /img/noalt.png (HTTP 404)",
     "category": "broken-asset",
@@ -21,15 +21,15 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 15:44 UTC",
-    "lastSeenAt": "2026-11-29 15:44 UTC",
+    "firstSeenAt": "2026-11-29 18:58 UTC",
+    "lastSeenAt": "2026-11-29 18:58 UTC",
     "eventCount": 2,
     "affectedUsers": "Not measured",
     "affectedSessions": "Not measured (no frontend SDK events)",
     "groupingReason": "Grouped by an identical fingerprint (77f621b3): rule \"asset-failed\", signature derived from the normalised broken-asset details. 2 event(s) across 1 route(s) from scanner. Similar-looking text alone never groups events."
   },
-  "summary": "A image request to http://127.0.0.1:42361/img/noalt.png returned HTTP 404.",
-  "observed": "A image request to http://127.0.0.1:42361/img/noalt.png returned HTTP 404.",
+  "summary": "A image request to http://127.0.0.1:42807/img/noalt.png returned HTTP 404.",
+  "observed": "A image request to http://127.0.0.1:42807/img/noalt.png returned HTTP 404.",
   "expected": "Referenced assets load successfully.",
   "affectedRoutes": [
     "/"
@@ -43,63 +43,63 @@
   ],
   "evidence": [
     {
-      "id": "evd_539f177664a9468a",
+      "id": "evd_3a131bed6d5346ee",
       "label": "HTTP 404 for image request",
       "kind": "http-response",
       "source": "ReproPack scanner (Playwright); method: playwright:page.on('response')",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/img/noalt.png",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/img/noalt.png",
       "redaction": "none-needed",
-      "detail": "GET http://127.0.0.1:42361/img/noalt.png HTTP 404 (image)"
+      "detail": "GET http://127.0.0.1:42807/img/noalt.png HTTP 404 (image)"
     },
     {
-      "id": "evd_8cc97a3e605c4d6b",
+      "id": "evd_224999591c4042f0",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/img/noalt.png",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/img/noalt.png",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     },
     {
-      "id": "evd_bf2313c1c1d1414c",
+      "id": "evd_e8fd0caf26ed4037",
       "label": "HTTP 404 for image request",
       "kind": "http-response",
       "source": "ReproPack scanner (Playwright); method: playwright:page.on('response')",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/img/noalt.png",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/img/noalt.png",
       "redaction": "none-needed",
-      "detail": "GET http://127.0.0.1:42361/img/noalt.png HTTP 404 (image)"
+      "detail": "GET http://127.0.0.1:42807/img/noalt.png HTTP 404 (image)"
     },
     {
-      "id": "evd_5d5a0ab1f88645d9",
+      "id": "evd_99c7629a267c424c",
       "label": "Screenshot of the page when the scan observed this finding",
       "kind": "screenshot",
       "source": "ReproPack scanner (Playwright); method: playwright:page.screenshot",
-      "capturedAt": "2026-11-29 15:44 UTC",
-      "location": "http://127.0.0.1:42361/img/noalt.png",
+      "capturedAt": "2026-11-29 18:58 UTC",
+      "location": "http://127.0.0.1:42807/img/noalt.png",
       "redaction": "not-collected",
       "detail": "PNG screenshot stored by ReproPack (sha256 33a541b04707dac8…)."
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "asset-failed on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "asset-failed on /",
       "source": "ReproPack scanner (Playwright)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 15:44 UTC",
-    "to": "2026-11-29 15:44 UTC",
+    "from": "2026-11-29 18:58 UTC",
+    "to": "2026-11-29 18:58 UTC",
     "marks": [
       {
         "position": 0,
@@ -121,7 +121,7 @@
     "state": "captured",
     "note": "Steps are derived from what the scanner actually did (navigation and inspection); they are not user-reported.",
     "steps": [
-      "Open http://127.0.0.1:42361/img/noalt.png in a desktop browser (the scanner used headless Chromium).",
+      "Open http://127.0.0.1:42807/img/noalt.png in a desktop browser (the scanner used headless Chromium).",
       "Wait for the page's load event to complete.",
       "Open the browser developer tools Network tab and look for the failing request listed in the evidence."
     ]
@@ -136,8 +136,8 @@
   ],
   "related": [],
   "sources": [
-    "Scan scn_1507e65dc93f4b7a (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC",
-    "Scan scn_a416ef8adb5447a5 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 15:44 UTC"
+    "Scan scn_7f228cd5837242c1 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 18:58 UTC",
+    "Scan scn_d591a0c434f84409 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 18:58 UTC"
   ],
   "limitations": [
     "Public-page inspection only: private server code, databases, internal APIs and server logs are not visible to a URL scan.",

@@ -1,12 +1,12 @@
 Page 880px: background #ffffff
   Section 880px: background #14181f
-    Text 832px "ReproPack · engineering report RP-16-202611291544"
+    Text 832px "ReproPack · engineering report RP-16-202611291858"
   Section 880px: background #e8eefc
     Text 832px "This project is marked as a test fixture: a deliberately defective site used fo…"
   Section 880px
     Text 832px "High RP-16 · Open · Broken-link"
-    Heading h1 832px "Broken link: http://127.0.0.1:42361/server-error (HTTP 500)"
-    Text 832px "http://127.0.0.1:42361/server-error returned HTTP 500. Linked from 1 page(s)."
+    Heading h1 832px "Broken link: http://127.0.0.1:42807/server-error (HTTP 500)"
+    Text 832px "http://127.0.0.1:42807/server-error returned HTTP 500. Linked from 1 page(s)."
   Section 880px
     Heading h2 832px "Record"
     Table 832px
@@ -21,10 +21,10 @@ Page 880px: background #ffffff
         TableCell 652px "1"
       TableRow 832px
         TableCell 180px "First seen (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
       TableRow 832px
         TableCell 180px "Last seen (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
       TableRow 832px
         TableCell 180px "Source events"
         TableCell 652px "2"
@@ -45,7 +45,7 @@ Page 880px: background #ffffff
         TableCell 652px "Not measured (no frontend SDK events)"
       TableRow 832px
         TableCell 180px "Report generated (UTC)"
-        TableCell 652px "2026-11-29 15:44 UTC"
+        TableCell 652px "2026-11-29 18:58 UTC"
   Section 880px
     Heading h2 832px "Severity and activity"
     Column 832px: desktop only
@@ -70,8 +70,8 @@ Page 880px: background #ffffff
           Column 170px
             Text 170px "Observed span"
           Row 650px: 2 side by side
-            Text 325px "2026-11-29 15:44 UTC"
-            Text 325px "2026-11-29 15:44 UTC"
+            Text 325px "2026-11-29 18:58 UTC"
+            Text 325px "2026-11-29 18:58 UTC"
     Column 832px: phones only
       Column 832px
         Svg 327px (5 shapes)
@@ -89,35 +89,35 @@ Page 880px: background #ffffff
           Column 120px
             Text 120px "Observed span"
           Row 700px: 2 side by side
-            Text 350px "2026-11-29 15:44 UTC"
-            Text 350px "2026-11-29 15:44 UTC"
+            Text 350px "2026-11-29 18:58 UTC"
+            Text 350px "2026-11-29 18:58 UTC"
   Section 880px
     Column 832px
       Heading h2 832px "Observed and expected behaviour"
       Text 832px "Observed"
-      Text 832px "http://127.0.0.1:42361/server-error returned HTTP 500. Linked from 1 page(s)."
+      Text 832px "http://127.0.0.1:42807/server-error returned HTTP 500. Linked from 1 page(s)."
       Text 832px "Expected"
       Text 832px "Same-origin links resolve to a 2xx page."
     Column 832px
       Heading h2 832px "Evidence (2)"
       Column 832px: background #f4f6f9
         Text 810px "Linked page response (followed by the scanner)"
-        Text 810px "evd_64329e2988c5405f · http-response · source: ReproPack scanner (Playwright); …"
-        Text 810px "http://127.0.0.1:42361/server-error"
-        Text 810px "http://127.0.0.1:42361/server-error HTTP 500"
+        Text 810px "evd_51dcce55dd084cbb · http-response · source: ReproPack scanner (Playwright); …"
+        Text 810px "http://127.0.0.1:42807/server-error"
+        Text 810px "http://127.0.0.1:42807/server-error HTTP 500"
       Column 832px: background #f4f6f9
         Text 810px "Linked page response (followed by the scanner)"
-        Text 810px "evd_e7743933fcc74065 · http-response · source: ReproPack scanner (Playwright); …"
-        Text 810px "http://127.0.0.1:42361/server-error"
-        Text 810px "http://127.0.0.1:42361/server-error HTTP 500"
+        Text 810px "evd_815f8f797ca144c2 · http-response · source: ReproPack scanner (Playwright); …"
+        Text 810px "http://127.0.0.1:42807/server-error"
+        Text 810px "http://127.0.0.1:42807/server-error HTTP 500"
     Column 832px
       Heading h2 832px "Timeline"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "broken-link on /server-error (ReproPack scanner (Playwright))"
         Text 78px "Observed"
       Row 832px: 3 side by side, stacked on phones
-        Text 150px "2026-11-29 15:44 UTC"
+        Text 150px "2026-11-29 18:58 UTC"
         Text 584px "broken-link on /server-error (ReproPack scanner (Playwright))"
         Text 78px "Observed"
     Column 832px
@@ -125,13 +125,13 @@ Page 880px: background #ffffff
       Text 832px "Steps are derived from what the scanner actually did (navigation and inspection…"
       Row 832px: 2 side by side, stacked on phones
         Text 22px "1."
-        Text 802px "Open http://127.0.0.1:42361/server-error in a desktop browser (the scanner used…"
+        Text 802px "Open http://127.0.0.1:42807/server-error in a desktop browser (the scanner used…"
       Row 832px: 2 side by side, stacked on phones
         Text 22px "2."
         Text 802px "Wait for the page's load event to complete."
       Row 832px: 2 side by side, stacked on phones
         Text 22px "3."
-        Text 802px "Follow the link to http://127.0.0.1:42361/server-error."
+        Text 802px "Follow the link to http://127.0.0.1:42807/server-error."
     Column 832px
       Heading h2 832px "Missing information"
       Row 832px: 2 side by side, stacked on phones
@@ -175,10 +175,10 @@ Page 880px: background #ffffff
       Text 832px "Sources"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
-        Text 812px "Scan scn_1507e65dc93f4b7a (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
+        Text 812px "Scan scn_7f228cd5837242c1 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
-        Text 812px "Scan scn_a416ef8adb5447a5 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
+        Text 812px "Scan scn_d591a0c434f84409 (0.1.0, Chromium 158.0.8127.36), started 2026-11-29 1…"
       Text 832px "Limitations"
       Row 832px: 2 side by side, stacked on phones
         Text 12px "•"
@@ -205,5 +205,5 @@ Page 880px: background #ffffff
     Row 832px: 1 side by side, stacked on phones
       Column 832px
         Text 832px "Record"
-        Text 832px "RP-16-202611291544"
+        Text 832px "RP-16-202611291858"
     Text 832px "Generated by ReproPack from one canonical issue record. Observed, correlated, i…"

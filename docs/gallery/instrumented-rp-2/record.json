@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "reportId": "RP-2-202611291544",
-  "generatedAt": "2026-11-29 15:44 UTC",
-  "generatedAtIso": "2026-11-29T15:44:57.898Z",
+  "reportId": "RP-2-202611291858",
+  "generatedAt": "2026-11-29 18:58 UTC",
+  "generatedAtIso": "2026-11-29T18:58:44.616Z",
   "appUrl": "https://datwebguy.github.io/repropack",
   "issueUrl": "https://datwebguy.github.io/repropack/gallery/instrumented-rp-2/page.html",
   "project": {
-    "id": "prj_fdbbb7077fb44601",
+    "id": "prj_4a56edcad704483c",
     "name": "Synthetic instrumented fixture",
-    "baseUrl": "http://127.0.0.1:4698",
+    "baseUrl": "http://127.0.0.1:4690",
     "environment": "test",
     "targetKind": "test-fixture"
   },
   "issue": {
-    "id": "iss_0f3611a65492426b",
+    "id": "iss_e93590b1e3294206",
     "shortId": "RP-2",
     "title": "GET /api/orders failed in a browser session (SDK, HTTP 503)",
     "category": "network-failure",
@@ -21,8 +21,8 @@
     "status": "open",
     "confidence": "high",
     "verification": "observed",
-    "firstSeenAt": "2026-11-29 15:44 UTC",
-    "lastSeenAt": "2026-11-29 15:44 UTC",
+    "firstSeenAt": "2026-11-29 18:58 UTC",
+    "lastSeenAt": "2026-11-29 18:58 UTC",
     "eventCount": 3,
     "affectedUsers": "Not measured",
     "affectedSessions": "3 anonymous SDK session(s)",
@@ -43,66 +43,66 @@
   ],
   "evidence": [
     {
-      "id": "evd_bdc8c2cc23a14888",
+      "id": "evd_2d371376525e41fc",
       "label": "Failed request reported by the frontend SDK",
       "kind": "sdk-event",
       "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
-      "capturedAt": "2026-11-29 15:44 UTC",
+      "capturedAt": "2026-11-29 18:58 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"iwrqu4ui6qmx20f7sn\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"klcxzuv2g0fmx27ciqy\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     },
     {
-      "id": "evd_4dd291f27f9b45c0",
+      "id": "evd_c92ac864493947b9",
       "label": "Failed request reported by the frontend SDK",
       "kind": "sdk-event",
       "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
-      "capturedAt": "2026-11-29 15:44 UTC",
+      "capturedAt": "2026-11-29 18:58 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"2j0apqviwo4mx20f9s6\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"h9s521od5qtmx27ckqf\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     },
     {
-      "id": "evd_3cb11d566ab34043",
+      "id": "evd_0572e9f567ae4ac1",
       "label": "Failed request reported by the frontend SDK",
       "kind": "sdk-event",
       "source": "Frontend SDK (browser session); method: repropack-js SDK (repropack-js/0.1.0) in a browser session",
-      "capturedAt": "2026-11-29 15:44 UTC",
+      "capturedAt": "2026-11-29 18:58 UTC",
       "location": "/",
       "redaction": "query-scrubbed",
-      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"d0aioqtz0hmx20fbre\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/orders\",\"status\":503,\"error\":null,\"route\":\"/\",\"sessionId\":\"9e3rpek5b0wmx27cmp8\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\"}"
     }
   ],
   "timeline": [
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "sdk-failed-request on /",
       "source": "Frontend SDK (browser session)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "sdk-failed-request on /",
       "source": "Frontend SDK (browser session)",
       "basis": "observed"
     },
     {
-      "at": "2026-11-29 15:44 UTC",
+      "at": "2026-11-29 18:58 UTC",
       "label": "sdk-failed-request on /",
       "source": "Frontend SDK (browser session)",
       "basis": "observed"
     }
   ],
   "activity": {
-    "from": "2026-11-29 15:44 UTC",
-    "to": "2026-11-29 15:44 UTC",
+    "from": "2026-11-29 18:58 UTC",
+    "to": "2026-11-29 18:58 UTC",
     "marks": [
       {
         "position": 0,
         "source": "frontend-sdk"
       },
       {
-        "position": 0.4998046875,
+        "position": 0.5014679976512038,
         "source": "frontend-sdk"
       },
       {
@@ -132,16 +132,16 @@
   ],
   "related": [
     {
-      "shortId": "RP-1",
-      "title": "Backend error span: GET /api/orders",
-      "relation": "correlated",
-      "reason": "Same URL path /api/orders within 0 s across different sources (frontend-sdk / otlp-trace). Correlated by path and time only; not proven causal."
-    },
-    {
       "shortId": "RP-4",
       "title": "GET /api/orders returned HTTP 503",
       "relation": "correlated",
       "reason": "Same URL path /api/orders within 8 s across different sources (frontend-sdk / scanner). Correlated by path and time only; not proven causal."
+    },
+    {
+      "shortId": "RP-1",
+      "title": "Backend error span: GET /api/orders",
+      "relation": "correlated",
+      "reason": "Same URL path /api/orders within 0 s across different sources (frontend-sdk / otlp-trace). Correlated by path and time only; not proven causal."
     }
   ],
   "sources": [
