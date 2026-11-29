@@ -1,187 +1,372 @@
 import { useMemo, useState } from "react";
-import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
-import { api, fmtTime, SEVERITIES, STATUSES } from "../api.js";
-import { Basis, CopyBox, Panel, Sev, State, useLoad } from "../ui.js";
+import { Link, Route, Routes, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
+import { Bug, CheckCircle2, Copy, FlaskConical, KeyRound, Loader2, Play, Plug, Radar, RotateCw, Search, ServerCog, ShieldAlert, Trash2, Globe, Code2 } from "lucide-react";
+import { api, useLoad } from "../lib/api.js";
+import { ago, cn, fmtTime, SEVERITIES, STATUSES } from "../lib/utils.js";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Input, Label, Select, Tip } from "../components/ui/primitives.js";
+import { DataTable } from "../components/data-table.js";
+import { BasisBadge, Empty, ErrorBox, KV, LoadingRows, PageHeader, SeverityBadge, SeverityBar, Stat, StatusLabel, SEV_LABEL } from "../components/domain.js";
+
+const SEV_RANK = (s: string) => SEVERITIES.indexOf(s as any);
 
 export function ProjectLayout() {
   const { id } = useParams();
-  const { data: p, error, loading, reload } = useLoad<any>(`/api/projects/${id}`, [], (d) => (d.stats.lastScan && ["queued", "running"].includes(d.stats.lastScan.status) ? 2000 : null));
-  if (loading || error || !p) return <State loading={loading} error={error}><></></State>;
+  const { data: p, error, loading, reload } = useLoad<any>(`/api/projects/${id}`, (d) => (d.stats.lastScan && ["queued", "running"].includes(d.stats.lastScan.status) ? 2000 : null));
+  if (error) return <ErrorBox message={error} />;
+  if (loading || !p) return <LoadingRows />;
   return (
     <>
-      <div className="crumbs"><Link to="/projects">Projects</Link> / {p.name}</div>
-      <div className="head">
-        <div>
-          <h1>{p.name} {p.targetKind === "test-fixture" ? <span className="tag warn" title="A deliberately defective test site, not a real application">test fixture</span> : null}</h1>
-          <div className="sub"><span className="mono">{p.baseUrl}</span> · {p.environment} · scan authorisation confirmed by {p.authorisationConfirmedBy} on {fmtTime(p.authorisationConfirmedAt)}</div>
-        </div>
-      </div>
-      <div className="tabs" role="tablist">
-        <NavLink end to={`/projects/${id}`}>Overview</NavLink>
-        <NavLink to={`/projects/${id}/issues`}>Issues <span className="note">{p.stats.openIssues}</span></NavLink>
-        <NavLink to={`/projects/${id}/integrations`}>Integrations</NavLink>
-        <NavLink to={`/projects/${id}/settings`}>Settings</NavLink>
-      </div>
+      <div className="mb-1 text-xs text-muted-foreground"><Link to="/projects" className="hover:text-foreground">Projects</Link> / {p.name}</div>
       <Routes>
         <Route index element={<Overview p={p} reload={reload} />} />
-        <Route path="issues" element={<Issues id={id!} />} />
+        <Route path="issues" element={<Issues p={p} />} />
+        <Route path="scans" element={<Scans p={p} reload={reload} />} />
         <Route path="integrations" element={<Integrations p={p} />} />
-        <Route path="settings" element={<Settings p={p} reload={reload} />} />
+        <Route path="settings" element={<SettingsPage p={p} reload={reload} />} />
       </Routes>
     </>
   );
 }
 
+function ProjectTitle({ p, actions }: { p: any; actions?: React.ReactNode }) {
+  return (
+    <PageHeader
+      meta={<>{p.targetKind === "test-fixture" ? <Tip content="A deliberately defective test site used for testing. Observations are real; the target is synthetic."><Badge className="border-sev-medium/40"><FlaskConical className="size-3" />test fixture</Badge></Tip> : null}<Badge>{p.environment}</Badge></>}
+      title={p.name}
+      description={<span className="inline-flex flex-wrap items-center gap-x-2"><span className="font-mono text-xs">{p.baseUrl}</span><span>· authorisation confirmed by {p.authorisationConfirmedBy} {ago(p.authorisationConfirmedAt)}</span></span>}
+      actions={actions}
+    />
+  );
+}
+
+function useRunScan(p: any, reload: () => void) {
+  const nav = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const running = p.stats.lastScan && ["queued", "running"].includes(p.stats.lastScan.status);
+  const button = (
+    <Button disabled={busy || running} onClick={async () => {
+      setBusy(true);
+      try {
+        const r = await api(`/api/projects/${p.id}/scans`, { method: "POST" });
+        toast.success("Scan started");
+        reload();
+        nav(`/scans/${r.id}`);
+      } catch (e) {
+        toast.error((e as Error).message);
+      } finally {
+        setBusy(false);
+      }
+    }}>
+      {running ? <Loader2 className="animate-spin" /> : <Play />}{running ? "Scan running" : "Run scan"}
+    </Button>
+  );
+  return button;
+}
+
 function Overview({ p, reload }: { p: any; reload: () => void }) {
   const nav = useNavigate();
-  const { data: scans, loading, error, reload: reloadScans } = useLoad<any[]>(`/api/projects/${p.id}/scans`, [p.stats.lastScan?.status], (d) => (d.some((s) => ["queued", "running"].includes(s.status)) ? 2000 : null));
-  const [err, setErr] = useState<string | null>(null);
-  const running = scans?.some((s) => ["queued", "running"].includes(s.status));
-  const cfg = p.scanConfig;
+  const runButton = useRunScan(p, reload);
+  const { data: scans } = useLoad<any[]>(`/api/projects/${p.id}/scans`);
+  const { data: issues } = useLoad<any[]>(`/api/projects/${p.id}/issues`);
+  const open = (issues ?? []).filter((i) => i.status === "open" || i.status === "investigating");
+  const top = [...open].sort((a, b) => SEV_RANK(a.severity) - SEV_RANK(b.severity) || b.eventCount - a.eventCount).slice(0, 6);
+  const last = scans?.find((s) => s.status === "completed");
+  const categories = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const i of open) m.set(i.category, (m.get(i.category) ?? 0) + 1);
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  }, [open]);
+  const sources = p.stats.sources;
   return (
-    <div style={{ display: "grid", gap: 14 }}>
-      <div className="grid2">
-        <Panel title="Scan" actions={<button className="primary" disabled={running} onClick={async () => { setErr(null); try { await api(`/api/projects/${p.id}/scans`, { method: "POST" }); reloadScans(); reload(); } catch (e) { setErr((e as Error).message); } }}>{running ? "Scan running…" : "Run scan"}</button>}>
-          <dl className="kv">
-            <dt>Scope</dt><dd className="mono">{new URL(p.baseUrl).origin} only</dd>
-            <dt>Limits</dt><dd>{cfg.maxPages} pages · depth {cfg.maxDepth} · {cfg.requestTimeoutMs / 1000}s per request · {cfg.totalTimeoutMs / 1000}s total</dd>
-            <dt>Viewports</dt><dd>{cfg.viewports.map((v: any) => `${v.name} ${v.width}×${v.height}`).join(", ")}</dd>
-            <dt>Behaviour</dt><dd>GET only · no forms · no login · robots.txt {cfg.respectRobots ? "honoured" : "ignored"}</dd>
-          </dl>
-          {err ? <div className="err" role="alert" style={{ marginTop: 8 }}>{err}</div> : null}
-        </Panel>
-        <Panel title="Open issues by severity">
-          {p.stats.totalIssues === 0 ? <div className="note">No issues recorded. Run a scan, or connect telemetry in Integrations.</div> : (
-            <div>{SEVERITIES.map((s) => <div key={s} className="row" style={{ marginBottom: 4 }}><Sev s={s} /> <Link to={`/projects/${p.id}/issues?severity=${s}`}>{p.stats.bySeverity[s]}</Link></div>)}</div>
-          )}
-        </Panel>
-      </div>
-      <Panel title="Data sources" flush>
-        <table>
-          <thead><tr><th>Source</th><th>Status</th><th>What it can see</th></tr></thead>
-          <tbody>
-            <tr><td>Website scanner</td><td><span className="tag ok">built in</span></td><td>Public pages from a browser's point of view: console, network, accessibility, layout, performance. Not server code, databases or logs.</td></tr>
-            <tr><td>Frontend SDK</td><td>{p.stats.sources.frontendSdk.connected ? <span className="tag ok">receiving · {p.stats.sources.frontendSdk.events} events · last {fmtTime(p.stats.sources.frontendSdk.lastEventAt)}</span> : <span className="tag">not connected</span>}</td><td>Uncaught errors, unhandled rejections and failed requests from real user browsers. <Link to={`/projects/${p.id}/integrations`}>Set up</Link></td></tr>
-            <tr><td>OpenTelemetry</td><td>{p.stats.sources.opentelemetry.connected ? <span className="tag ok">receiving · {p.stats.sources.opentelemetry.events} error records · last {fmtTime(p.stats.sources.opentelemetry.lastEventAt)}</span> : <span className="tag">not connected</span>}</td><td>Error spans and error logs your services export (OTLP/HTTP JSON). <Link to={`/projects/${p.id}/integrations`}>Set up</Link></td></tr>
-          </tbody>
-        </table>
-      </Panel>
-      <Panel title="Scan history" flush>
-        <State loading={loading} error={error} empty={scans?.length === 0} emptyTitle="No scans yet" emptyText="Run the first scan to collect real findings.">
-          <table>
-            <thead><tr><th>Scan</th><th>Status</th><th>Started</th><th>Finished</th><th className="num">Pages</th><th>Browser</th></tr></thead>
-            <tbody>
-              {scans?.map((s) => (
-                <tr key={s.id} style={{ cursor: "pointer" }} onClick={() => nav(`/scans/${s.id}`)}>
-                  <td><Link to={`/scans/${s.id}`} className="mono">{s.id}</Link></td>
-                  <td><span className={`tag ${s.status === "completed" ? "ok" : s.status === "failed" ? "bad" : ""}`}>{s.status}</span>{s.error ? <div className="err" style={{ fontSize: 12 }}>{s.error}</div> : null}</td>
-                  <td>{fmtTime(s.startedAt)}</td><td>{fmtTime(s.finishedAt)}</td>
-                  <td className="num">{s.coverage?.pagesVisited ?? "–"}</td><td className="note">{s.browserVersion ?? "–"}</td>
-                </tr>
+    <>
+      <ProjectTitle p={p} actions={<><Button variant="outline" onClick={() => nav(`/projects/${p.id}/issues`)}><Bug />Issues</Button>{runButton}</>} />
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
+          <CardHeader><CardTitle>Open issues</CardTitle><span className="text-xs text-muted-foreground">from stored issues · {p.stats.totalIssues} total</span></CardHeader>
+          <CardContent className="grid gap-5">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <Stat label="Open" value={p.stats.openIssues} />
+              <Stat label="Scans run" value={p.stats.scanCount} />
+              <Stat label="Pages in last scan" value={last?.coverage?.pagesVisited ?? "–"} hint={last ? ago(last.finishedAt) : "no completed scan"} />
+              <Stat label="Telemetry events" value={sources.frontendSdk.events + sources.opentelemetry.events} hint="SDK + OpenTelemetry" />
+            </div>
+            <SeverityBar counts={p.stats.bySeverity} />
+            {categories.length ? (
+              <div className="flex flex-wrap gap-1.5">
+                {categories.map(([c, n]) => <Link key={c} to={`/projects/${p.id}/issues?category=${c}`}><Badge className="hover:bg-muted">{c}<span className="tabular-nums text-foreground">{n}</span></Badge></Link>)}
+              </div>
+            ) : null}
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader><CardTitle>Data sources</CardTitle><Link to={`/projects/${p.id}/integrations`} className="text-xs text-accent hover:underline">Configure</Link></CardHeader>
+          <CardContent className="grid gap-3 text-[13px]">
+            <SourceRow icon={<Globe />} name="Website scanner" state="built in" ok detail="Public pages as a browser sees them" />
+            <SourceRow icon={<Code2 />} name="Frontend SDK" state={sources.frontendSdk.connected ? `${sources.frontendSdk.events} events · ${ago(sources.frontendSdk.lastEventAt)}` : "not connected"} ok={sources.frontendSdk.connected} detail="Errors and failed requests from real users" />
+            <SourceRow icon={<ServerCog />} name="OpenTelemetry" state={sources.opentelemetry.connected ? `${sources.opentelemetry.events} error records · ${ago(sources.opentelemetry.lastEventAt)}` : "not connected"} ok={sources.opentelemetry.connected} detail="Backend error spans and logs" />
+            {!sources.opentelemetry.connected ? <p className="flex gap-1.5 text-xs text-muted-foreground"><ShieldAlert className="mt-0.5 size-3.5 shrink-0" />Without backend telemetry, server-side behaviour is unknown. A URL scan cannot see it.</p> : null}
+          </CardContent>
+        </Card>
+        <Card className="lg:col-span-2">
+          <CardHeader><CardTitle>Highest-severity open issues</CardTitle><Link to={`/projects/${p.id}/issues`} className="text-xs text-accent hover:underline">View all</Link></CardHeader>
+          {top.length === 0 ? <Empty icon={<CheckCircle2 />} title={issues ? "No open issues" : "Loading…"}>{p.stats.scanCount === 0 ? "Run the first scan to collect real findings." : "Nothing open in the stored data."}</Empty> : (
+            <ul className="divide-y">
+              {top.map((i) => (
+                <li key={i.id}>
+                  <Link to={`/issues/${i.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-muted/60">
+                    <SeverityBadge s={i.severity} />
+                    <span className="w-14 shrink-0 font-mono text-xs text-muted-foreground">{i.shortId}</span>
+                    <span className="min-w-0 flex-1 truncate text-[13px]">{i.title}</span>
+                    <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">{i.eventCount} ev · {i.affectedRoutes.length} route{i.affectedRoutes.length === 1 ? "" : "s"}</span>
+                  </Link>
+                </li>
               ))}
-            </tbody>
-          </table>
-        </State>
-      </Panel>
+            </ul>
+          )}
+        </Card>
+        <Card>
+          <CardHeader><CardTitle>Recent scans</CardTitle><Link to={`/projects/${p.id}/scans`} className="text-xs text-accent hover:underline">History</Link></CardHeader>
+          {!scans?.length ? <Empty icon={<Radar />} title="No scans yet">Run a scan to collect findings.</Empty> : (
+            <ul className="divide-y">
+              {scans.slice(0, 6).map((s) => (
+                <li key={s.id}>
+                  <Link to={`/scans/${s.id}`} className="flex items-center gap-2 px-4 py-2.5 text-[13px] hover:bg-muted/60">
+                    <ScanStatus s={s.status} />
+                    <span className="text-muted-foreground">{ago(s.startedAt ?? s.finishedAt)}</span>
+                    <span className="ml-auto tabular-nums text-xs text-muted-foreground">{s.coverage ? `${s.coverage.pagesVisited} pages` : ""}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+    </>
+  );
+}
+
+function SourceRow({ icon, name, state, ok, detail }: { icon: React.ReactNode; name: string; state: string; ok: boolean; detail: string }) {
+  return (
+    <div className="flex items-start gap-2.5">
+      <span className="mt-0.5 text-muted-foreground [&_svg]:size-4">{icon}</span>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2 font-medium">{name}<span className={cn("size-1.5 rounded-full", ok ? "bg-ok" : "bg-muted-foreground/40")} /></div>
+        <div className="text-xs text-muted-foreground">{state} · {detail}</div>
+      </div>
     </div>
   );
 }
 
-function Issues({ id }: { id: string }) {
+export function ScanStatus({ s }: { s: string }) {
+  const map: Record<string, string> = { completed: "text-ok border-ok/30 bg-ok/8", failed: "text-sev-critical border-sev-critical/30 bg-sev-critical/8", running: "text-accent border-accent/30 bg-accent/8", queued: "text-accent border-accent/30", stopped: "text-muted-foreground" };
+  return <Badge className={cn("capitalize", map[s])}>{s === "running" ? <Loader2 className="size-3 animate-spin" /> : null}{s}</Badge>;
+}
+
+function Issues({ p }: { p: any }) {
   const nav = useNavigate();
-  const q0 = new URLSearchParams(window.location.search);
-  const [status, setStatus] = useState(q0.get("status") ?? "");
-  const [severity, setSeverity] = useState(q0.get("severity") ?? "");
+  const [params, setParams] = useSearchParams();
+  const status = params.get("status") ?? "active";
+  const severity = params.get("severity") ?? "all";
+  const category = params.get("category") ?? "all";
   const [q, setQ] = useState("");
-  const qs = useMemo(() => new URLSearchParams(Object.entries({ status, severity, q }).filter(([, v]) => v)).toString(), [status, severity, q]);
-  const { data, error, loading } = useLoad<any[]>(`/api/projects/${id}/issues?${qs}`);
-  const [cursor, setCursor] = useState(0);
+  const { data, error, loading } = useLoad<any[]>(`/api/projects/${p.id}/issues`);
+  const set = (k: string, v: string) => {
+    const n = new URLSearchParams(params);
+    n.set(k, v);
+    setParams(n, { replace: true });
+  };
+  const all = data ?? [];
+  const byStatus = (i: any) => (status === "active" ? i.status === "open" || i.status === "investigating" : status === "all" ? true : i.status === status);
+  const rows = all.filter((i) => byStatus(i) && (severity === "all" || i.severity === severity) && (category === "all" || i.category === category) && (!q || `${i.shortId} ${i.title} ${i.affectedRoutes.join(" ")}`.toLowerCase().includes(q.toLowerCase())));
+  const cats = [...new Set(all.map((i) => i.category))].sort();
+  const count = (s: string) => all.filter((i) => (s === "active" ? i.status === "open" || i.status === "investigating" : s === "all" ? true : i.status === s)).length;
   return (
     <>
-      <div className="row" style={{ marginBottom: 10 }} onKeyDown={(e) => {
-        const t = e.target as HTMLElement;
-        if (t.tagName === "INPUT" || t.tagName === "SELECT") return;
-        if (e.key === "j") setCursor((c) => Math.min(c + 1, (data?.length ?? 1) - 1));
-        if (e.key === "k") setCursor((c) => Math.max(c - 1, 0));
-        if (e.key === "Enter" && data?.[cursor]) nav(`/issues/${data[cursor].id}`);
-      }} tabIndex={0} aria-label="Issue filters. Press j and k to move, Enter to open.">
-        <input type="text" placeholder="Search title, id or route" aria-label="Search issues" value={q} onChange={(e) => setQ(e.target.value)} style={{ width: 260 }} />
-        <select aria-label="Severity" value={severity} onChange={(e) => setSeverity(e.target.value)}><option value="">All severities</option>{SEVERITIES.map((s) => <option key={s}>{s}</option>)}</select>
-        <select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">All statuses</option>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
-        <span className="note">{data ? `${data.length} issue(s)` : ""} · <kbd>j</kbd> <kbd>k</kbd> move · <kbd>Enter</kbd> open</span>
+      <ProjectTitle p={p} />
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div className="inline-flex h-8 items-center gap-0.5 rounded-md bg-muted p-0.5" role="tablist" aria-label="Status">
+          {["active", ...STATUSES, "all"].map((s) => (
+            <button key={s} role="tab" aria-selected={status === s} onClick={() => set("status", s)} className={cn("h-7 rounded px-2.5 text-[13px] capitalize text-muted-foreground cursor-pointer", status === s && "bg-card text-foreground shadow-xs")}>
+              {s} <span className="tabular-nums text-xs opacity-70">{count(s)}</span>
+            </button>
+          ))}
+        </div>
+        <div className="relative w-64">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <Input className="pl-8" placeholder="Search title, id, route" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search issues" />
+        </div>
+        <Select label="Severity" value={severity} onValueChange={(v) => set("severity", v)} options={[{ value: "all", label: "All severities" }, ...SEVERITIES.map((s) => ({ value: s, label: SEV_LABEL[s] }))]} className="w-36" />
+        <Select label="Category" value={category} onValueChange={(v) => set("category", v)} options={[{ value: "all", label: "All categories" }, ...cats.map((c) => ({ value: c, label: c }))]} className="w-44" />
+        <span className="ml-auto text-xs text-muted-foreground">{rows.length} of {all.length}</span>
       </div>
-      <Panel flush>
-        <State loading={loading} error={error} empty={data?.length === 0} emptyTitle="No issues match" emptyText="Issues appear after a scan or when telemetry reports errors.">
-          <div className="tablewrap">
-            <table>
-              <thead><tr><th>Severity</th><th>Issue</th><th>Category</th><th>Status</th><th>Confidence</th><th className="num">Events</th><th className="num">Routes</th><th>Last seen</th></tr></thead>
-              <tbody>
-                {data?.map((i, n) => (
-                  <tr key={i.id} className={n === cursor ? "sel" : ""} onClick={() => nav(`/issues/${i.id}`)} style={{ cursor: "pointer" }}>
-                    <td><Sev s={i.severity} /></td>
-                    <td><Link to={`/issues/${i.id}`}><b>{i.shortId}</b> {i.title}</Link></td>
-                    <td className="note">{i.category}</td><td>{i.status}</td><td>{i.confidence}</td>
-                    <td className="num">{i.eventCount}</td><td className="num">{i.affectedRoutes.length}</td><td className="note">{fmtTime(i.lastSeenAt)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </State>
-      </Panel>
+      <Card>
+        {error ? <div className="p-4"><ErrorBox message={error} /></div> : loading ? <LoadingRows /> : rows.length === 0 ? (
+          <Empty icon={<Bug />} title={all.length ? "No issues match these filters" : "No issues recorded"}>{all.length ? "Change the filters above." : "Issues appear after a scan, or when connected telemetry reports errors."}</Empty>
+        ) : (
+          <DataTable
+            label="Issues"
+            data={rows}
+            rowKey={(i) => i.id}
+            onOpen={(i) => nav(`/issues/${i.id}`)}
+            initialSort={[{ id: "severity", desc: false }]}
+            columns={[
+              { id: "severity", header: "Severity", sortValue: (i) => SEV_RANK(i.severity), cell: (i) => <SeverityBadge s={i.severity} />, className: "w-24" },
+              { id: "id", header: "ID", sortValue: (i) => Number(i.shortId.replace(/\D/g, "")), cell: (i) => <span className="font-mono text-xs text-muted-foreground">{i.shortId}</span>, className: "w-16" },
+              { id: "title", header: "Issue", sortValue: (i) => i.title, cell: (i) => (
+                <div className="min-w-0">
+                  <div className="font-medium [overflow-wrap:anywhere]">{i.title}</div>
+                  <div className="truncate font-mono text-[11.5px] text-muted-foreground">{i.affectedRoutes.slice(0, 3).join("  ")}{i.affectedRoutes.length > 3 ? `  +${i.affectedRoutes.length - 3}` : ""}</div>
+                </div>
+              ) },
+              { id: "category", header: "Category", sortValue: (i) => i.category, cell: (i) => <span className="text-muted-foreground">{i.category}</span> },
+              { id: "status", header: "Status", sortValue: (i) => i.status, cell: (i) => <StatusLabel s={i.status} /> },
+              { id: "confidence", header: "Confidence", sortValue: (i) => ["high", "medium", "low"].indexOf(i.confidence), cell: (i) => <span className="capitalize text-muted-foreground">{i.confidence}</span> },
+              { id: "events", header: "Events", align: "right", sortValue: (i) => i.eventCount, cell: (i) => i.eventCount },
+              { id: "last", header: "Last seen", sortValue: (i) => i.lastSeenAt, cell: (i) => <span className="whitespace-nowrap text-muted-foreground">{ago(i.lastSeenAt)}</span> },
+            ]}
+          />
+        )}
+      </Card>
+      <p className="mt-2 text-xs text-muted-foreground">Tip: focus the table and use <kbd className="font-mono">j</kbd>/<kbd className="font-mono">k</kbd> to move, Enter to open. <kbd className="font-mono">⌘K</kbd> searches everything.</p>
     </>
+  );
+}
+
+function Scans({ p, reload }: { p: any; reload: () => void }) {
+  const nav = useNavigate();
+  const runButton = useRunScan(p, reload);
+  const { data, error, loading } = useLoad<any[]>(`/api/projects/${p.id}/scans`, (d) => (d.some((s) => ["queued", "running"].includes(s.status)) ? 2000 : null));
+  const cfg = p.scanConfig;
+  return (
+    <>
+      <ProjectTitle p={p} actions={runButton} />
+      <Card className="mb-4">
+        <CardHeader><CardTitle>Scan scope and limits</CardTitle><Link to={`/projects/${p.id}/settings`} className="text-xs text-accent hover:underline">Edit</Link></CardHeader>
+        <CardContent>
+          <KV rows={[
+            ["Scope", <span className="font-mono text-xs">{new URL(p.baseUrl).origin} only</span>],
+            ["Limits", `${cfg.maxPages} pages · depth ${cfg.maxDepth} · ${cfg.requestTimeoutMs / 1000}s per request · ${cfg.totalTimeoutMs / 1000}s total`],
+            ["Viewports", cfg.viewports.map((v: any) => `${v.name} ${v.width}×${v.height}`).join(", ")],
+            ["Behaviour", `GET only · no forms · no login · robots.txt ${cfg.respectRobots ? "honoured" : "ignored"} · state-changing requests blocked`],
+          ]} />
+        </CardContent>
+      </Card>
+      <Card>
+        {error ? <div className="p-4"><ErrorBox message={error} /></div> : loading ? <LoadingRows /> : !data?.length ? <Empty icon={<Radar />} title="No scans yet" action={runButton}>Each scan is a real, bounded browser inspection of the approved origin.</Empty> : (
+          <DataTable
+            label="Scans"
+            data={data}
+            rowKey={(s) => s.id}
+            onOpen={(s) => nav(`/scans/${s.id}`)}
+            initialSort={[{ id: "started", desc: true }]}
+            columns={[
+              { id: "status", header: "Status", sortValue: (s) => s.status, cell: (s) => <ScanStatus s={s.status} /> },
+              { id: "started", header: "Started", sortValue: (s) => s.startedAt ?? "", cell: (s) => fmtTime(s.startedAt) },
+              { id: "dur", header: "Duration", align: "right", sortValue: (s) => (s.finishedAt && s.startedAt ? Date.parse(s.finishedAt) - Date.parse(s.startedAt) : 0), cell: (s) => (s.finishedAt && s.startedAt ? `${Math.round((Date.parse(s.finishedAt) - Date.parse(s.startedAt)) / 1000)}s` : "–") },
+              { id: "pages", header: "Pages", align: "right", sortValue: (s) => s.coverage?.pagesVisited ?? 0, cell: (s) => s.coverage?.pagesVisited ?? "–" },
+              { id: "links", header: "Links checked", align: "right", sortValue: (s) => s.coverage?.linksChecked ?? 0, cell: (s) => s.coverage?.linksChecked ?? "–" },
+              { id: "browser", header: "Browser", cell: (s) => <span className="text-muted-foreground">{s.browserVersion ?? "–"}</span> },
+              { id: "err", header: "Error", cell: (s) => (s.error ? <span className="text-sev-critical">{s.error}</span> : null) },
+            ]}
+          />
+        )}
+      </Card>
+    </>
+  );
+}
+
+function CopyBlock({ text, label }: { text: string; label: string }) {
+  return (
+    <div className="group relative">
+      <pre className="overflow-x-auto rounded-md border bg-muted/60 p-3 pr-12 font-mono text-xs leading-relaxed whitespace-pre-wrap break-all">{text}</pre>
+      <Button variant="outline" size="icon" className="absolute right-2 top-2 size-7" aria-label={`Copy ${label}`} onClick={() => navigator.clipboard?.writeText(text).then(() => toast.success(`${label} copied`))}><Copy /></Button>
+    </div>
   );
 }
 
 function Integrations({ p }: { p: any }) {
   const origin = window.location.origin;
   const [key, setKey] = useState<string | null>(null);
-  const k = key ?? "rpk_YOUR_KEY";
+  const k = key ?? `${p.ingestKeyPrefix}… (rotate to reveal a new key)`;
+  const s = p.stats.sources;
   return (
-    <div style={{ display: "grid", gap: 14 }}>
-      <div className="callout">A public URL scan cannot see private server code, databases, internal APIs or server logs. Backend visibility needs the instrumentation below. ReproPack stores only what is listed here.</div>
-      <Panel title="Ingest key" actions={<button onClick={async () => { if (!confirm("Rotate the ingest key? The old key stops working immediately.")) return; const r = await api(`/api/projects/${p.id}/rotate-ingest-key`, { method: "POST" }); setKey(r.ingestKey); }}>Rotate key</button>}>
-        <div className="note">Current key starts with <code>{p.ingestKeyPrefix}</code>. Only a hash is stored, so the key cannot be shown again; rotate to get a new one.</div>
-        {key ? <div style={{ marginTop: 8 }}><CopyBox text={key} /><div className="note">Shown once. Copy it now.</div></div> : null}
-      </Panel>
-      <Panel title={<>Frontend SDK {p.stats.sources.frontendSdk.connected ? <span className="tag ok">receiving</span> : <span className="tag">not connected</span>}</>}>
-        <p style={{ marginTop: 0 }}>Records uncaught errors, unhandled promise rejections and failed fetch/XHR requests from real browsers. Accepted only from <code>{new URL(p.baseUrl).origin}</code>.</p>
-        <CopyBox text={`<script src="${origin}/sdk/repropack.js" data-key="${k}" defer></script>`} />
-        <dl className="kv" style={{ marginTop: 10 }}>
-          <dt>Collected</dt><dd>Error name and message (secrets scrubbed, 300 chars), top 2 stack lines, page path without query or hash, request method + path + status, a random per-tab session id.</dd>
-          <dt>Never collected</dt><dd>Cookies, tokens, headers, request or response bodies, form values, user ids.</dd>
-          <dt>Opt-out</dt><dd><code>window.__REPROPACK_OPTOUT__ = true</code>, <code>localStorage["repropack-optout"] = "1"</code>, or Do Not Track.</dd>
-          <dt>Limits</dt><dd>20 events per page view; 240 events per minute per project.</dd>
-        </dl>
-      </Panel>
-      <Panel title={<>OpenTelemetry (OTLP/HTTP JSON) {p.stats.sources.opentelemetry.connected ? <span className="tag ok">receiving</span> : <span className="tag">not connected</span>}</>}>
-        <p style={{ marginTop: 0 }}>Export error spans and error logs from your services. Only spans with error status (or HTTP 5xx) and log records at ERROR or above are stored, as an allowlist of fields. Protobuf is not supported; use the JSON exporter.</p>
-        <CopyBox text={`OTEL_EXPORTER_OTLP_ENDPOINT=${origin}\nOTEL_EXPORTER_OTLP_PROTOCOL=http/json\nOTEL_EXPORTER_OTLP_HEADERS=x-repropack-key=${k}`} />
-        <div className="note" style={{ marginTop: 8 }}>The endpoint receives <code>POST /v1/traces</code> and <code>POST /v1/logs</code>. Backend issues are linked to browser issues only when they share a trace id, or concern the same URL path within 120 seconds, and are labelled correlated, never causal.</div>
-      </Panel>
-    </div>
+    <>
+      <ProjectTitle p={p} />
+      <div className="grid gap-4">
+        <div className="flex gap-2 rounded-md border bg-accent-soft/60 px-3 py-2 text-[13px]"><ShieldAlert className="mt-0.5 size-4 shrink-0 text-accent" />A public URL scan cannot see private server code, databases, internal APIs or server logs. Backend visibility needs the instrumentation below, and ReproPack stores only the fields listed.</div>
+        <Card>
+          <CardHeader><CardTitle className="flex items-center gap-2"><KeyRound className="size-4" />Ingest key</CardTitle>
+            <Button variant="outline" size="sm" onClick={async () => { if (!confirm("Rotate the ingest key? The old key stops working immediately.")) return; const r = await api(`/api/projects/${p.id}/rotate-ingest-key`, { method: "POST" }); setKey(r.ingestKey); toast.success("New key generated. Copy it now."); }}><RotateCw />Rotate key</Button>
+          </CardHeader>
+          <CardContent className="grid gap-2 text-[13px]">
+            <p className="text-muted-foreground">Current key starts with <code className="font-mono">{p.ingestKeyPrefix}</code>. Only its hash is stored, so it can never be shown again; rotate to get a new one.</p>
+            {key ? <CopyBlock text={key} label="Ingest key" /> : null}
+          </CardContent>
+        </Card>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Card>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Code2 className="size-4" />Frontend SDK</CardTitle><Badge className={s.frontendSdk.connected ? "text-ok border-ok/30" : ""}>{s.frontendSdk.connected ? `receiving · last ${ago(s.frontendSdk.lastEventAt)}` : "not connected"}</Badge></CardHeader>
+            <CardContent className="grid gap-3 text-[13px]">
+              <p className="text-muted-foreground">Add to every page. Accepted only from <code className="font-mono">{new URL(p.baseUrl).origin}</code>.</p>
+              <CopyBlock label="Snippet" text={`<script src="${origin}/sdk/repropack.js"\n        data-key="${k}" defer></script>`} />
+              <KV rows={[
+                ["Collected", "Error name and message (secrets scrubbed), 2 stack lines, page path without query, request method + path + status, a random per-tab session id"],
+                ["Never collected", "Cookies, tokens, headers, request/response bodies, form values, user ids"],
+                ["Opt-out", <code className="font-mono text-xs">window.__REPROPACK_OPTOUT__ = true</code>],
+                ["Limits", "20 events per page view; 240 per minute per project"],
+              ]} />
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader><CardTitle className="flex items-center gap-2"><ServerCog className="size-4" />OpenTelemetry (OTLP/HTTP JSON)</CardTitle><Badge className={s.opentelemetry.connected ? "text-ok border-ok/30" : ""}>{s.opentelemetry.connected ? `receiving · last ${ago(s.opentelemetry.lastEventAt)}` : "not connected"}</Badge></CardHeader>
+            <CardContent className="grid gap-3 text-[13px]">
+              <p className="text-muted-foreground">Point any OpenTelemetry SDK or Collector at ReproPack. Only error spans (ERROR status or HTTP 5xx) and ERROR+ log records are stored.</p>
+              <CopyBlock label="Environment" text={`OTEL_EXPORTER_OTLP_ENDPOINT=${origin}\nOTEL_EXPORTER_OTLP_PROTOCOL=http/json\nOTEL_EXPORTER_OTLP_HEADERS=x-repropack-key=${k}`} />
+              <KV rows={[
+                ["Endpoints", <code className="font-mono text-xs">POST /v1/traces, POST /v1/logs</code>],
+                ["Not supported", "Protobuf encoding (returns 415)"],
+                ["Correlation", <span className="inline-flex flex-wrap items-center gap-1">Shared trace id, or same URL path within 120 s <BasisBadge b="correlated" /></span>],
+              ]} />
+            </CardContent>
+          </Card>
+        </div>
+        <Card>
+          <CardHeader><CardTitle className="flex items-center gap-2"><Plug className="size-4" />Not yet available</CardTitle></CardHeader>
+          <CardContent className="text-[13px] text-muted-foreground">GitHub/GitLab/Jira issue export, Slack posting and CI-triggered scans are planned and not implemented. Reports can be downloaded and attached by hand.</CardContent>
+        </Card>
+      </div>
+    </>
   );
 }
 
-function Settings({ p, reload }: { p: any; reload: () => void }) {
+function SettingsPage({ p, reload }: { p: any; reload: () => void }) {
   const nav = useNavigate();
-  const [cfg, setCfg] = useState({ maxPages: p.scanConfig.maxPages, maxDepth: p.scanConfig.maxDepth });
-  const [msg, setMsg] = useState<string | null>(null);
+  const [cfg, setCfg] = useState({ maxPages: p.scanConfig.maxPages, maxDepth: p.scanConfig.maxDepth, name: p.name, environment: p.environment });
   return (
-    <div style={{ display: "grid", gap: 14, maxWidth: 640 }}>
-      <Panel title="Scan limits">
-        <div className="row">
-          <label className="f">Max pages (1-25)<input type="number" min={1} max={25} value={cfg.maxPages} onChange={(e) => setCfg({ ...cfg, maxPages: Number(e.target.value) })} /></label>
-          <label className="f">Depth (0-3)<input type="number" min={0} max={3} value={cfg.maxDepth} onChange={(e) => setCfg({ ...cfg, maxDepth: Number(e.target.value) })} /></label>
-          <button style={{ alignSelf: "end" }} onClick={async () => { await api(`/api/projects/${p.id}`, { method: "PATCH", body: { scanConfig: { ...p.scanConfig, ...cfg } } }); setMsg("Saved."); reload(); }}>Save</button>
-        </div>
-        {msg ? <div className="note" role="status">{msg}</div> : null}
-      </Panel>
-      <Panel title="Data and retention">
-        <p style={{ marginTop: 0 }} className="note">Evidence and events are kept for 30 days, then deleted automatically. Deleting the project removes its scans, events, evidence files, issues and reports immediately.</p>
-        <button className="danger" onClick={async () => { if (!confirm(`Delete "${p.name}" and all of its data? This cannot be undone.`)) return; await api(`/api/projects/${p.id}`, { method: "DELETE" }); nav("/projects"); }}>Delete project and all evidence</button>
-      </Panel>
-      <Basis b="observed" />
-    </div>
+    <>
+      <ProjectTitle p={p} />
+      <div className="grid max-w-2xl gap-4">
+        <Card>
+          <CardHeader><CardTitle>Project and scan limits</CardTitle></CardHeader>
+          <CardContent className="grid gap-4">
+            <div className="grid grid-cols-2 gap-3">
+              <Label>Name<Input value={cfg.name} onChange={(e) => setCfg({ ...cfg, name: e.target.value })} /></Label>
+              <Label>Environment<Input value={cfg.environment} onChange={(e) => setCfg({ ...cfg, environment: e.target.value })} /></Label>
+              <Label>Max pages (1–25)<Input type="number" min={1} max={25} value={cfg.maxPages} onChange={(e) => setCfg({ ...cfg, maxPages: Number(e.target.value) })} /></Label>
+              <Label>Crawl depth (0–3)<Input type="number" min={0} max={3} value={cfg.maxDepth} onChange={(e) => setCfg({ ...cfg, maxDepth: Number(e.target.value) })} /></Label>
+            </div>
+            <div><Button onClick={async () => { await api(`/api/projects/${p.id}`, { method: "PATCH", body: { name: cfg.name, environment: cfg.environment, scanConfig: { ...p.scanConfig, maxPages: cfg.maxPages, maxDepth: cfg.maxDepth } } }); toast.success("Saved"); reload(); }}>Save changes</Button></div>
+          </CardContent>
+        </Card>
+        <Card className="border-sev-critical/30">
+          <CardHeader><CardTitle>Data and retention</CardTitle></CardHeader>
+          <CardContent className="grid gap-3 text-[13px]">
+            <p className="text-muted-foreground">Events and evidence are deleted automatically after 30 days. Deleting the project removes its scans, events, screenshots, issues and reports immediately.</p>
+            <div><Button variant="destructive" onClick={async () => { if (!confirm(`Delete "${p.name}" and all of its data? This cannot be undone.`)) return; await api(`/api/projects/${p.id}`, { method: "DELETE" }); toast.success("Project deleted"); nav("/projects"); }}><Trash2 />Delete project and all evidence</Button></div>
+          </CardContent>
+        </Card>
+      </div>
+    </>
   );
 }

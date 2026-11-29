@@ -1,50 +1,55 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, NavLink, Route, Routes, Navigate } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Toaster } from "sonner";
 import "./styles.css";
-import { api, ApiError } from "./api.js";
+import { api } from "./lib/api.js";
+import { TooltipProvider } from "./components/ui/primitives.js";
+import { Shell } from "./components/shell.js";
 import { Login } from "./pages/Login.js";
 import { Projects } from "./pages/Projects.js";
 import { ProjectLayout } from "./pages/Project.js";
 import { ScanPage } from "./pages/Scan.js";
 import { IssuePage } from "./pages/Issue.js";
 import { ReportPage } from "./pages/Report.js";
+import { Empty } from "./components/domain.js";
 
-function Shell() {
+try {
+  const t = localStorage.getItem("rp-theme");
+  if (t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.classList.add("dark");
+} catch {
+  /* ignore */
+}
+
+function App() {
   const [auth, setAuth] = useState<"checking" | "in" | "out">("checking");
   useEffect(() => {
-    api("/api/auth/me").then(() => setAuth("in"), (e) => setAuth(e instanceof ApiError && e.status === 401 ? "out" : "out"));
+    api("/api/auth/me").then(() => setAuth("in"), () => setAuth("out"));
   }, []);
-  if (auth === "checking") return <div className="empty" role="status">Loading…</div>;
+  if (auth === "checking") return null;
   if (auth === "out") return <Login onDone={() => setAuth("in")} />;
   return (
-    <div className="shell">
-      <a className="skip" href="#main">Skip to content</a>
-      <nav className="side" aria-label="Primary">
-        <div className="brand">ReproPack <span>diagnostics</span></div>
-        <NavLink to="/projects">Projects</NavLink>
-        <div className="spacer" />
-        <button onClick={async () => { await api("/api/auth/logout", { method: "POST" }); setAuth("out"); }}>Sign out</button>
-      </nav>
-      <main id="main" className="main">
-        <Routes>
-          <Route path="/" element={<Navigate to="/projects" replace />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:id/*" element={<ProjectLayout />} />
-          <Route path="/scans/:id" element={<ScanPage />} />
-          <Route path="/issues/:id" element={<IssuePage />} />
-          <Route path="/reports/:id" element={<ReportPage />} />
-          <Route path="*" element={<div className="empty"><b>Page not found</b></div>} />
-        </Routes>
-      </main>
-    </div>
+    <Shell onSignOut={() => setAuth("out")}>
+      <Routes>
+        <Route path="/" element={<Navigate to="/projects" replace />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:id/*" element={<ProjectLayout />} />
+        <Route path="/scans/:id" element={<ScanPage />} />
+        <Route path="/issues/:id" element={<IssuePage />} />
+        <Route path="/reports/:id" element={<ReportPage />} />
+        <Route path="*" element={<Empty title="Page not found" />} />
+      </Routes>
+    </Shell>
   );
 }
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <Shell />
+      <TooltipProvider>
+        <App />
+        <Toaster richColors closeButton position="bottom-right" />
+      </TooltipProvider>
     </BrowserRouter>
   </StrictMode>,
 );
