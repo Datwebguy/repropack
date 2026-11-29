@@ -39,7 +39,7 @@ export async function galleryPage({ entries, totals, demo, clientShots, builtAt 
           {stat(totals.issues, "issues, each rendered 4 ways")}
           {stat(totals.issues * 4, "rendered outputs")}
           {stat(`${totals.errors} / ${totals.warnings}`, "Hyper Elements errors / warnings")}
-          {stat(`${demo.filter((d) => d.ok).length}/${demo.length}`, "agent guardrails held")}
+          {stat(`${demo.filter((d) => d.ok).length}/${demo.length}`, "note guardrails behaved as expected")}
         </Row>
       </Section>
 

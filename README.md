@@ -4,11 +4,11 @@
 
 Built for the Hyper Elements Template Challenge (November 2026).
 
-**Judges, start here:** the [rendered gallery](https://datwebguy.github.io/repropack/) (GitHub Pages, also in this repo at [`docs/index.html`](docs/index.html)) opens every output from a real build: 21 issues, each as Email, Page, PDF and card, the agent demo and the email-client previews. Nothing to install. Then read [`docs/gallery/CHECK.md`](docs/gallery/CHECK.md): **0 errors, 0 warnings, 0 notes across all 84 outputs, 9/9 agent guardrails held.**
+**Quickest way to review:** the [rendered gallery](https://datwebguy.github.io/repropack/) (GitHub Pages, also in this repo at [`docs/index.html`](docs/index.html)) opens every output from a real build: 21 issues, each as Email, Page, PDF and card, the agent demo and the email-client previews. Nothing to install. Then read [`docs/gallery/CHECK.md`](docs/gallery/CHECK.md): **0 errors, 0 warnings, 0 notes across all 84 outputs; all 9 guardrail fills behaved as expected.**
 
 ![20-second tour: projects, the issue list with keyboard navigation and command palette, a backend error span correlated with browser findings, and one record rendered as Email, Document and Canvas](docs/demo.gif)
 
-> **What is real and what is synthetic.** Every finding comes from a real Chromium scan, real HTTP responses, real SDK events from real browser sessions and real OpenTelemetry exports. The *targets* are two deliberately defective test sites bundled in [`fixtures/`](fixtures/), and every project and report made from them is labelled **test fixture**. There is no seeded data: a fresh install is empty. [Full table below](#whats-real-and-whats-synthetic).
+> **What is real and what is synthetic.** Every finding comes from a real Chromium scan, real HTTP responses, real SDK events from real browser sessions and real OpenTelemetry exports. The *targets* are two deliberately defective test sites bundled in [`fixtures/`](fixtures/), and every project and report made from them is labelled **test fixture**. There is no seeded data: a fresh install is empty. [Full table below](#data-honesty-observed-vs-synthetic).
 
 ---
 
@@ -90,7 +90,7 @@ flowchart LR
 
 Design records: [`TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md) · [`DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md) · [`SEVERITY_AND_CONFIDENCE.md`](docs/SEVERITY_AND_CONFIDENCE.md) · [`HYPER_ELEMENTS.md`](docs/HYPER_ELEMENTS.md) · [`SECURITY.md`](docs/SECURITY.md) · [`OPEN_SOURCE_RESEARCH.md`](docs/OPEN_SOURCE_RESEARCH.md) · [`INTEGRATION_REGISTER.md`](docs/INTEGRATION_REGISTER.md) · [`PRODUCT_RESEARCH.md`](docs/PRODUCT_RESEARCH.md)
 
-## What's real and what's synthetic
+## Data honesty: observed vs synthetic
 
 | Real | Synthetic or simulated |
 |---|---|
@@ -124,7 +124,7 @@ Development: `npm run dev` (API :8787, web :5173; a password is printed when non
 | `npx tsx scripts/demo-fixture.ts` | Seeds a running local instance with the two test sites (set `REPROPACK_ALLOW_PRIVATE_TARGETS=1` on the server; loopback targets are refused otherwise) |
 | `node scripts/ui-shots.mjs` / `node scripts/demo-gif.mjs` | Re-capture the screenshots and the GIF from a running instance |
 
-> **Test status, 2026-11-29 (UTC), Node.js 22.23.5:** `npm run typecheck`: clean. `npm test`: **90 passed (90)** in 6 files. `npm run templates:check`: **4 designs: 0 errors, 0 warnings**. `npm run gallery`: **=== SUMMARY: 0 errors, 0 warnings, all guardrails held ===** (21 issues, 84 outputs, 0 notes, 9/9 guardrails, 11 email-client previews).
+> **Verified on 2026-11-29 (UTC), Node.js 22.23.5:** `npm run typecheck`: clean. `npm test`: **90 passed (90)** in 6 files. `npm run templates:check`: **4 designs: 0 errors, 0 warnings**. `npm run gallery`: **ReproPack build check passed** (21 issues, 84 outputs, 0 errors, 0 warnings, 0 notes, 9 of 9 guardrail fills as expected, 11 email-client previews).
 
 ## Safety and privacy, briefly
 

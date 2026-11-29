@@ -2,7 +2,7 @@ import { Column, Text, prop } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
 import { SYNTHETIC_EXAMPLE } from "./example.js";
 import { SEVERITIES } from "../../../shared/types.js";
-import { HANDOFF_RULES, HandoffEmail, ISSUE_ID_PATTERN, analysisSlot } from "./handoff-chrome.js";
+import { NOTE_RULES, NoteFrame, ISSUE_ID_PATTERN, noteAnalysisSlot } from "./note-frame.js";
 
 export const OUTCOMES = ["fixed-verified", "mitigated", "no-longer-observed"] as const;
 export const OUTCOME_LABEL: Record<string, string> = {
@@ -34,9 +34,9 @@ export default template({
     verifiedOn: prop.date({ label: "Verified on", required: true }),
     author: prop.choice(["engineer", "ai-agent"], { label: "Who wrote the analysis", required: true }),
     previewText: prop.text({ label: "Preview text", required: true, maxLength: 140 }),
-    analysis: analysisSlot("What changed, what the verifying scan covered, and what would reopen the issue."),
+    analysis: noteAnalysisSlot("What changed, what the verifying scan covered, and what would reopen the issue."),
   },
-  rules: HANDOFF_RULES,
+  rules: NOTE_RULES,
   example: {
     issueId: "RP-1",
     issueTitle: SYNTHETIC_EXAMPLE.title,
@@ -55,7 +55,7 @@ export default template({
   },
   render(v) {
     return (
-      <HandoffEmail
+      <NoteFrame
         kind="resolution note"
         templateId="repropack.ResolutionNote 1.0.0"
         previewText={v.previewText}

@@ -29,7 +29,7 @@ const md = [
   "|---|---|---|---|",
   ...results.map((r) => `| ${r.name} | ${r.expect} | ${r.ok ? "held" : "**FAILED**"} | ${r.codes.join(", ") || "none"} |`),
   "",
-  allHeld ? "=== AGENT DEMO: all guardrails held ===" : "=== AGENT DEMO: a guardrail FAILED ===",
+  allHeld ? `ReproPack note guardrails: ${results.length} of ${results.length} fills behaved as expected.` : "ReproPack note guardrails: FAILED (see the table).",
 ].join("\n");
 writeFileSync("out/agent-demo/REPORT.md", md + "\n");
 console.log(md);

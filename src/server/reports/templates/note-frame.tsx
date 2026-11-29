@@ -1,7 +1,7 @@
 /**
- * The fixed frame every ReproPack handoff note shares (triage, resolution): header, the locked
- * issue facts taken from the record, the author line, the analysis box, the call to action and
- * the footer, plus the shared rules and the analysis slot's limits. A fix here reaches every note.
+ * NoteFrame: the locked layout of ReproPack's handoff notes (triage and resolution). The record's
+ * facts, the author disclosure and the link back to the evidence are fixed here; each note template
+ * supplies only its decision block and the writer's analysis.
  */
 import type { ReactNode } from "react";
 import { Button, Column, Email, Heading, Link, List, ListItem, Section, Span, Text } from "@hyper-elements/react";
@@ -11,7 +11,7 @@ import { COLORS, FONT_MONO, brandTheme } from "../brand.js";
 import { APP_HOST, SeverityMark } from "./shared.js";
 
 /** Rules every handoff note applies to its finished design. */
-export const HANDOFF_RULES = {
+export const NOTE_RULES = {
   plugins: { lint: lint({ kind: "transactional" }) },
   require: { lint: ["lang", "preview-text", "link-text", "heading-order", "contrast"], core: ["layout/overflow"] },
   // Links go to this ReproPack instance only; a sending service's tag in a link is refused.
@@ -20,7 +20,7 @@ export const HANDOFF_RULES = {
 };
 
 /** The analysis an engineer or an agent writes: plain structure, the theme's look, at most one heading and three links. */
-export function analysisSlot(guidance: string) {
+export function noteAnalysisSlot(guidance: string) {
   return field.slot({
     label: "Analysis",
     required: true,
@@ -33,7 +33,7 @@ export function analysisSlot(guidance: string) {
 
 export const ISSUE_ID_PATTERN = "^RP-[0-9]{1,6}$";
 
-export function HandoffEmail({
+export function NoteFrame({
   kind,
   previewText,
   issueId,

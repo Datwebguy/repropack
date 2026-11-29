@@ -125,7 +125,7 @@ const check = [
   "",
   `- Issues rendered: ${totals.issues} (each as Email, Page, Document/PDF and Canvas/PNG)`,
   `- Hyper Elements diagnostics across all outputs: ${totals.errors} errors, ${totals.warnings} warnings, ${totals.notes} notes`,
-  `- Agent demo: ${demo.results.filter((r) => r.ok).length}/${demo.results.length} guardrails held`,
+  `- Note guardrails: ${demo.results.filter((r) => r.ok).length} of ${demo.results.length} fills behaved as expected`,
   `- Email-client previews: ${clientShots.length}`,
   "",
   "| Issue | Severity | Email | Page | Document | Canvas |",
@@ -138,7 +138,7 @@ const check = [
   "|---|---|---|",
   ...demo.results.map((r) => `| ${r.name} | ${r.expect} | ${r.ok ? "held" : "FAILED"} |`),
   "",
-  totals.errors === 0 && totals.warnings === 0 && demo.allHeld ? "=== SUMMARY: 0 errors, 0 warnings, all guardrails held ===" : "=== SUMMARY: FAILED ===",
+  totals.errors === 0 && totals.warnings === 0 && demo.allHeld ? `ReproPack build check passed: ${totals.issues * 4} outputs, 0 errors, 0 warnings, ${totals.notes} notes; guardrails ${demo.results.length}/${demo.results.length}.` : "ReproPack build check FAILED.",
 ].join("\n");
 writeFileSync(`${OUT}/CHECK.md`, check + "\n");
 const pageHtml = await galleryPage({ entries, totals, demo: demo.results, clientShots, builtAt: new Date().toISOString() });

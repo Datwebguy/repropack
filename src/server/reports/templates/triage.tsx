@@ -2,7 +2,7 @@ import { Column, Text, prop } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
 import { SYNTHETIC_EXAMPLE } from "./example.js";
 import { SEVERITIES } from "../../../shared/types.js";
-import { HANDOFF_RULES, HandoffEmail, ISSUE_ID_PATTERN, analysisSlot } from "./handoff-chrome.js";
+import { NOTE_RULES, NoteFrame, ISSUE_ID_PATTERN, noteAnalysisSlot } from "./note-frame.js";
 
 export const DECISIONS = ["investigate-now", "schedule-fix", "needs-telemetry", "not-reproducible", "wont-fix"] as const;
 export const DECISION_LABEL: Record<string, string> = {
@@ -34,9 +34,9 @@ export default template({
     dueDate: prop.date({ label: "Due date" }),
     author: prop.choice(["engineer", "ai-agent"], { label: "Who wrote the analysis", required: true }),
     previewText: prop.text({ label: "Preview text", required: true, maxLength: 140 }),
-    analysis: analysisSlot("Two to five short paragraphs or a list: what the evidence shows, what is unknown, and the next step."),
+    analysis: noteAnalysisSlot("Two to five short paragraphs or a list: what the evidence shows, what is unknown, and the next step."),
   },
-  rules: HANDOFF_RULES,
+  rules: NOTE_RULES,
   example: {
     issueId: "RP-1",
     issueTitle: SYNTHETIC_EXAMPLE.title,
@@ -56,7 +56,7 @@ export default template({
   },
   render(v) {
     return (
-      <HandoffEmail
+      <NoteFrame
         kind="triage note"
         templateId="repropack.TriageNote 1.1.0"
         previewText={v.previewText}
