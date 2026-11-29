@@ -6,7 +6,7 @@
 
 ReproPack scans a website the way a real browser does, collects the evidence, groups it into clear issues, and turns each issue into an email, a web report, a printable PDF and an image card. All four are built with [Hyper Elements](https://github.com/hyper-elements/hyper-elements).
 
-[Gallery](https://datwebguy.github.io/repropack/) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [How to use it](#how-to-use-repropack) &nbsp;·&nbsp; [Hyper Elements](#how-repropack-uses-hyper-elements)
+[Watch the demo](https://youtu.be/UjFfrQfjkEU) &nbsp;·&nbsp; [Gallery](https://datwebguy.github.io/repropack/) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [How to use it](#how-to-use-repropack) &nbsp;·&nbsp; [Hyper Elements](#how-repropack-uses-hyper-elements)
 
 ![One issue rendered as a web report, an incident email, a printable PDF and an image card](docs/hero.png)
 
@@ -17,7 +17,7 @@ ReproPack scans a website the way a real browser does, collects the evidence, gr
 ## Contents
 
 1. [What ReproPack does](#what-repropack-does)
-2. [See it in 20 seconds](#see-it-in-20-seconds)
+2. [Watch the demo](#watch-the-demo)
 3. [Quick start](#quick-start)
 4. [How to use ReproPack](#how-to-use-repropack)
 5. [The four reports](#the-four-reports)
@@ -45,11 +45,15 @@ Bug reports usually arrive as a screenshot and a sentence. Engineers then spend 
 
 ---
 
-## See it in 20 seconds
+## Watch the demo
+
+[![Watch the ReproPack demo on YouTube](https://img.youtube.com/vi/UjFfrQfjkEU/maxresdefault.jpg)](https://youtu.be/UjFfrQfjkEU)
+
+**[Watch the 3-minute walkthrough on YouTube](https://youtu.be/UjFfrQfjkEU)**: how ReproPack scans a site, keeps the evidence for every problem, links browser and backend errors, and turns one issue into an email, a web report, a PDF and an image card.
+
+Short on time? Here's the 20-second version:
 
 ![A short tour of ReproPack](docs/demo.gif)
-
-**Full walkthrough video (1 min 43 s, captioned):** [docs/demo.mp4](docs/demo.mp4). It covers project creation with the authorisation check, a real scan's coverage and limits, grouped issues, labelled evidence, a backend error correlated with the browser-side failure, the resolution guard, and one issue rendered as Page, Email, Document and Canvas. It was recorded from the running app on the seeded demo data with `npm run demo:video`.
 
 The easiest way to look around without installing anything is the **[gallery](https://datwebguy.github.io/repropack/)**. It holds every report from a real build: 21 issues, each in all four formats, plus the email previewed in 22 email clients.
 
