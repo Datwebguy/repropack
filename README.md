@@ -1,159 +1,320 @@
+<div align="center">
+
 # ReproPack
 
-**Application diagnostics and engineering handoff.** ReproPack runs a real, bounded, non-destructive browser scan of a site you are authorised to test, takes in frontend and backend telemetry you connect, groups the evidence into explainable issues, and hands each issue over as an **Email, a web Page, a printable PDF and an image card**: four [Hyper Elements](https://github.com/hyper-elements/hyper-elements) templates rendered from one canonical issue record. Two more templates, **`repropack.TriageNote`** and **`repropack.ResolutionNote`**, let an engineer or an AI agent write the handoff inside guardrails it cannot break, and a resolution is only accepted after a real re-scan stops observing the issue.
+**Find what's broken on your site, and hand it to your engineers as a report they can act on.**
 
-![One issue record rendered by Hyper Elements as an engineering report page, an incident email, a printable PDF and an issue card](docs/hero.png)
+ReproPack scans a website the way a real browser does, collects the evidence, groups it into clear issues, and turns each issue into an email, a web report, a printable PDF and an image card. All four are built with [Hyper Elements](https://github.com/hyper-elements/hyper-elements).
 
-Built for the Hyper Elements Template Challenge (November 2026).
+[Gallery](https://datwebguy.github.io/repropack/) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [How to use it](#how-to-use-repropack) &nbsp;·&nbsp; [Hyper Elements](#how-repropack-uses-hyper-elements)
 
-**Quickest way to review:** the [rendered gallery](https://datwebguy.github.io/repropack/) (GitHub Pages, also in this repo at [`docs/index.html`](docs/index.html)) opens every output from a real build: 21 issues, each as Email, Page, PDF and card, the verified handoff loop, the guardrail demo and the email-client previews. Nothing to install. Then read [`docs/gallery/CHECK.md`](docs/gallery/CHECK.md): **0 errors, 0 warnings, 0 notes across all 84 outputs; 315/315 facts re-read independently from the files; 13 of 13 guardrail fills behaved as expected; 22 email-client previews (light and dark), none flagged.**
+![One issue rendered as a web report, an incident email, a printable PDF and an image card](docs/hero.png)
 
-![20-second tour: projects, the issue list with keyboard navigation and command palette, a backend error span correlated with browser findings, and one record rendered as Email, Document and Canvas](docs/demo.gif)
-
-> **What is real and what is synthetic.** Every finding comes from a real Chromium scan, real HTTP responses, real SDK events from real browser sessions and real OpenTelemetry exports. The *targets* are two deliberately defective test sites bundled in [`fixtures/`](fixtures/), and every project and report made from them is labelled **test fixture**. There is no seeded data: a fresh install is empty. [Full table below](#data-honesty-observed-vs-synthetic).
+</div>
 
 ---
 
-## Six templates, one record
+## Contents
 
-| Output | What it is | See it without installing |
-|---|---|---|
-| **`<Email>`** `repropack.IncidentEmail` | The operational update: severity, the affected route, key evidence with its source and capture time, the next step, and one link back to the issue. Plain-text version included. Checked by the email-clients plugin on every render. | [rendered](docs/gallery/instrumented-rp-3/email.html) · [text](docs/gallery/instrumented-rp-3/email.txt) · [clients](docs/gallery/email-clients/) |
-| **`<Page>`** `repropack.ReportPage` | The full engineering report: record table, a **severity scale and an activity strip drawn with `<Svg>`** (every source event on its observed time span, one lane per source), then nine approved section blocks: observed vs expected, evidence, timeline, reproduction, missing information, suggestions, related findings, assessment, sources and limitations. | [rendered](docs/gallery/instrumented-rp-3/page.html) |
-| **`<Document>`** `repropack.ReportDocument`, A4 and Letter | The printable handoff. Hyper Elements does not flow content across pages, so the template paginates itself and `document/overflow` is a required rule. Rendered by `renderPdf()` with bundled fonts; the same Svg vectors as the page. | [PDF](docs/gallery/instrumented-rp-3/report.pdf) |
-| **`<Canvas>`** `repropack.IssueCard`, 1200×630 | A glanceable card for an issue tracker or chat: title as fitted text, the route, the activity strip, confidence, basis and counts. Measured rules `image/overflow`, `image/glyph`, `image/fit` are required and checked before drawing. | [PNG](docs/gallery/instrumented-rp-3/card.png) |
-| **`template()`** `repropack.TriageNote` | The decision note an engineer or **an AI agent** sends to the owning team, from the issue page or the API. Issue id, title and severity are locked from the record. The writer picks a decision (`prop.choice`), owner and date, and writes the analysis in a `field.slot()` that takes only `Heading`, `Text`, `List`, `Link` (one heading, three links at most), with no styles and no links outside ReproPack. It always says who wrote the analysis. | [triage note](docs/gallery/notes/triage-note.html) |
-| **`template()`** `repropack.ResolutionNote` | Announces a resolution. The template requires the verifying scan id (`^scn_[a-f0-9]{16}$`) and, for "fixed", the release or commit; the server only builds it when that scan ran after the issue was last seen and did not observe it. Shares one locked frame and rule set with TriageNote (`note-frame.tsx`). | [resolution note](docs/gallery/notes/resolution-note.html) · [guardrails](docs/gallery/CHECK.md) |
+1. [What ReproPack does](#what-repropack-does)
+2. [See it in 20 seconds](#see-it-in-20-seconds)
+3. [Quick start](#quick-start)
+4. [How to use ReproPack](#how-to-use-repropack)
+5. [The four reports](#the-four-reports)
+6. [How ReproPack uses Hyper Elements](#how-repropack-uses-hyper-elements)
+7. [How it works](#how-it-works)
+8. [Quality checks](#quality-checks)
+9. [Security and privacy](#security-and-privacy)
+10. [Configuration](#configuration)
+11. [Project structure](#project-structure)
+12. [Limitations and roadmap](#limitations-and-roadmap)
 
-[![The canonical record rendered as the Canvas card](docs/gallery/instrumented-rp-3/card.png)](docs/gallery/instrumented-rp-3/page.html)
+---
 
-*The card above is RP-3 from the instrumented test site: the same TypeError observed by the scanner and by the frontend SDK in four browser sessions, grouped into one issue across sources.*
+## What ReproPack does
 
-## The handoff loop, verified
+Bug reports usually arrive as a screenshot and a sentence. Engineers then spend time working out what happened, where, and whether it's still happening. ReproPack does that groundwork for them.
 
-A finding is not "fixed" because someone says so. In the gallery build (and in the app):
-
-1. The scanner observes an uncaught TypeError on the test site. ReproPack groups it into an issue with evidence.
-2. A triage note (`repropack.TriageNote`) assigns an owner and moves the issue to *investigating*.
-3. A resolution citing the scan that found the error is **refused**: that scan ran before the issue was last seen.
-4. The fix is deployed to the test site and a **real re-scan** runs. It no longer observes the exception.
-5. Only now is the resolution note (`repropack.ResolutionNote`) accepted; the issue becomes *resolved*. A new matching event would reopen it.
-
-![The resolution dialog refusing to proceed until a newer scan exists](docs/screenshots/14-resolution-refused-until-rescan.png)
-
-## Why Hyper Elements is essential here
-
-- **One record, four roots, consistent facts.** `buildReportViewModel()` turns stored rows into a `ReportViewModel`; typed adapters feed each template. Tests compare the facts every format received, and generate all four outputs for every issue of a real scan.
-- **Validation that refuses wrong output.** Typed fields (`pattern`, `maxLength`, `prop.choice`, `prop.number` ranges), `prop.blocks()` with nine approved section types, `links.domains` locked to the ReproPack host, required lint rules (`lang`, `title`/`preview-text`, `heading-order`, `link-text`, `contrast`, `alt-text`) and required core rules. A report that breaks a rule is not rendered.
-- **Vectors in every medium.** The activity strip and severity scale use `<Svg>`, `<Rect>`, `<Line>` and `<Circle>`, which `render()`, `renderPdf()` and `renderImage()` draw identically.
-- **Guardrails for agents.** `field.slot()` with an element allowlist, `styles: "none"`, `count`, link-domain rules and lint make it safe to let an agent write the triage analysis (`template/slot-element`, `template/slot-style`, `template/slot-count`, `template/link-domain`, `email/lint-link-text`, `template/value`, `template/required`).
-- **Email-client QA.** `emailClients()` runs on every email render; `renderInEmailClients()` writes [22 previews, light and dark](docs/gallery/email-clients/REPORT.md), whose findings are read in Chromium; the build fails on any flagged problem or on an email over Gmail's 102 KB clipping limit.
-- **Built for agents.** Each template's `describe()` is published as JSON ([TriageNote](docs/gallery/templates/repropack.TriageNote.describe.json), [ResolutionNote](docs/gallery/templates/repropack.ResolutionNote.describe.json)) and each report has an `outline()` text file, so an agent can fill and review without a browser.
-- **Independently verified.** The build reads every output back with tools other than Hyper Elements (pdftotext for the PDF, plain reads of the HTML and text, the PNG header) and compares it with the record: 315 of 315 checks pass.
-- **Even the hero image** at the top of this README is a Hyper Elements `<Canvas>` composed from real screenshots of the four outputs.
-
-## The application
-
-The templates are the output of a working product: a scanner, telemetry intake, an issue engine and a web app (React, Tailwind CSS, Radix UI primitives in the shadcn/ui style, TanStack Table, cmdk, Lucide).
-
-| Project overview | Issue list (sortable, `j`/`k`, `⌘K`) |
+| Step | What happens |
 |---|---|
-| ![](docs/screenshots/02-project-overview.png) | ![](docs/screenshots/03-issues.png) |
-| **Browser and backend findings, correlated (dark mode)** | **Report viewer with per-format checks** |
-| ![](docs/screenshots/dark-issue-correlated.png) | ![](docs/screenshots/11-report-document.png) |
-| **Issue with its handoff notes** | **Command palette** |
-| ![](docs/screenshots/15-issue-with-notes.png) | ![](docs/screenshots/13-command-palette.png) |
+| **Scan** | Opens your site in headless Chromium and visits up to 25 pages. It records console errors, failed requests, broken links and images, accessibility problems, layout overflow on phone, tablet and desktop, and page speed. |
+| **Collect** | Optionally takes in errors from your users' browsers (a small script) and from your backend (OpenTelemetry). |
+| **Understand** | Groups repeated problems into one issue, explains why, rates severity and confidence separately, and links related problems across sources. |
+| **Hand off** | Turns any issue into an email, a web report, a PDF and an image card, all from the same record. |
+| **Close the loop** | Engineers write triage and resolution notes. An issue can only be marked fixed after a new scan confirms the problem is gone. |
 
-More: [scan coverage](docs/screenshots/04-scan-results.png) · [issue detail](docs/screenshots/05-issue-detail.png) · [integrations](docs/screenshots/08-integrations.png).
+---
 
-## Architecture
+## See it in 20 seconds
 
-```mermaid
-flowchart LR
-  subgraph Sources
-    SC["Scanner<br/>Playwright + axe-core<br/>SSRF-guarded, GET only"]
-    SDK["Frontend SDK<br/>errors, failed requests"]
-    OT["OpenTelemetry<br/>OTLP/HTTP JSON<br/>error spans and logs"]
-  end
-  subgraph Engine["Issue engine"]
-    EV[("events + evidence<br/>source, method, time,<br/>redaction, sha256")]
-    FP["exact fingerprint<br/>grouping"]
-    AS["severity and confidence<br/>(separate, with factors)"]
-    CO["correlation<br/>trace id, or path within 120 s"]
-  end
-  VM["ReportViewModel<br/>one canonical record"]
-  subgraph HE["Hyper Elements"]
-    E["Email"]
-    P["Page"]
-    D["Document / PDF"]
-    C["Canvas / PNG"]
-    T["TriageNote and ResolutionNote<br/>guarded handoff notes"]
-  end
-  SC & SDK & OT --> EV --> FP --> AS --> CO --> VM
-  VM --> E & P & D & C
-  VM -- "locked facts" --> T
-```
+![A short tour of ReproPack](docs/demo.gif)
 
-```mermaid
-flowchart LR
-  A["Engineer or AI agent"] -- "decision, owner, date<br/>+ analysis slot" --> K{"TriageNote.check()"}
-  R["ReproPack record"] -- "issue id, title, severity (locked)" --> K
-  K -- valid --> H["render(): the note,<br/>labelled with its author"]
-  K -- invalid --> X["refused with the exact code"]
-```
+The easiest way to look around without installing anything is the **[gallery](https://datwebguy.github.io/repropack/)**. It holds every report from a real build: 21 issues, each in all four formats, plus the email previewed in 22 email clients.
 
-| Who | Can | Can never |
-|---|---|---|
-| **The scanner** | Visit up to 25 same-origin pages (GET), read the DOM, console and network, run axe-core, take screenshots | Submit forms, log in, send POST/PUT/PATCH/DELETE (blocked in the network layer), reach private or internal addresses, follow logout/delete/payment routes |
-| **The issue engine** | Group by exact fingerprint, rank with documented rules, link by trace id or path and time | Merge by "similar text", call a link causal, invent an affected-user count or a root cause |
-| **An agent writing a note** | Choose a decision, owner, date; write the analysis with `Heading`, `Text`, `List`, `Link`; resolve an issue a later scan no longer observes | Change the issue facts, style the text, add images or HTML, link outside ReproPack, use "click here", hide that an agent wrote it, resolve without a verifying scan |
+---
 
-Design records: [`TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md) · [`DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md) · [`SEVERITY_AND_CONFIDENCE.md`](docs/SEVERITY_AND_CONFIDENCE.md) · [`HYPER_ELEMENTS.md`](docs/HYPER_ELEMENTS.md) · [`SECURITY.md`](docs/SECURITY.md) · [`OPEN_SOURCE_RESEARCH.md`](docs/OPEN_SOURCE_RESEARCH.md) · [`INTEGRATION_REGISTER.md`](docs/INTEGRATION_REGISTER.md) · [`PRODUCT_RESEARCH.md`](docs/PRODUCT_RESEARCH.md)
+## Quick start
 
-## Data honesty: observed vs synthetic
+You need **Node.js 22 or newer**. The scanner uses Playwright's Chromium; if you don't have it, run `npx playwright-core install chromium` once.
 
-| Real | Synthetic or simulated |
-|---|---|
-| Every scan: headless Chromium against real HTTP servers, with real console, network, DOM, axe-core and performance observations | **The two target sites** in `fixtures/` are defective on purpose (broken links, a 500 page, a failing API, an uncaught exception, missing alt text, overflow) and are labelled "test fixture" everywhere |
-| SDK events: the real `public/repropack.js` running in real browser sessions | The browser sessions are scripted (Playwright), not real users; they are counted as anonymous sessions, never as users |
-| OpenTelemetry: real OTLP/HTTP JSON exports posted to ReproPack's `/v1/traces` | The "backend" is the test site's own handler exporting its 503 as an error span |
-| Grouping, severity, confidence and correlation computed by the engine | The "agent" in the guardrail demo is a script submitting fixed values; no AI model is called. The "fix" in the handoff loop is a switch in the test site |
-| All 84 outputs rendered and checked by Hyper Elements 0.5.2, then re-read by independent tools | Email-client previews are Hyper Elements' client simulations, not sends to real inboxes |
-| | The `example` each template must declare is marked synthetic in [`templates/example.ts`](src/server/reports/templates/example.ts) and is never stored |
-
-## Run it locally
-
-Node.js 22+ (tested on 22.23.5). Playwright's Chromium (`npx playwright-core install chromium` if you have none). ffmpeg only for `demo-gif`.
+**1. Install and build**
 
 ```bash
+git clone https://github.com/Datwebguy/repropack.git
+cd repropack
 npm install
-npm run build                       # web client
-REPROPACK_ADMIN_PASSWORD='choose-one' REPROPACK_PUBLIC_URL=https://your-host npm start
-# open http://127.0.0.1:8787, sign in, create a project for a site you own, Run scan
+npm run build
 ```
 
-Development: `npm run dev` (API :8787, web :5173; a password is printed when none is set; open `http://repropack.localhost:5173`). All variables: [`.env.example`](.env.example).
+**2. Start ReproPack with demo settings**
 
-| Command | What it does |
+```bash
+npm run demo:server
+```
+
+Open **http://127.0.0.1:8787** and sign in with the password **`demo`**.
+
+**3. Load the demo data** (in a second terminal)
+
+```bash
+npm run demo:seed
+```
+
+This starts two small sample websites that ship with the repository and are broken on purpose, then scans them for real. After about a minute you'll see two projects with their issues. The sample sites run on your machine at ports 4010 and 4011.
+
+> **Scanning your own site.** Stop the demo server, then start ReproPack normally with `REPROPACK_ADMIN_PASSWORD=your-password npm start`. Create a project with your site's address. The demo setting that allows local addresses is off in normal mode, so ReproPack refuses private and internal addresses.
+
+---
+
+## How to use ReproPack
+
+### 1. Create a project
+
+Click **New project**, give it a name and your site's address, choose how many pages to scan, and confirm that you own the site or have permission to test it. ReproPack records that confirmation with the project.
+
+![Projects list](docs/screenshots/01-projects.png)
+
+### 2. Run a scan
+
+Open the project and click **Run scan**. The scan page updates live and shows exactly what was covered: pages visited, links checked, which pages were skipped and why, and what a scan of public pages cannot see.
+
+![Scan results with coverage and limits](docs/screenshots/04-scan-results.png)
+
+### 3. Review the issues
+
+The **Issues** tab lists everything the scan found, sorted by severity. Filter by status, severity or category, or search. Use `j` and `k` to move through the list and `Enter` to open an issue. Press `⌘K` (or `Ctrl+K`) anywhere to search projects and issues.
+
+![Issue list](docs/screenshots/03-issues.png)
+
+### 4. Investigate an issue
+
+Each issue page shows what was observed, the evidence behind it (screenshots, console output, network responses, accessibility results), how to reproduce it, and why it got its severity and confidence. Anything ReproPack doesn't know is listed under **Missing information**, not guessed.
+
+![Issue detail](docs/screenshots/05-issue-detail.png)
+
+When frontend or backend telemetry is connected, related problems are linked. Here a backend error is linked to the matching browser errors because they hit the same URL within seconds of each other:
+
+![Backend error linked to browser errors](docs/screenshots/dark-issue-correlated.png)
+
+### 5. Generate the report
+
+Click **Generate report**. ReproPack renders the issue in all four formats and shows the check results for each. Download the email (HTML or plain text), the PDF (A4 or Letter) or the image card (PNG or SVG).
+
+![Report viewer](docs/screenshots/11-report-document.png)
+
+### 6. Triage it
+
+Under **Handoff notes**, write a **triage note**: a decision, an owner, a due date and a short analysis. ReproPack turns it into an email for the team, assigns the owner and moves the issue to *investigating*.
+
+![Issue with its handoff notes](docs/screenshots/15-issue-with-notes.png)
+
+### 7. Confirm the fix
+
+Once a fix is deployed, run a new scan, then write a **resolution note** that names that scan. ReproPack only accepts it if the scan ran after the issue was last seen and didn't find it again. If the problem comes back later, the issue reopens on its own.
+
+![Resolution refused until a newer scan exists](docs/screenshots/14-resolution-refused-until-rescan.png)
+
+### 8. Connect your app (optional)
+
+The **Integrations** tab gives you two copy-and-paste setups:
+
+- **Frontend script.** One `<script>` tag that reports JavaScript errors and failed requests from real visitors. It never sends cookies, form contents or request bodies, and visitors can opt out.
+- **OpenTelemetry.** Three environment variables that point your services' error traces and logs at ReproPack.
+
+![Integrations](docs/screenshots/08-integrations.png)
+
+---
+
+## The four reports
+
+Every report is generated from the same issue record, so the facts always match across formats.
+
+| Format | Best for | Example from the gallery |
+|---|---|---|
+| **Email** | Telling the team something broke | [Open the email](docs/gallery/instrumented-rp-3/email.html) |
+| **Web page** | The full engineering write-up | [Open the report](docs/gallery/instrumented-rp-3/page.html) |
+| **PDF** | Printing, attaching, or sharing outside the tool | [Open the PDF](docs/gallery/instrumented-rp-3/report.pdf) |
+| **Image card** | Posting in a chat or an issue tracker | [Open the card](docs/gallery/instrumented-rp-3/card.png) |
+
+Two more templates cover the handoff notes:
+
+| Note | What it's for | Example |
+|---|---|---|
+| **Triage note** | Decision, owner and next step | [Open](docs/gallery/notes/triage-note.html) |
+| **Resolution note** | Confirms a fix, citing the scan that proved it | [Open](docs/gallery/notes/resolution-note.html) |
+
+---
+
+## How ReproPack uses Hyper Elements
+
+Hyper Elements does all of ReproPack's rendering. ReproPack collects and organises the data; Hyper Elements turns it into finished, checked output.
+
+### Six templates, one record
+
+- **Report templates.** `Email`, `Page`, `Document` and `Canvas`, each with its own root, all fed by one `ReportViewModel`.
+- **Note templates.** `TriageNote` and `ResolutionNote` share one locked frame (`note-frame.tsx`).
+
+The templates live in [`src/server/reports/templates`](src/server/reports/templates).
+
+### Features used
+
+| Feature | How ReproPack uses it |
 |---|---|
-| `npm test` | 95 tests: SSRF and redaction, the scanner against a real browser, grouping/severity/correlation, telemetry intake, the API, all templates, the note guardrails, the verified handoff loop |
-| `npm run templates:check` | `hyper-elements check` on the Page, Email, Document, TriageNote and ResolutionNote templates with `--max-warnings 0` |
-| `npm run gallery` | The full real build: scans, browser sessions, OTLP exports, the handoff loop with a real re-scan, 4 outputs per issue, independent verification, guardrail demo, email QA, hero images, `docs/index.html` and `CHECK.md`. Exits 1 on any error, warning, failed check or flagged email preview |
-| `npm run agent-demo` | The note guardrails on a real issue; writes `out/agent-demo/REPORT.md` |
-| `npm run check` | Typecheck + template check + gallery |
-| `npx tsx scripts/demo-fixture.ts` | Seeds a running local instance with the two test sites (set `REPROPACK_ALLOW_PRIVATE_TARGETS=1` on the server; loopback targets are refused otherwise) |
-| `node scripts/ui-shots.mjs` / `node scripts/demo-gif.mjs` | Re-capture the screenshots and the GIF from a running instance |
+| Typed fields | Issue ids must match a pattern, severity is a fixed choice, text has length limits |
+| Blocks | Reports are built from nine approved section types (evidence, timeline, reproduction, and so on) |
+| Slots | Notes accept written analysis, but only headings, paragraphs, lists and links, with no custom styling |
+| Rules | Links may only point to ReproPack; lint rules check language, headings, link text and contrast; layout rules catch overflow |
+| Svg | The severity scale and event timeline are drawn as vectors and look the same in the page, PDF and image |
+| Fitted text | Long issue titles shrink to fit the image card |
+| Formats | The PDF comes in A4 and Letter |
+| Theme | One registered theme styles every format |
+| Email clients | Every email is checked against email-client models and previewed in 22 clients, light and dark |
+| `describe()` and `outline()` | Published for every template and report, so an AI agent can fill and review them without a browser |
 
-> **Verified on 2026-11-29 (UTC), Node.js 22.23.5:** `npm run typecheck`: clean. `npm test`: **95 passed (95)** in 7 files. `npm run templates:check`: **5 designs: 0 errors, 0 warnings**. `npm run gallery`: **ReproPack build check passed** (21 issues, 84 outputs, 0 errors, 0 warnings, 0 notes; 315/315 independent checks; 13/13 guardrail fills; 22 email-client previews, 0 flagged; email 15 KB).
+### Safe for AI agents
 
-## Safety and privacy, briefly
+An engineer or an AI agent can write the notes, but neither can break them. The issue facts are locked. Links can only point back to ReproPack, and the analysis can't be styled. A resolution must name the scan that proved the fix, and every note says who wrote it.
 
-Scans require a recorded authorisation confirmation; private, loopback, link-local and metadata addresses are refused at every hop with DNS pinning; scans are bounded (pages, depth, time) and honour robots.txt. Cookies, tokens, headers, bodies and form values are never collected; query strings and secret-shaped text are scrubbed before storage; evidence expires after 30 days. Details in [`docs/SECURITY.md`](docs/SECURITY.md).
+The build tests 13 sample fills against these rules: 2 valid and 11 deliberately wrong. Each wrong one is refused with the exact error code. [See the results](docs/gallery/CHECK.md).
 
-## Known limitations
+---
 
-Single administrator account; no tracker/Slack/CI export yet (planned); scans see public pages only; performance values are single-run lab measurements; OTLP protobuf is not accepted; `node:sqlite` prints an experimental warning; `npm audit` reports a moderate fflate advisory reached through Hyper Elements' `satori` peer (see `docs/SECURITY.md`). In local development the report links use `http://`, which the email lint rule reports as one warning; set an `https` `REPROPACK_PUBLIC_URL` in production.
+## How it works
 
-## Licence
+```mermaid
+flowchart LR
+  A[Website scan] --> D[(Evidence and events)]
+  B[Frontend script] --> D
+  C[OpenTelemetry] --> D
+  D --> E[Group into issues]
+  E --> F[Severity and confidence]
+  F --> G[Link related issues]
+  G --> H[Issue record]
+  H --> I[Email]
+  H --> J[Web page]
+  H --> K[PDF]
+  H --> L[Image card]
+  H --> M[Triage and resolution notes]
+```
 
-MIT. Third-party notices: [`docs/OPEN_SOURCE_RESEARCH.md`](docs/OPEN_SOURCE_RESEARCH.md); font licences in `assets/fonts/`.
+- **Grouping.** Problems are grouped only when they're truly the same: same type, same rule and the same normalised details. Similar-looking text is never enough.
+- **Severity and confidence.** Kept separate. Severity follows documented rules ([details](docs/SEVERITY_AND_CONFIDENCE.md)); confidence reflects how strong the evidence is.
+- **Related issues.** Linked only when they share a trace id, or hit the same URL within two minutes from different sources. Links are shown as *related*, never as a proven cause.
+
+---
+
+## Quality checks
+
+| Command | What it checks |
+|---|---|
+| `npm test` | 95 automated tests: security, the scanner against a real browser, grouping, telemetry, the API, every template, the notes and the fix-verification flow |
+| `npm run templates:check` | Runs the official Hyper Elements checker on the templates with zero warnings allowed |
+| `npm run gallery` | Rebuilds the gallery from scratch and verifies everything (below) |
+
+The last full build produced:
+
+- **84 reports** from 21 issues, with 0 errors, 0 warnings and 0 notes from Hyper Elements
+- **315 of 315** facts confirmed by reading the files back with separate tools (PDF text extraction, plain text, image headers)
+- **22 of 22** email-client previews with no problems; the email is 15 KB, well under Gmail's 102 KB limit
+- **13 of 13** note fills behaving as expected
+
+Full results: [docs/gallery/CHECK.md](docs/gallery/CHECK.md)
+
+---
+
+## Security and privacy
+
+- ReproPack only scans sites you confirm you own or are allowed to test.
+- Scans only read pages. They never submit forms, log in, or send requests that change data.
+- Private, internal and cloud-metadata addresses are blocked, including through redirects.
+- Cookies, passwords, tokens, form contents and request bodies are never collected. Query strings and secret-looking text are removed before anything is stored.
+- Evidence is deleted after 30 days, or immediately when you delete a project.
+
+More detail: [docs/SECURITY.md](docs/SECURITY.md)
+
+---
+
+## Configuration
+
+Copy `.env.example` to `.env`, or set these in your environment.
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `REPROPACK_ADMIN_PASSWORD` | Sign-in password (required in production) | Generated and printed in development |
+| `REPROPACK_PUBLIC_URL` | The address people use to reach ReproPack; report links point here | `http://repropack.localhost:5173` |
+| `REPROPACK_DATA_DIR` | Where the database and screenshots are stored | `./data` |
+| `REPROPACK_SESSION_SECRET` | Keeps sign-ins valid across restarts | Random on each start |
+| `PORT`, `HOST` | Where the server listens | `8787`, `127.0.0.1` |
+| `REPROPACK_ALLOW_PRIVATE_TARGETS` | Allows scanning local addresses. For the demo only | Off |
+
+For day-to-day development, `npm run dev` starts the API and the web app with live reload.
+
+---
+
+## Project structure
+
+```
+src/
+  server/
+    scanner/      the browser scan: crawling, checks, evidence
+    issues/       grouping, severity, confidence, related issues
+    telemetry/    frontend script and OpenTelemetry intake
+    reports/      the issue record and the Hyper Elements templates
+    security/     address checks and data scrubbing
+  web/            the web app (React, Tailwind, Radix UI)
+public/           the frontend script your site loads
+fixtures/         the two sample sites used by the demo and the tests
+scripts/          demo, gallery build, screenshots
+tests/            automated tests
+docs/             gallery, screenshots and design notes
+```
+
+Design notes: [technical decisions](docs/TECHNICAL_DECISIONS.md) · [data provenance](docs/DATA_PROVENANCE.md) · [integrations](docs/INTEGRATION_REGISTER.md) · [open-source research](docs/OPEN_SOURCE_RESEARCH.md) · [product research](docs/PRODUCT_RESEARCH.md)
+
+---
+
+## Limitations and roadmap
+
+**Current limitations**
+
+- One administrator account; no teams or roles yet.
+- Scans see public pages only. Backend problems need the OpenTelemetry connection.
+- Performance numbers come from a single run, so they vary.
+- OpenTelemetry data must be sent as JSON; protobuf isn't supported yet.
+
+**Planned**
+
+- Create GitHub, GitLab and Jira issues straight from a report
+- Post the image card to Slack
+- Run scans automatically after each deployment
+- Team accounts and API tokens
+
+---
+
+## About the demo data
+
+The gallery and screenshots come from real scans of the two sample sites in [`fixtures/`](fixtures/), which are broken on purpose so there's something to find. Their reports are marked as test projects. A fresh install starts empty.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

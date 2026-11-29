@@ -17,7 +17,9 @@
     "fixture-site": "tsx fixtures/testSite.ts",
     "gallery": "REPROPACK_PUBLIC_URL=https://datwebguy.github.io/repropack tsx scripts/build-gallery.ts",
     "check": "npm run typecheck && npm run templates:check && npm run gallery",
-    "agent-demo": "tsx scripts/agent-demo.ts"
+    "agent-demo": "tsx scripts/agent-demo.ts",
+    "demo:server": "REPROPACK_ADMIN_PASSWORD=demo REPROPACK_ALLOW_PRIVATE_TARGETS=1 REPROPACK_PUBLIC_URL=http://repropack.localhost:8787 tsx src/server/index.ts",
+    "demo:seed": "REPROPACK_ADMIN_PASSWORD=demo tsx scripts/demo-fixture.ts"
   },
   "repository": {
     "type": "git",
